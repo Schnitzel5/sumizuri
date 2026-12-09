@@ -1,10 +1,20 @@
-@file:OptIn(ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 
 package com.sumizuri.app.playback
 
+import com.sumizuri.app.core.log.AppLog
 import com.sumizuri.app.data.model.player.SubtitleBackground
+import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.ObjCObjectVar
+import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.alloc
+import kotlinx.cinterop.convert
+import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.ptr
 import kotlinx.cinterop.useContents
+import kotlinx.cinterop.usePinned
+import kotlinx.cinterop.value
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -17,10 +27,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okio.FileSystem
+import okio.Path.Companion.toPath
 import platform.AVFAudio.*
 import platform.AVFoundation.*
 import platform.CoreMedia.*
 import platform.Foundation.*
+import platform.darwin.*
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val PollMs = 250L
@@ -31,6 +44,8 @@ private const val CueMs = 100L
 // The start of the id of a subtitle or a sound that is inside the video, then its place in the list the system gives.
 private const val InsideSubtitle = "in:s:"
 private const val InsideAudio = "in:a:"
+private const val MasterScheme = "sumizuri-hls"
+private const val MasterUrl = "$MasterScheme://master.m3u8"
 
 // Plays a video with AVPlayer of the system. It plays what the system can play, which is the streams and files of the usual kinds. The subtitles and sounds in the video are chosen with the system, and the subtitle files of a source are read here and drawn by the screen.
 class AvEngine : PlayerEngine {
@@ -60,9 +75,12 @@ class AvEngine : PlayerEngine {
     private var audible: AVMediaSelectionGroup? = null
     private var inSubtitles: List<AVMediaSelectionOption> = emptyList()
     private var inAudios: List<AVMediaSelectionOption> = emptyList()
+    private var playlistLoader: PairedPlaylistLoader? = null
+    private var localServer: LocalHlsServer? = null
+    private val loaderQueue = dispatch_queue_create("com.sumizuri.hls", null)
 
     init {
-        wakeSound()
+        activateAudio()
         scope.launch {
             while (isActive) {
                 refresh()
@@ -80,18 +98,70 @@ class AvEngine : PlayerEngine {
     }
 
     override fun open(media: PlayerMedia, startMs: Long, play: Boolean) {
-        val address = NSURL.URLWithString(media.url)
-        if (address == null) {
-            mutable.update {
-                it.copy(
-                    problem = PlayerProblem.Failed,
-                    message = "The address of the video is not valid",
-                )
+        val localPath = localFilePath(media.url)
+        val asset = if (localPath != null) {
+            val isLocalHls = localPath.lowercase().endsWith(".m3u8") || media.type == "hls"
+            if (isLocalHls) {
+                val path = localPath.toPath()
+                val folder = path.parent
+                val server = localServer ?: LocalHlsServer.start()?.also { localServer = it }
+                if (folder == null || server == null) {
+                    mutable.update {
+                        it.copy(
+                            problem = PlayerProblem.Failed,
+                            message = "The saved video could not be opened",
+                        )
+                    }
+                    return
+                }
+                val paired = media.pairedAudio?.takeIf { track ->
+                    val audioPath = track.url?.let(::localFilePath)?.toPath()
+                    audioPath != null && audioPath.parent == folder && FileSystem.SYSTEM.exists(audioPath)
+                }
+                val audioName = paired?.url?.let(::localFilePath)?.toPath()?.name
+                val master = if (paired != null && audioName != null) {
+                    masterPlaylist(path.name, paired.copy(url = audioName))
+                } else {
+                    null
+                }
+                val servedUrl = server.expose(folder, path.name, master)
+                playlistLoader = null
+                AVURLAsset(uRL = NSURL.URLWithString(servedUrl)!!, options = null)
+            } else {
+                playlistLoader = null
+                AVURLAsset(uRL = NSURL.fileURLWithPath(localPath), options = null)
             }
-            return
+        } else {
+            val address = NSURL.URLWithString(media.url)
+            if (address == null) {
+                mutable.update {
+                    it.copy(
+                        problem = PlayerProblem.Failed,
+                        message = "The address of the video is not valid",
+                    )
+                }
+                return
+            }
+            // The headers a site wants with its video go in an option the system reads, though it is not documented.
+            val options = mapOf<Any?, Any?>("AVURLAssetHTTPHeaderFieldsKey" to media.headers)
+            val paired = media.pairedAudio?.takeIf { track ->
+                val audioUrl = track.url
+                !audioUrl.isNullOrBlank() &&
+                    isHttp(media.url) &&
+                    isHttp(audioUrl) &&
+                    NSURL.URLWithString(audioUrl) != null
+            }
+            if (paired != null) {
+                val loader = PairedPlaylistLoader(masterPlaylist(media.url, paired))
+                playlistLoader = loader
+                AVURLAsset(uRL = NSURL.URLWithString(MasterUrl)!!, options = options).also {
+                    it.resourceLoader.setDelegate(loader, queue = loaderQueue)
+                }
+            } else {
+                playlistLoader = null
+                AVURLAsset(uRL = address, options = options)
+            }
         }
-        // The headers a site wants with its video go in an option the system reads, though it is not documented.
-        val asset = AVURLAsset(uRL = address, options = mapOf("AVURLAssetHTTPHeaderFieldsKey" to media.headers))
         val item = AVPlayerItem(asset = asset)
         item.textStyleRules = textRules(looks.value)
         player.replaceCurrentItemWithPlayerItem(item)
@@ -111,15 +181,8 @@ class AvEngine : PlayerEngine {
     }
 
     override fun play() {
-        wakeSound()
+        activateAudio()
         player.playImmediatelyAtRate(speed)
-    }
-
-    // Sound plays as in a video app, even with the silent switch on. The session is set and turned on before each play, as nothing else turns it on and another part of the system may change it.
-    private fun wakeSound() {
-        val session = AVAudioSession.sharedInstance()
-        session.setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionModeMoviePlayback, 0uL, null)
-        session.setActive(true, null)
     }
 
     override fun pause() {
@@ -192,6 +255,34 @@ class AvEngine : PlayerEngine {
         scope.cancel()
         player.pause()
         player.replaceCurrentItemWithPlayerItem(null)
+        playlistLoader = null
+        localServer?.close()
+        localServer = null
+        AVAudioSession.sharedInstance().setActive(
+            false,
+            withOptions = AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation,
+            error = null,
+        )
+    }
+
+    private fun activateAudio() {
+        val session = AVAudioSession.sharedInstance()
+        memScoped {
+            val err = alloc<ObjCObjectVar<NSError?>>()
+            if (!session.setCategory(
+                    AVAudioSessionCategoryPlayback,
+                    mode = AVAudioSessionModeMoviePlayback,
+                    options = 0u,
+                    error = err.ptr,
+                )
+            ) {
+                AppLog.warn("player", "audio category failed: ${err.value?.localizedDescription}")
+            }
+            err.value = null
+            if (!session.setActive(true, error = err.ptr)) {
+                AppLog.warn("player", "audio session activation failed: ${err.value?.localizedDescription}")
+            }
+        }
     }
 
     // Forgets the subtitles of the video before it, and keeps the files the new one comes with.
@@ -293,5 +384,53 @@ class AvEngine : PlayerEngine {
                 message = if (failed) item.error?.localizedDescription else null,
             )
         }
+    }
+}
+
+private fun localFilePath(url: String): String? {
+    if (!url.startsWith("file:", ignoreCase = true)) return null
+    val raw = url.removePrefix("file://").removePrefix("file:").let {
+        if (it.startsWith("/")) it else "/$it"
+    }
+    if (FileSystem.SYSTEM.exists(raw.toPath())) return raw
+    val decoded = NSString.create(string = raw).stringByRemovingPercentEncoding
+    return if (decoded != null && FileSystem.SYSTEM.exists(decoded.toPath())) decoded else raw
+}
+
+private fun isHttp(url: String): Boolean =
+    url.startsWith("http://", ignoreCase = true) || url.startsWith("https://", ignoreCase = true)
+
+private fun masterPlaylist(videoUrl: String, audio: PlayerTrack): String {
+    fun clean(value: String) = value.replace("\"", "").replace("\r", "").replace("\n", "")
+    val name = clean(audio.label).ifBlank { "Audio" }
+    val lang = audio.language?.takeIf { it.isNotBlank() }?.let { ",LANGUAGE=\"${clean(it)}\"" }.orEmpty()
+    val audioUrl = clean(audio.url.orEmpty())
+    return "#EXTM3U\n" +
+        "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"$name\"$lang,DEFAULT=YES,AUTOSELECT=YES,URI=\"$audioUrl\"\n" +
+        "#EXT-X-STREAM-INF:BANDWIDTH=1000000,AUDIO=\"audio\"\n" +
+        clean(videoUrl)
+}
+
+private class PairedPlaylistLoader(playlist: String) :
+    NSObject(),
+    AVAssetResourceLoaderDelegateProtocol {
+    private val bytes: NSData = playlist.encodeToByteArray().let { raw ->
+        raw.usePinned { NSData.create(bytes = it.addressOf(0), length = raw.size.convert()) }
+    }
+
+    override fun resourceLoader(
+        resourceLoader: AVAssetResourceLoader,
+        shouldWaitForLoadingOfRequestedResource: AVAssetResourceLoadingRequest,
+    ): Boolean {
+        val url = shouldWaitForLoadingOfRequestedResource.request.URL?.absoluteString ?: return false
+        if (!url.startsWith("$MasterScheme://")) return false
+        shouldWaitForLoadingOfRequestedResource.contentInformationRequest?.apply {
+            contentType = "application/vnd.apple.mpegurl"
+            contentLength = bytes.length.toLong()
+            byteRangeAccessSupported = false
+        }
+        shouldWaitForLoadingOfRequestedResource.dataRequest?.respondWithData(bytes)
+        shouldWaitForLoadingOfRequestedResource.finishLoading()
+        return true
     }
 }
