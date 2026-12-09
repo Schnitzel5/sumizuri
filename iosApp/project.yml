@@ -10,7 +10,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.2.0"
-    CURRENT_PROJECT_VERSION: "2001"
+    CURRENT_PROJECT_VERSION: "2002"
     # The id of the app, which the widgets and the folder they share are named after. A build for another team changes only this.
     SUMIZURI_BUNDLE_ID: com.sumizuri.app
 targets:
