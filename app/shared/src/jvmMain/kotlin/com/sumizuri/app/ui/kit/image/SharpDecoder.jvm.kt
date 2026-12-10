@@ -149,7 +149,8 @@ actual fun ComponentRegistry.Builder.addSharpDecoder() {
 // The slices share the pixels of the whole picture, which is made fixed so no slice copies them, and the picture itself is let go of at once. Before, each slice was copied twice and the whole picture waited for the collector, which kept about three times each page in memory.
 actual fun Image.sliceTall(maxHeight: Int, scramble: Descramble?): List<ImageBitmap> {
     val decoded = toBitmap()
-    val whole = if (scramble == null) decoded else decoded.putBack(scramble).also { decoded.close() }
+    val whole = scramble?.let { decoded.putBack(it) } ?: decoded
+    if (whole !== decoded) decoded.close()
     whole.setImmutable()
     val slices = (0 until whole.height step maxHeight).mapNotNull { top ->
         val piece = Bitmap()
