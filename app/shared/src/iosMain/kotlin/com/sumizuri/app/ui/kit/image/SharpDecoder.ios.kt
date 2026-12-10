@@ -18,13 +18,18 @@ import coil3.toBitmap
 import com.sumizuri.app.source.model.Descramble
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import okio.FileSystem
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.Canvas
+import org.jetbrains.skia.Codec
 import org.jetbrains.skia.ColorAlphaType
+import org.jetbrains.skia.Data
+import org.jetbrains.skia.EncodedOrigin
 import org.jetbrains.skia.IRect
 import org.jetbrains.skia.ImageInfo
 import org.jetbrains.skia.Rect
 import org.jetbrains.skia.SamplingMode
+import org.jetbrains.skia.makeFromFileName
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
@@ -42,15 +47,8 @@ private class SharpDecoder(private val inner: Decoder, private val file: ImageSo
 
     private suspend fun decodeAndShrink(): DecodeResult? {
         val decoded = decodeOriginal() ?: return null
-        val wantedWidth = (options.size.width as? Dimension.Pixels)?.px
-        val wantedHeight = (options.size.height as? Dimension.Pixels)?.px
-        if (wantedWidth == null && wantedHeight == null) return decoded
+        val scale = scaleFor(decoded.image.width, decoded.image.height) ?: return decoded
         val source = decoded.image.toBitmap()
-        val scale = max(
-            wantedWidth?.let { it.toFloat() / source.width } ?: 0f,
-            wantedHeight?.let { it.toFloat() / source.height } ?: 0f,
-        )
-        if (scale <= 0f || scale > 1f / Enough) return decoded
         val width = ceil(source.width * scale).toInt().coerceAtLeast(1)
         val height = ceil(source.height * scale).toInt().coerceAtLeast(1)
         // A cubic filter looks at only a few pixels, so a big cut in one step leaves jagged edges. The picture is halved with an averaging filter until it is near the size, and the cubic filter does the last small step.
@@ -76,15 +74,53 @@ private class SharpDecoder(private val inner: Decoder, private val file: ImageSo
             current.close()
         }
         smaller.setImmutable()
+        // The picture at full size is let go of at once, since the collector would free it only long after, and many covers at once fill the memory.
+        source.close()
         // Marked as cut down, so the memory keeps it for this size and not for every size.
         return DecodeResult(smaller.asImage(), isSampled = true)
     }
 
-    // Skia on iOS has no AVIF or HEIF codec, so those go through Apple's ImageIO first.
+    // How much a picture of this size is cut down to fill the size it is wanted at, or null when it is near that size already.
+    private fun scaleFor(width: Int, height: Int): Float? {
+        val wantedWidth = (options.size.width as? Dimension.Pixels)?.px
+        val wantedHeight = (options.size.height as? Dimension.Pixels)?.px
+        val scale = max(
+            wantedWidth?.let { it.toFloat() / width } ?: 0f,
+            wantedHeight?.let { it.toFloat() / height } ?: 0f,
+        )
+        return scale.takeIf { it > 0f && it <= 1f / Enough }
+    }
+
+    // Skia on iOS has no AVIF or HEIF codec, so those go through Apple's ImageIO, which also cuts them down while decoding.
     private suspend fun decodeOriginal(): DecodeResult? = if (isApplePicture(file)) {
-        decodeWithImageIO(file) ?: error("ImageIO could not decode image")
+        decodeWithImageIO(file, ::scaleFor) ?: error("ImageIO could not decode image")
     } else {
-        inner.decode()
+        fromFile() ?: inner.decode()
+    }
+
+    // A picture in a file on the device, as the disk cache keeps every picture it fetched, is read by Skia from the file itself. Coil reads the whole file into Kotlin memory first, which for a long page is a block of megabytes the collector must handle on its own. A picture that moves, or that the file says to turn, is left to Coil.
+    private fun fromFile(): DecodeResult? {
+        if (file.fileSystem != FileSystem.SYSTEM) return null
+        val path = file.fileOrNull() ?: return null
+        return runCatching {
+            val data = Data.makeFromFileName(path.toString())
+            try {
+                val codec = Codec.makeFromData(data)
+                try {
+                    if (codec.frameCount > 1 || codec.encodedOrigin != EncodedOrigin.TOP_LEFT) return null
+                    val bitmap = Bitmap()
+                    // The usual pixel format, so a grey or a sixteen bit picture draws like any other.
+                    bitmap.allocPixels(ImageInfo.makeN32(codec.width, codec.height, ColorAlphaType.PREMUL))
+                    codec.readPixels(bitmap)
+                    bitmap.setImmutable()
+                    DecodeResult(bitmap.asImage(), isSampled = false)
+                } finally {
+                    codec.close()
+                }
+            } finally {
+                data.close()
+            }
+        }.getOrNull()
     }
 
     class Factory : Decoder.Factory {
@@ -120,13 +156,19 @@ actual fun ComponentRegistry.Builder.addSharpDecoder() {
     add(SharpDecoder.Factory())
 }
 
+// The slices share the pixels of the whole picture, which is made fixed so no slice copies them, and the picture itself is let go of at once rather than waiting for the collector.
 actual fun Image.sliceTall(maxHeight: Int, scramble: Descramble?): List<ImageBitmap> {
-    val whole = toBitmap().let { if (scramble == null) it else it.putBack(scramble) }
-    return (0 until whole.height step maxHeight).mapNotNull { top ->
+    val decoded = toBitmap()
+    val whole = scramble?.let { decoded.putBack(it) } ?: decoded
+    if (whole !== decoded) decoded.close()
+    whole.setImmutable()
+    val slices = (0 until whole.height step maxHeight).mapNotNull { top ->
         val piece = Bitmap()
         val rect = IRect.makeXYWH(0, top, whole.width, min(maxHeight, whole.height - top))
-        if (whole.extractSubset(piece, rect)) piece.asComposeImage() else null
+        if (whole.extractSubset(piece, rect)) piece.asComposeImage() else null.also { piece.close() }
     }
+    whole.close()
+    return slices
 }
 
 // Puts the tiles of a shuffled picture back. Tile number n of the order goes where tile n of the grid is, and the edge left over after the division is dropped.
@@ -156,6 +198,7 @@ private fun Bitmap.putBack(spec: Descramble): Bitmap {
         canvas.drawImageRect(picture, source, target)
     }
     canvas.close()
+    picture.close()
     return out
 }
 
