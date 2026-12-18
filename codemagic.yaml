@@ -15,7 +15,9 @@ workflows:
           source: true
     environment:
       groups:
-        # Set APP_STORE_APPLE_ID to Sumizuri's numeric App Store Connect Apple ID.
+        # Set APP_STORE_APPLE_ID to Sumizuri's numeric App Store Connect Apple ID,
+        # and optionally ANILIST_CLIENT_ID, ANILIST_CLIENT_SECRET, MAL_CLIENT_ID,
+        # MANGABAKA_CLIENT_ID, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET.
         - ios_testflight
       ios_signing:
         distribution_type: app_store
@@ -64,9 +66,36 @@ workflows:
         script: |
           set -eu
           xcode-project use-profiles --project "$CM_BUILD_DIR/iosApp/Sumizuri.xcodeproj"
+      - name: Write build secrets
+        script: |
+          set -eu
+          # Xcode isolates its Run Script build phase from parent shell variables, so Gradle reads build keys from .env at the project root instead.
+          umask 077
+          : > .env
+          configured=""
+          for key in \
+            ANILIST_CLIENT_ID \
+            ANILIST_CLIENT_SECRET \
+            MAL_CLIENT_ID \
+            MANGABAKA_CLIENT_ID \
+            GOOGLE_CLIENT_ID \
+            GOOGLE_CLIENT_SECRET
+          do
+            val=$(printenv "$key" || true)
+            if [ -n "$val" ]; then
+              printf '%s=%s\n' "$key" "$val" >> .env
+              configured="${configured:+$configured, }$key"
+            fi
+          done
+          if [ -n "$configured" ]; then
+            echo "Configured build secrets in .env: $configured"
+          else
+            echo "No build secrets set in environment."
+          fi
       - name: Build signed TestFlight IPA
         script: |
           set -euo pipefail
+          trap 'rm -f "$CM_BUILD_DIR/.env"' EXIT
           mkdir -p build/ios/logs
           xcode-project build-ipa \
             --project "$CM_BUILD_DIR/iosApp/Sumizuri.xcodeproj" \
