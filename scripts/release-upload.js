@@ -3,9 +3,13 @@ const fs = require("fs");
 
 const token = process.env.GITHUB_TOKEN;
 const repo = process.env.GITHUB_REPO || "Sumizuri/sumizuri";
-const [tag, ...files] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const checkOnly = args[0] === "--check";
+const [tag, ...files] = checkOnly ? args.slice(1) : args;
 if (!token) throw new Error("GITHUB_TOKEN is missing");
-if (!tag || files.length === 0) throw new Error("usage: node release-upload.js <tag> <file>...");
+if (!tag || (!checkOnly && files.length === 0)) {
+  throw new Error("usage: node release-upload.js [--check] <tag> [<file>...]");
+}
 
 const headers = { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" };
 
@@ -22,6 +26,10 @@ async function main() {
     const releases = await call(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`);
     if (releases.length === 0) throw new Error(`there is no release for ${tag}`);
     release = releases.find((item) => item.tag_name === tag) || null;
+  }
+  if (checkOnly) {
+    console.log(`release ${tag} is ready in ${repo} (${release.draft ? "draft" : "published"})`);
+    return;
   }
   const assets = await call(`https://api.github.com/repos/${repo}/releases/${release.id}/assets?per_page=100`);
   for (const file of files) {

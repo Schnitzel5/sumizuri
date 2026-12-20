@@ -6,13 +6,7 @@ workflows:
     integrations:
       # Team settings > Integrations > App Store Connect: use this exact key name.
       app_store_connect: yokan-testflight
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: main
-          include: true
-          source: true
+    # Started manually in Codemagic so every push to main does not consume monthly build minutes.
     environment:
       groups:
         # Set APP_STORE_APPLE_ID to Sumizuri's numeric App Store Connect Apple ID.
@@ -54,13 +48,13 @@ workflows:
           echo "SUMIZURI_VERSION_CODE=$VERSION_CODE" >> "$CM_ENV"
           # The Gradle build phase of Xcode runs without the release arguments, so the version goes in the Gradle settings of the user of the machine, which is thrown away after the run, like the release workflow does. The Mac gives Gradle most of its memory for the Release build of the framework, which studies the whole app at once. The testers get the fastest framework: made for speed rather than size, and optimized across all its libraries at once, without the cache of libraries that Kotlin says may make the app a little slower. That build is long, and the faster Mac here should finish it within the limit above.
           mkdir -p "$HOME/.gradle"
-          printf 'app.version=%s\napp.versionCode=%s\norg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx1g\nnative.fullSpeed=true\n' "$VERSION" "$VERSION_CODE" >> "$HOME/.gradle/gradle.properties"
+          printf 'app.version=%s\napp.versionCode=%s\norg.gradle.priority=normal\norg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx1g\nnative.fullSpeed=true\n' "$VERSION" "$VERSION_CODE" >> "$HOME/.gradle/gradle.properties"
       - name: Make the Xcode project
         script: |
           set -eu
           # Homebrew would update its whole list first, which takes minutes, and XcodeGen does not need the newest one.
-          export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
-          brew install xcodegen
+          export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+          command -v xcodegen >/dev/null || brew install xcodegen
           cd iosApp
           xcodegen
       - name: Apply App Store provisioning profiles
@@ -90,7 +84,7 @@ workflows:
           - Sumizuri External Testers
         submit_to_app_store: false
 
-  # The Mac and iPhone files of a release, built here when GitHub has no Apple chip Mac free. Started by hand on main, after the version tag is pushed. Each one finds the newest version tag, builds the same files as the GitHub release jobs and puts them on that release, in place of any older copy.
+  # The Mac and iPhone files of a release, built here when GitHub has no Apple chip Mac free or when started by hand. Start on the release tag (sets CM_TAG), or start on main with RELEASE_TAG set (or unset to target the newest tag). Each workflow checks that GITHUB_TOKEN works and the target GitHub release exists before building, then uploads its files to that release in place of any older copy.
   release-iphone:
     name: Release iPhone files
     instance_type: mac_mini_m2
@@ -101,37 +95,48 @@ workflows:
         - Git
       xcode: latest
       java: 21
+    cache:
+      cache_paths:
+        - $HOME/.gradle/caches
+        - $HOME/.gradle/wrapper
+        - $HOME/.konan
     scripts:
       # Sync is its own repo, kept as a submodule, and the shared code needs it to build.
       - name: Get the sync code
         script: git submodule update --init --recursive
       - &pick_version
-        name: Pick the version
+        name: Pick the version and verify the GitHub release
         script: |
           set -eu
           git fetch --tags --force --quiet
-          tag=${CM_TAG:-$(git describe --tags --abbrev=0)}
+          tag=${CM_TAG:-${RELEASE_TAG:-$(git describe --tags --abbrev=0 2>/dev/null || git tag --sort=-v:refname | head -n 1)}}
+          if [ -z "$tag" ]; then
+            echo "No release tag found. Start the build on a tag or set RELEASE_TAG." >&2
+            exit 1
+          fi
           out=$(mktemp)
           GITHUB_REF="refs/tags/$tag" GITHUB_REF_NAME="$tag" GITHUB_OUTPUT="$out" bash scripts/release-version.sh
           echo "RELEASE_TAG=$tag" >> "$CM_ENV"
           echo "RELEASE_VERSION=$(sed -n 's/^name=//p' "$out")" >> "$CM_ENV"
           echo "RELEASE_CODE=$(sed -n 's/.*app.versionCode=\([0-9]*\).*/\1/p' "$out")" >> "$CM_ENV"
+          # Fail fast before spending build minutes if GITHUB_TOKEN is missing/invalid or the release does not exist yet.
+          node scripts/release-upload.js --check "$tag"
       - name: Give Gradle the version
         script: |
           set -eu
           mkdir -p "$HOME/.gradle"
-          printf 'app.version=%s\norg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx1g\n' "$RELEASE_VERSION" >> "$HOME/.gradle/gradle.properties"
+          printf 'app.version=%s\norg.gradle.priority=normal\norg.gradle.parallel=true\norg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx1g\n' "$RELEASE_VERSION" >> "$HOME/.gradle/gradle.properties"
       - name: Build the Kotlin framework
         script: ./gradlew :app:shared:linkReleaseFrameworkIosArm64 --console=plain
       - name: Build the app
         script: |
           set -eu
-          export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
-          brew install xcodegen
+          export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+          command -v xcodegen >/dev/null || brew install xcodegen
           cd iosApp
           xcodegen
           xcodebuild -project Sumizuri.xcodeproj -scheme Sumizuri -configuration Release -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MARKETING_VERSION="${RELEASE_VERSION%%-*}" CURRENT_PROJECT_VERSION="$RELEASE_CODE" build
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MARKETING_VERSION="${RELEASE_VERSION%%-*}" CURRENT_PROJECT_VERSION="$RELEASE_CODE" build
       - name: Pack the .ipa and the store source
         script: |
           set -eu
@@ -156,11 +161,23 @@ workflows:
         # The variables are kept in one group named Git in the Codemagic app settings.
         - Git
       java: 21
+    cache:
+      cache_paths:
+        - $HOME/.gradle/caches
+        - $HOME/.gradle/wrapper
+        - $HOME/.cargo/registry
+        - $HOME/.cargo/git
+        - $CM_BUILD_DIR/app/avif/target
     scripts:
       # Sync is its own repo, kept as a submodule, and the shared code needs it to build.
       - name: Get the sync code
         script: git submodule update --init --recursive
       - *pick_version
+      - name: Give Gradle its memory
+        script: |
+          set -eu
+          mkdir -p "$HOME/.gradle"
+          printf 'org.gradle.priority=normal\norg.gradle.parallel=true\norg.gradle.jvmargs=-Xmx6g -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx3g\n' >> "$HOME/.gradle/gradle.properties"
       - name: Set up Rust
         script: |
           set -eu
