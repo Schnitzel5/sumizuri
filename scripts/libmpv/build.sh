@@ -17,19 +17,26 @@ export CFLAGS="-O2 -I$prefix/include"
 export CXXFLAGS="-O2 -I$prefix/include"
 export LDFLAGS="-L$prefix/lib"
 
-# Fetches one source archive and stops when it is not the one that was pinned.
+# Fetches one source archive from the first address that has it, and stops when none gives the file that was pinned.
 fetch() {
-    local name="$1" url="$2" sha="$3"
-    if [ ! -f "$src/$name" ] || [ "$(sha256sum "$src/$name" | cut -d' ' -f1)" != "$sha" ]; then
+    local name="$1" sha="$2" url
+    shift 2
+    if [ -f "$src/$name" ] && [ "$(sha256sum "$src/$name" | cut -d' ' -f1)" = "$sha" ]; then
+        return
+    fi
+    for url in "$@"; do
         echo "Fetching $url"
-        curl -sSLf -o "$src/$name" "$url"
-    fi
-    local found
-    found="$(sha256sum "$src/$name" | cut -d' ' -f1)"
-    if [ "$found" != "$sha" ]; then
-        echo "$name has the hash $found, not the pinned $sha" >&2
-        exit 1
-    fi
+        if ! curl -sSLf --retry 2 --connect-timeout 20 --max-time 120 -o "$src/$name" "$url"; then
+            echo "$url did not give the file" >&2
+        elif [ "$(sha256sum "$src/$name" | cut -d' ' -f1)" = "$sha" ]; then
+            return
+        else
+            echo "$url gave a file without the pinned hash $sha" >&2
+        fi
+        rm -f "$src/$name"
+    done
+    echo "No address gave $name" >&2
+    exit 1
 }
 
 # Unpacks a source archive into a fresh folder and gives the folder.
@@ -48,11 +55,15 @@ meson_static() {
     meson install -C "$folder/build"
 }
 
-fetch freetype-2.14.3.tar.xz https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz 36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f
-fetch fribidi-1.0.17.tar.xz https://github.com/fribidi/fribidi/releases/download/v1.0.17/fribidi-1.0.17.tar.xz 6949dcde27d41cebad1fd741fcafc36d55a1020d2d872d4a6eb3914caabbada2
-fetch harfbuzz-14.6.0.tar.xz https://github.com/harfbuzz/harfbuzz/releases/download/14.6.0/harfbuzz-14.6.0.tar.xz d07a007327277708a2a73ae437887cdbaf282937f6d03ca5467723e9099af586
-fetch libass-0.17.5.tar.xz https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz 2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc
-fetch ffmpeg-8.1.3.tar.xz https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz 7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3
+# The main server of FreeType is down at times, so its mirrors come first.
+fetch freetype-2.14.3.tar.xz 36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f \
+    https://downloads.sourceforge.net/project/freetype/freetype2/2.14.3/freetype-2.14.3.tar.xz \
+    https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz \
+    https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz
+fetch fribidi-1.0.17.tar.xz 6949dcde27d41cebad1fd741fcafc36d55a1020d2d872d4a6eb3914caabbada2 https://github.com/fribidi/fribidi/releases/download/v1.0.17/fribidi-1.0.17.tar.xz
+fetch harfbuzz-14.6.0.tar.xz d07a007327277708a2a73ae437887cdbaf282937f6d03ca5467723e9099af586 https://github.com/harfbuzz/harfbuzz/releases/download/14.6.0/harfbuzz-14.6.0.tar.xz
+fetch libass-0.17.5.tar.xz 2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz
+fetch ffmpeg-8.1.3.tar.xz 7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3 https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz
 
 # The fonts of subtitles: FreeType draws the letters, FriBidi orders text that runs right to left, and HarfBuzz shapes the letters of scripts that join.
 freetype="$(unpack freetype-2.14.3.tar.xz freetype-2.14.3)"
