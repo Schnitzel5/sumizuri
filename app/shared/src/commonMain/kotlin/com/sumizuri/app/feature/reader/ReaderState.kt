@@ -28,8 +28,8 @@ data class ReaderState(
     val imageHeaders: Map<String, String> = emptyMap(),
     // The page to scroll to when the chapter opens, taken from where the reader stopped last time.
     val startIndex: Int = 0,
-    // The same place as a fraction of the chapter, for a viewer that makes its own pages.
-    val startFraction: Double = 0.0,
+    // How far into that page the reader was, from 0 to 1.
+    val startPart: Float = 0f,
     // How many words the text of the chapter holds, or 0 for a chapter of pictures.
     val words: Int = 0,
     val previousId: Long? = null,

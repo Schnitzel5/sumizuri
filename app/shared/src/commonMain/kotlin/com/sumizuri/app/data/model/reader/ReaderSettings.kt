@@ -41,6 +41,8 @@ data class ReaderSettings(
     val lookup: ReaderLookup = ReaderLookup.Auto,
     // Whether the long scroll goes on into the next chapter by itself.
     val inlineNext: Boolean = true,
+    // How much of a chapter must be read, in percent, for it to count as read. At 100 its last page must have been on the screen.
+    val countsAt: Int = 100,
     val incognito: Boolean = false,
     val keepScreenOn: Boolean = true,
     val hideSystemBars: Boolean = true,
@@ -64,4 +66,8 @@ data class ReaderSettings(
     val bedtimeTo: Int = 7,
     val bedtimeWarmth: Float = 0.6f,
     val bedtimeDim: Float = 0.25f,
-)
+) {
+    companion object {
+        val CountsAt = listOf(50, 70, 80, 90, 95, 100)
+    }
+}

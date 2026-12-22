@@ -32,4 +32,6 @@ data class ProgressEntity(
     val read: Boolean,
     val readAt: Long?,
     val position: Double?,
+    // How far into the page at that position the reader was, from 0 at its top to 1, or null when only the page is known.
+    val part: Double? = null,
 )

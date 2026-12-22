@@ -42,6 +42,9 @@ data class ChapterPlace(
     val nextId: Long?,
     // How far the reader got, from 0 to 1, or null when the chapter was not opened before.
     val position: Double?,
+    // How far into the page at that position, or null when only the page is known, and whether the chapter counts as read.
+    val part: Double? = null,
+    val read: Boolean = false,
 )
 
 // One line of Updates or History, with the time as a number so the screen can put it into words.

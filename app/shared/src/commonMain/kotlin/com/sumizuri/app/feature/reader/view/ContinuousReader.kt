@@ -86,21 +86,11 @@ fun ContinuousReader(state: ReaderState, view: ReaderView, onOpenChapter: (Long)
         }
     }
     LaunchedEffect(page) { view.onPage(page) }
-    // The page in view, which is the place kept, and the furthest page on the screen, which counts toward reading the chapter. The page in view is the top one unless only a sliver of it is left, then the one under it.
+    val placed = rememberPlaced(list, state, view, shapes)
+    // The page in view is the top one unless only a sliver of it is left, then the one under it. Nothing is said until the list is at the place it was left.
     LaunchedEffect(list, last) {
-        snapshotFlow {
-            val layout = list.layoutInfo
-            val top = layout.viewportStartOffset
-            val room = layout.viewportEndOffset - top
-            val shown = layout.visibleItemsInfo.firstOrNull { it.offset + it.size - top > room / 4 }?.index ?: 0
-            shown to (layout.visibleItemsInfo.lastOrNull()?.index ?: 0)
-        }.collect { (shown, reached) ->
-            view.onProgress(
-                shown.coerceAtMost(last),
-                reached.coerceAtMost(last),
-                state.pages.size,
-            )
-        }
+        snapshotFlow { if (placed.value) list.spot(last, state.pages.size, dividerHeights) else null }
+            .collect { spot -> spot?.let(view.onProgress) }
     }
 
     // The pages just ahead and just behind are asked for early, which fills the disk cache and gives their height. The nearest ones are read and cut in full, so the heavy work is done before they scroll in and not while they do.

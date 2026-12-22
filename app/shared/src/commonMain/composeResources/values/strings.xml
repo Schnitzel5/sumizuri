@@ -193,6 +193,8 @@
     <string name="reader_align_left">Left</string>
     <string name="reader_align_justify">Justified</string>
     <string name="reader_incognito">Progress is not being saved</string>
+    <string name="reader_counts_at">Counts as read at</string>
+    <string name="reader_counts_last">The last page</string>
     <string name="reader_incognito_switch">Don't save progress</string>
     <string name="reader_keep_on">Keep screen on</string>
     <string name="reader_hide_bars">Hide system bars</string>

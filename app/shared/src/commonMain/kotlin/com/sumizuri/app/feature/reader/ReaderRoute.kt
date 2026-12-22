@@ -6,6 +6,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sumizuri.app.data.LocalAppContainer
@@ -41,9 +43,11 @@ fun ReaderRoute(
     val scope = rememberCoroutineScope()
     LaunchedEffect(viewModel) { viewModel.open() }
     DisposableEffect(viewModel) { onDispose { viewModel.onLeave() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onHidden() }
     val actions = remember(viewModel, container, scope, onBack, onOpenChapter, onOpenComments) {
         ReaderActions(
             onProgress = viewModel::onProgress,
+            onJump = viewModel::onJump,
             onRetry = viewModel::onRetry,
             onSolve = viewModel::onSolve,
             onOpenChapter = onOpenChapter,

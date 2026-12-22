@@ -58,9 +58,6 @@ interface ProgressDao {
     @Query("SELECT chapterId FROM progress WHERE read = 1 AND chapterId IN (:chapterIds)")
     suspend fun readAmong(chapterIds: List<Long>): List<Long>
 
-    @Query("SELECT position FROM progress WHERE chapterId = :chapterId")
-    suspend fun position(chapterId: Long): Double?
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun put(progress: ProgressEntity)
 

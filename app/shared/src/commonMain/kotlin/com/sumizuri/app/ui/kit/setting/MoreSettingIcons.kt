@@ -10,6 +10,7 @@ import androidx.compose.material.icons.outlined.AdsClick
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.AvTimer
 import androidx.compose.material.icons.outlined.Brightness6
+import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.DonutLarge
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FiberNew
@@ -92,6 +93,7 @@ import com.sumizuri.app.shared.resources.perf_overlay
 import com.sumizuri.app.shared.resources.reader_auto_speed
 import com.sumizuri.app.shared.resources.reader_background
 import com.sumizuri.app.shared.resources.reader_brightness
+import com.sumizuri.app.shared.resources.reader_counts_at
 import com.sumizuri.app.shared.resources.reader_default_mode
 import com.sumizuri.app.shared.resources.reader_dual
 import com.sumizuri.app.shared.resources.reader_font
@@ -242,6 +244,8 @@ internal fun moreSettingIconOf(title: StringResource): ImageVector? = when (titl
     Res.string.updates_swipe_marks_read -> Icons.Outlined.Swipe
 
     Res.string.reader_incognito_switch -> Icons.Outlined.PrivacyTip
+
+    Res.string.reader_counts_at -> Icons.Outlined.DoneAll
 
     // Gestures
     Res.string.tap_zones_enabled -> Icons.Outlined.TouchApp

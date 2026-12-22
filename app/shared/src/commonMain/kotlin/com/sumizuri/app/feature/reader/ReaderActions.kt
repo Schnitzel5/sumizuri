@@ -4,10 +4,13 @@ import com.sumizuri.app.data.model.controls.TapLayout
 import com.sumizuri.app.data.model.reader.ReaderMode
 import com.sumizuri.app.data.model.reader.ReaderSettings
 import com.sumizuri.app.feature.comments.CommentsTarget
+import com.sumizuri.app.feature.reader.view.ReaderSpot
 
 // Everything the reader can ask of the model, so the screen is given one thing and not a dozen.
 class ReaderActions(
-    val onProgress: (shown: Int, reached: Int, count: Int) -> Unit,
+    val onProgress: (ReaderSpot) -> Unit,
+    // Called before a jump to a page, by the slider or a key.
+    val onJump: () -> Unit,
     val onRetry: () -> Unit,
     val onSolve: () -> Unit,
     val onOpenChapter: (Long) -> Unit,

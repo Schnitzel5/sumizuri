@@ -122,6 +122,9 @@ private fun Reader(state: ReaderState, actions: ReaderActions, translator: Reade
     var counted by remember(state.pages, state.mode) { mutableIntStateOf(state.pages.size) }
     var page by rememberSaveable(rootChapterId) { mutableIntStateOf(state.startIndex) }
     var jump by remember(rootChapterId) { mutableStateOf<Int?>(null) }
+    // The place in the pages of the source, where the next viewer starts when the mode is changed.
+    var spotPage by rememberSaveable(rootChapterId) { mutableIntStateOf(state.startIndex) }
+    var spotPart by rememberSaveable(rootChapterId) { mutableFloatStateOf(state.startPart) }
     var controls by rememberSaveable { mutableStateOf(false) }
     // What the dock holds open. Opening one shows the controls, and hiding the controls closes it.
     var panel by remember { mutableStateOf(DockPanel.None) }
@@ -167,6 +170,7 @@ private fun Reader(state: ReaderState, actions: ReaderActions, translator: Reade
     val total = segment?.count ?: counted
     val jumpTo: (Int) -> Unit = { target ->
         val at = (segment?.start ?: 0) + target
+        actions.onJump()
         page = at
         jump = at
     }
@@ -191,13 +195,17 @@ private fun Reader(state: ReaderState, actions: ReaderActions, translator: Reade
     // The viewer is told the same things for as long as they stay the same, so a page change while scrolling redraws the bars and not every page on the screen. The page it starts at is only read when it is made.
     val view = remember(state, actions, jump, auto, openSite) {
         ReaderView(
-            startPage = Snapshot.withoutReadObservation { page },
+            startPage = Snapshot.withoutReadObservation { spotPage },
+            startPart = Snapshot.withoutReadObservation { spotPart },
             jump = jump,
             onJumped = { jump = null },
             onPage = { page = it },
-            onProgress = actions.onProgress,
+            onProgress = { spot ->
+                spotPage = spot.page
+                spotPart = spot.part
+                actions.onProgress(spot)
+            },
             onNearEnd = actions.onNearEnd,
-            startFraction = state.startFraction,
             onCount = { counted = it },
             onToggleControls = { controls = !controls },
             onCommon = { action, value -> commands.run(action, value) },

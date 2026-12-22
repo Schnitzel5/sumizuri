@@ -130,7 +130,9 @@ fun PagedReader(state: ReaderState, view: ReaderView, onOpenChapter: (Long) -> U
             val spread = spreads.getOrNull(index)
             here = spread?.first() ?: -1
             view.onPage(spread?.first() ?: lastPage)
-            view.onProgress(spread?.first() ?: lastPage, spread?.last() ?: lastPage, state.pages.size)
+            view.onProgress(
+                ReaderSpot(spread?.first() ?: lastPage, 0f, spread?.last() ?: lastPage, 1f, state.pages.size),
+            )
         }
     }
     // The pages a few screens past the ones the pager makes ready are read and cut early too, so quick turns do not wait for them.

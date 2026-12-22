@@ -79,7 +79,7 @@ private val EndRoom = 12.dp
 // Up to this many pages each get a small dot on the track.
 private const val MostDots = 60
 
-// A thin track across the pages of the chapter, along the bottom or down the side. The read part is filled, each page has a small dot when there are not too many, and a round thumb sits at the page. A press or a drag anywhere moves the thumb, a small picture of the page under it floats beside the track, and the reader goes there once the finger or the button is let go, so no page between is loaded on the way.
+// A thin track across the pages of the chapter, along the bottom or down the side. The read part is filled, each page has a small dot when there are not too many, and a round thumb sits at the page. A press or a drag anywhere moves the thumb, a small picture of the page under it floats beside the track, and the reader goes there once the finger or the button is let go, so no page between is loaded on the way. Reversed, it runs from the right to the left, as the pages of a book read that way do.
 @Composable
 fun PageTrack(
     page: Int,
@@ -90,6 +90,7 @@ fun PageTrack(
     modifier: Modifier = Modifier,
     // The thumb is a small tag with the page and the count in it, so the number rides along the track.
     tagged: Boolean = false,
+    reversed: Boolean = false,
 ) {
     var held by remember { mutableStateOf<Float?>(null) }
     val last = (total - 1).coerceAtLeast(1)
@@ -100,7 +101,29 @@ fun PageTrack(
     // The newest jump and count, since the gesture below lives across many recompositions.
     val jump by rememberUpdatedState(onJump)
     val lastNow by rememberUpdatedState(last)
-    BoxWithConstraints(modifier.then(if (vertical) Modifier.width(36.dp) else Modifier.height(36.dp))) {
+    // The whole track takes the press and not only the line, since the tag lies over the line and would keep the press to itself.
+    val grab = Modifier.pointerInput(vertical, reversed) {
+        val room = EndRoom.toPx()
+        fun at(spot: Offset): Float {
+            val length = if (vertical) size.height else size.width
+            val share = (((if (vertical) spot.y else spot.x) - room) / (length - room * 2)).coerceIn(0f, 1f)
+            return if (reversed) 1f - share else share
+        }
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            down.consume()
+            held = at(down.position)
+            while (true) {
+                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                held = at(change.position)
+                if (!change.pressed) break
+                change.consume()
+            }
+            held?.let { jump((it * lastNow).roundToInt()) }
+            held = null
+        }
+    }
+    BoxWithConstraints(modifier.then(if (vertical) Modifier.width(36.dp) else Modifier.height(36.dp)).then(grab)) {
         val length = (if (vertical) constraints.maxHeight else constraints.maxWidth).toFloat()
         Canvas(
             Modifier
@@ -113,29 +136,12 @@ fun PageTrack(
                         onJump(target.roundToInt().coerceIn(0, last))
                         true
                     }
-                }.pointerInput(total, vertical, length) {
-                    val room = EndRoom.toPx()
-                    fun at(spot: Offset): Float =
-                        (((if (vertical) spot.y else spot.x) - room) / (length - room * 2)).coerceIn(0f, 1f)
-                    awaitEachGesture {
-                        val down = awaitFirstDown()
-                        down.consume()
-                        held = at(down.position)
-                        while (true) {
-                            val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                            if (!change.pressed) break
-                            change.consume()
-                            held = at(change.position)
-                        }
-                        held?.let { jump((it * lastNow).roundToInt()) }
-                        held = null
-                    }
                 },
         ) {
             val room = EndRoom.toPx()
             val middle = if (vertical) size.width / 2 else size.height / 2
             fun point(share: Float): Offset {
-                val along = room + share * (length - room * 2)
+                val along = room + (if (reversed) 1f - share else share) * (length - room * 2)
                 return if (vertical) Offset(middle, along) else Offset(along, middle)
             }
             val thickness = (Track + (TrackHeld - Track) * grip).toPx()
@@ -162,7 +168,7 @@ fun PageTrack(
             }
         }
         if (tagged && held == null) {
-            Box(Modifier.centerOn(fraction, length, EndRoom)) { PageTag(page, total) }
+            Box(Modifier.centerOn(if (reversed) 1f - fraction else fraction, length, EndRoom)) { PageTag(page, total) }
         }
         // The picture floats in its own layer, so a card around the track never cuts it, and it keeps the last page while it fades away.
         val bubble = remember { MutableTransitionState(false) }
@@ -173,7 +179,7 @@ fun PageTrack(
             val density = LocalDensity.current
             val place =
                 BesideTrack(
-                    fraction,
+                    if (reversed) 1f - fraction else fraction,
                     vertical,
                     with(density) { EndRoom.roundToPx() },
                     with(density) { PreviewGap.roundToPx() },

@@ -23,6 +23,7 @@ import com.sumizuri.app.data.model.reader.ReaderSettings
 import com.sumizuri.app.data.model.reader.ReaderTextAlign
 import com.sumizuri.app.data.model.reader.ReaderWide
 import com.sumizuri.app.data.model.reader.ReaderZoomStart
+import com.sumizuri.app.feature.reader.controls.CountsAtSetting
 import com.sumizuri.app.feature.reader.controls.PageTurnSetting
 import com.sumizuri.app.feature.reader.controls.stripWidth
 import com.sumizuri.app.feature.settings.GlobalReaderViewModel
@@ -145,6 +146,7 @@ private fun GeneralPart(settings: ReaderSettings, model: GlobalReaderViewModel) 
                 { on -> model.update { it.copy(inlineNext = on) } },
             )
         }
+        padded { CountsAtSetting(settings.countsAt) { value -> model.update { it.copy(countsAt = value) } } }
         padded {
             SliderSetting(Res.string.reader_auto_speed, settings.autoSpeed.toFloat(), 20f..600f, {
                 it.roundToInt().toString()

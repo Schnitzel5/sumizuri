@@ -31,6 +31,7 @@ internal class ChapterPlaces(private val db: AppDatabase) {
         val origin = db.titles().origin(ref.titleId) ?: return null
         val title = db.titles().observe(ref.titleId).first() ?: return null
         val (previousId, nextId) = neighbours(ref)
+        val mark = db.progress().get(ref.id)
         return ChapterPlace(
             id = ref.id,
             titleId = ref.titleId,
@@ -43,7 +44,9 @@ internal class ChapterPlaces(private val db: AppDatabase) {
             coverUrl = title.coverUrl,
             previousId = previousId,
             nextId = nextId,
-            position = db.progress().position(ref.id),
+            position = mark?.position,
+            part = mark?.part,
+            read = mark?.read == true,
         )
     }
 

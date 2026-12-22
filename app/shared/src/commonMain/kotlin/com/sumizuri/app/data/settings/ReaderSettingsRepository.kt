@@ -111,6 +111,7 @@ class ReaderSettingsRepository(private val db: AppDatabase) {
         put("${Prefix}controlShade", settings.controlShade.toString())
         put("${Prefix}lookup", settings.lookup.name)
         put("${Prefix}inlineNext", settings.inlineNext.toString())
+        put("${Prefix}countsAt", settings.countsAt.toString())
         put("${Prefix}incognito", settings.incognito.toString())
         put("${Prefix}keepScreenOn", settings.keepScreenOn.toString())
         put("${Prefix}hideSystemBars", settings.hideSystemBars.toString())
@@ -165,6 +166,7 @@ class ReaderSettingsRepository(private val db: AppDatabase) {
             controlShade = rows["${Prefix}controlShade"]?.toFloatOrNull()?.coerceIn(0f, 1f) ?: usual.controlShade,
             lookup = enumNamed<ReaderLookup>(rows["${Prefix}lookup"]) ?: usual.lookup,
             inlineNext = rows["${Prefix}inlineNext"] != "false",
+            countsAt = rows["${Prefix}countsAt"]?.toIntOrNull()?.coerceIn(50, 100) ?: usual.countsAt,
             incognito = rows["${Prefix}incognito"] == "true",
             keepScreenOn = rows["${Prefix}keepScreenOn"] != "false",
             hideSystemBars = rows["${Prefix}hideSystemBars"] != "false",

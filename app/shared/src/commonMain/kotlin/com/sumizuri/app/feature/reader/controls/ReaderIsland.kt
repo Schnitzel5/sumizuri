@@ -38,6 +38,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -94,15 +95,23 @@ internal fun ReaderIsland(
     // The rows slide in starting from the one nearest the edge the island sits on.
     fun order(row: Int) = if (bottom) 2 - row else row
     val body: @Composable (DockPanel) -> Unit = { shown -> IslandPanelBody(shown, bar, calls, defaultMode) }
+    // Read right to left, the track runs from the right and the next chapter is on the left, the way the pages go.
+    val reversed = state.mode == ReaderMode.RightToLeft
+    val previousEnd: @Composable (ImageVector) -> Unit = { icon ->
+        ChapterEnd(
+            icon,
+            stringResource(Res.string.reader_previous_chapter),
+            previousLabel,
+            state.previousId,
+            calls.onOpenChapter,
+        )
+    }
+    val nextEnd: @Composable (ImageVector) -> Unit = { icon ->
+        ChapterEnd(icon, stringResource(Res.string.reader_next_chapter), nextLabel, state.nextId, calls.onOpenChapter)
+    }
     val track: @Composable (Modifier) -> Unit = { look ->
         Row(look, verticalAlignment = Alignment.CenterVertically) {
-            ChapterEnd(
-                Icons.Outlined.SkipPrevious,
-                stringResource(Res.string.reader_previous_chapter),
-                previousLabel,
-                state.previousId,
-                calls.onOpenChapter,
-            )
+            (if (reversed) nextEnd else previousEnd)(Icons.Outlined.SkipPrevious)
             if (total > 1) {
                 PageTrack(
                     page,
@@ -112,17 +121,12 @@ internal fun ReaderIsland(
                     calls.onJump,
                     Modifier.weight(1f),
                     tagged = true,
+                    reversed = reversed,
                 )
             } else {
                 Spacer(Modifier.weight(1f))
             }
-            ChapterEnd(
-                Icons.Outlined.SkipNext,
-                stringResource(Res.string.reader_next_chapter),
-                nextLabel,
-                state.nextId,
-                calls.onOpenChapter,
-            )
+            (if (reversed) previousEnd else nextEnd)(Icons.Outlined.SkipNext)
         }
     }
     val head: @Composable (Modifier) -> Unit = { look ->
@@ -179,7 +183,7 @@ internal fun ReaderIsland(
                         label = "island",
                     ) { open ->
                         when {
-                            !open -> IslandPill(page, total, resting.orEmpty(), calls.onShowControls)
+                            !open -> IslandPill(page, total, resting.orEmpty(), reversed, calls.onShowControls)
 
                             wide -> CompositionLocalProvider(LocalDockLabels provides false) {
                                 Row(
@@ -251,7 +255,7 @@ private fun IslandPanelBody(shown: DockPanel, bar: BarState, calls: ChromeCalls,
 
 // The resting island: the page and the count with a thin line under them of how far the chapter is read. A tap opens it.
 @Composable
-private fun IslandPill(page: Int, total: Int, text: String, onOpen: () -> Unit) {
+private fun IslandPill(page: Int, total: Int, text: String, reversed: Boolean, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val share = if (total > 1) (page + 1).toFloat() / total else 1f
     Column(
@@ -271,6 +275,7 @@ private fun IslandPill(page: Int, total: Int, text: String, onOpen: () -> Unit) 
                 .height(2.dp)
                 .clip(CircleShape)
                 .background(colors.outlineVariant),
+            contentAlignment = if (reversed) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
             Box(Modifier.fillMaxHeight().fillMaxWidth(share).background(colors.primary))
         }

@@ -315,14 +315,20 @@ class LibraryRepository(private val db: AppDatabase, private val scope: Coroutin
     suspend fun chapterPlace(chapterId: Long): ChapterPlace? = places.of(chapterId)
 
     // Keeps how far a chapter was read. A chapter that was read to its end stays read when it is opened again. The time it was read is when it was finished, or for a chapter still being read, when it was opened, so the history shows it from the start. While the chapter is read the time stays as it is, so the lists that watch reading are not worked out again at every save, and it is set again only when the chapter is finished or opened after a long while.
-    suspend fun saveProgress(titleId: Long, chapterId: Long, position: Double, finished: Boolean) {
+    suspend fun saveProgress(titleId: Long, chapterId: Long, position: Double?, finished: Boolean, part: Double? = null) {
         val now = nowMillis()
         val was = db.progress().get(chapterId)
         val read = finished || was?.read == true
         val kept = was?.readAt?.takeIf { now - it < ReadAgainMs }
         val readAt = if (finished && was?.read != true) now else kept ?: now
-        db.progress().put(ProgressEntity(chapterId, titleId, read = read, readAt = readAt, position = position))
+        db.progress().put(ProgressEntity(chapterId, titleId, read, readAt, position, part))
         onReading?.invoke()
+    }
+
+    // Counts a chapter as read and leaves its place as it is.
+    suspend fun countRead(titleId: Long, chapterId: Long) {
+        val was = db.progress().get(chapterId)
+        saveProgress(titleId, chapterId, was?.position, finished = true, part = was?.part)
     }
 
     // Told each time a place in a chapter is kept, so sync can follow reading.
