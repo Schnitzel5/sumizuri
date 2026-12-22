@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
@@ -30,7 +31,7 @@ import com.sumizuri.app.ui.text.displayName
 import com.sumizuri.app.ui.text.unitCount
 import org.jetbrains.compose.resources.stringResource
 
-// A title as a row on a soft card like the chapter rows: a small cover, the name, and under it the author, the status and the count of chapters. The compact row is thin and has only the name. The marks the person turned on stand at the end of the row, since a small cover has no room for them.
+// A title as a row on a soft card like the chapter rows: a small cover, the name, and under it the author, the status and the count of chapters. The source comes first when its mark is on. The compact row is thin and has the name, with the source at the end. The marks the person turned on stand at the end of the row, since a small cover has no room for them.
 @Composable
 internal fun ListRow(
     title: Title,
@@ -40,6 +41,8 @@ internal fun ListRow(
     hovered: Boolean,
     compact: Boolean,
 ) {
+    val source =
+        if (context.badges.cornerOf(CoverBadgeKind.Source) == CoverCorner.Off) "" else context.shownSourceName(title)
     Row(
         tap
             .fillMaxWidth()
@@ -61,6 +64,7 @@ internal fun ListRow(
             )
             if (!compact) {
                 val facts = listOfNotNull(
+                    source.takeIf { it.isNotBlank() },
                     title.author.takeIf { it.isNotBlank() },
                     stringResource(title.status.label),
                     unitCount(title.kind, title.chapterCount).takeIf { title.chapterCount > 0 },
@@ -75,6 +79,16 @@ internal fun ListRow(
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (compact && source.isNotBlank()) {
+                Text(
+                    source,
+                    Modifier.widthIn(max = 96.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             if (title.sourceState != SourceState.Ready) SourceWarningBadge()
             if (title.favorite && context.favoritesEnabled &&
                 context.badges.cornerOf(CoverBadgeKind.Favorite) != CoverCorner.Off
