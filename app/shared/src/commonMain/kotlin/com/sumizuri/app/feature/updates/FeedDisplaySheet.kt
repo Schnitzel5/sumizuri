@@ -12,6 +12,8 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.display_cover_size
 import com.sumizuri.app.shared.resources.display_row_style
 import com.sumizuri.app.shared.resources.display_style
+import com.sumizuri.app.shared.resources.updates_keep_older
+import com.sumizuri.app.shared.resources.updates_keep_older_hint
 import com.sumizuri.app.shared.resources.updates_side
 import com.sumizuri.app.shared.resources.updates_side_hint
 import com.sumizuri.app.shared.resources.updates_swipe_marks_read
@@ -25,7 +27,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
-// How a feed page is laid out: the style, the rows when it is a list, how big the covers are when it is a grid, and, on the updates page, what shows beside the list and whether a swipe marks a row read. Each choice is saved as it is made.
+// How a feed page is laid out: the style, the rows when it is a list, how big the covers are when it is a grid, and, on the updates page, what shows beside the list, whether a swipe marks a row read and whether older chapters stay. Each choice is saved as it is made.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun FeedDisplaySheet(
@@ -71,6 +73,13 @@ internal fun FeedDisplaySheet(
                             it.copy(swipeMarksRead = on)
                         }
                     }, Res.string.updates_swipe_marks_read_hint)
+                }
+                padded {
+                    SwitchSetting(Res.string.updates_keep_older, prefs.keepOlder, { on ->
+                        onPrefs {
+                            it.copy(keepOlder = on)
+                        }
+                    }, Res.string.updates_keep_older_hint)
                 }
             }
         }

@@ -59,6 +59,20 @@ interface ChapterDao {
     )
     fun observeUnreadUpdates(limit: Int): Flow<List<UpdateRow>>
 
+    // The same with no limit. It starts from the titles, as the count below does, since going through every chapter by date takes many times as long when nothing stops it.
+    @Query(
+        """
+        SELECT c.id, c.titleId, c.number, c.name, c.publishedAt AS at FROM title t
+        CROSS JOIN chapter c ON c.titleId = t.id AND c.publishedAt >= t.addedAt - 86400000 AND c.publishedAt > 0
+        WHERE t.inLibrary = 1
+        AND t.sourceId IN (SELECT id FROM source WHERE enabled = 1)
+        AND NOT EXISTS (SELECT 1 FROM progress p WHERE p.chapterId = c.id AND p.read = 1)
+        AND c.updateCleared = 0
+        ORDER BY c.publishedAt DESC
+        """,
+    )
+    fun observeAllUnreadUpdates(): Flow<List<UpdateRow>>
+
     // How many titles of the library have chapters not read but a source that is missing or off, which the updates page leaves out.
     @Query(
         """
@@ -72,7 +86,7 @@ interface ChapterDao {
     )
     fun observeUnreachableUnreadTitles(): Flow<Int>
 
-    // How many new chapters are not read in all, past the ones the updates page lists, which leaves out titles whose source is missing or off. It is for the badge on its tab and the line under the name of the page. It starts from the titles so the index of title and date reads only the chapters that came after each was added. Only a number comes back.
+    // How many new chapters are not read in all, which leaves out titles whose source is missing or off. It is for the badge on its tab and the line under the name of the page. It starts from the titles so the index of title and date reads only the chapters that came after each was added. Only a number comes back.
     @Query(
         """
         SELECT COUNT(*) FROM title t

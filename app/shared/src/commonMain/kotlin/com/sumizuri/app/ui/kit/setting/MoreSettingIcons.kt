@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.FormatSize
 import androidx.compose.material.icons.outlined.Fullscreen
 import androidx.compose.material.icons.outlined.Height
 import androidx.compose.material.icons.outlined.HighQuality
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.ImportContacts
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.LinearScale
@@ -122,6 +123,7 @@ import com.sumizuri.app.shared.resources.sort_pin_unread
 import com.sumizuri.app.shared.resources.sort_then
 import com.sumizuri.app.shared.resources.sort_then_direction
 import com.sumizuri.app.shared.resources.tap_zones_enabled
+import com.sumizuri.app.shared.resources.updates_keep_older
 import com.sumizuri.app.shared.resources.updates_swipe_marks_read
 import org.jetbrains.compose.resources.StringResource
 
@@ -240,6 +242,8 @@ internal fun moreSettingIconOf(title: StringResource): ImageVector? = when (titl
     Res.string.display_row_style -> Icons.Outlined.ViewAgenda
 
     Res.string.updates_swipe_marks_read -> Icons.Outlined.Swipe
+
+    Res.string.updates_keep_older -> Icons.Outlined.History
 
     Res.string.reader_incognito_switch -> Icons.Outlined.PrivacyTip
 
