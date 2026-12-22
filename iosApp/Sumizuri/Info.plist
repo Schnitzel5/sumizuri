@@ -79,6 +79,8 @@
 	<!-- The lock of the app asks for Face ID. -->
 	<key>NSFaceIDUsageDescription</key>
 	<string>Sumizuri uses Face ID to open the app lock.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Sumizuri saves a page to your photos when you ask it to.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Sumizuri reads a picture you choose, such as one for your profile.</string>
 	<!-- The folder the app and its widgets share. -->

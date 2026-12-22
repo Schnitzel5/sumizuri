@@ -11,7 +11,8 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -38,7 +39,6 @@ import com.sumizuri.app.ui.kit.image.ImageFit
 import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.scroll.mouseDragPager
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 // The space above and below the lines of a page.
 private val Margin = 28.dp
@@ -54,8 +54,8 @@ fun NovelPagedReader(state: ReaderState, view: ReaderView, onOpenChapter: (Long)
     val style = novelStyle(settings, ink)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    // The paragraph the reader is at, kept so a new layout opens where the old one was.
-    var anchor by remember { mutableIntStateOf((view.startFraction * (state.pages.size - 1)).roundToInt()) }
+    // The paragraph the reader is at and how far into it, kept so a new layout opens where the old one was.
+    var anchor by remember { mutableStateOf(NovelSpot(view.startPage, view.startPart)) }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns = if (settings.dual != ReaderDual.Off && maxWidth >= DualWidth) 2 else 1
@@ -71,7 +71,10 @@ fun NovelPagedReader(state: ReaderState, view: ReaderView, onOpenChapter: (Long)
                 InkCircularProgressIndicator(Modifier.padding(top = 120.dp), strokeWidth = 2.dp)
             }
         } else {
-            NovelScreens(laid.chunked(columns), anchor, state, view, style, onOpenChapter) { anchor = it }
+            key(laid, columns) {
+                val screens = remember { laid.chunked(columns) }
+                NovelScreens(screens, anchor, state, view, style, onOpenChapter) { anchor = it }
+            }
         }
     }
 }
@@ -79,23 +82,17 @@ fun NovelPagedReader(state: ReaderState, view: ReaderView, onOpenChapter: (Long)
 @Composable
 private fun NovelScreens(
     screens: List<List<NovelPage>>,
-    anchor: Int,
+    anchor: NovelSpot,
     state: ReaderState,
     view: ReaderView,
     style: TextStyle,
     onOpenChapter: (Long) -> Unit,
-    onAnchor: (Int) -> Unit,
+    onAnchor: (NovelSpot) -> Unit,
 ) {
     val settings = state.settings
     val end = screens.size
-    val first = screens
-        .indexOfFirst { screen ->
-            screen.any { page ->
-                page.chunks.any {
-                    it.paragraph >= anchor
-                }
-            }
-        }.coerceAtLeast(0)
+    val starts = remember(screens) { startsOf(screens) }
+    val first = starts.indexOfLast { it <= anchor }.coerceAtLeast(0)
     val pager = rememberPagerState(initialPage = first) { end + 1 }
     val scope = rememberCoroutineScope()
 
@@ -114,13 +111,9 @@ private fun NovelScreens(
     LaunchedEffect(pager, screens) {
         snapshotFlow { pager.currentPage }.collect { index ->
             view.onPage(index.coerceAtMost(end - 1))
-            screens
-                .getOrNull(index)
-                ?.first()
-                ?.chunks
-                ?.first()
-                ?.let { onAnchor(it.paragraph) }
-            view.onProgress(index.coerceAtMost(end - 1), index.coerceAtMost(end - 1), end)
+            val screen = index.coerceAtMost(end - 1)
+            onAnchor(starts[screen])
+            view.onProgress(readerSpotOf(starts, screen, state.pages.size))
         }
     }
 

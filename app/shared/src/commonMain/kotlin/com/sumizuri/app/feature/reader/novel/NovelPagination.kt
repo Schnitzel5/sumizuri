@@ -4,6 +4,7 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Constraints
 import com.sumizuri.app.feature.reader.ReaderPage
+import com.sumizuri.app.feature.reader.view.ReaderSpot
 import kotlinx.coroutines.yield
 import kotlin.math.roundToInt
 
@@ -66,6 +67,41 @@ suspend fun paginate(
 
 // A run of lines from one paragraph. It is the first of its paragraph when the paragraph starts there, and the rest of a paragraph that went on from the page before otherwise.
 data class NovelChunk(val text: String, val paragraph: Int, val first: Boolean, val picture: String? = null)
+
+// A place in the words: the paragraph and how far into it, from 0 to 1.
+data class NovelSpot(val paragraph: Int, val part: Float) : Comparable<NovelSpot> {
+    override fun compareTo(other: NovelSpot): Int = compareValuesBy(this, other, { it.paragraph }, { it.part })
+}
+
+// Where each screen starts in the words.
+fun startsOf(screens: List<List<NovelPage>>): List<NovelSpot> {
+    val chunks = screens.map { screen -> screen.flatMap { it.chunks } }
+    val lengths = chunks.flatten().groupingBy { it.paragraph }.fold(0) { sum, chunk -> sum + chunk.text.length }
+    val before = HashMap<Int, Int>()
+    return chunks.map { screen ->
+        val head = screen.first().paragraph
+        val start = NovelSpot(head, (before[head] ?: 0).toFloat() / (lengths[head] ?: 0).coerceAtLeast(1))
+        for (chunk in screen) before[chunk.paragraph] = (before[chunk.paragraph] ?: 0) + chunk.text.length
+        start
+    }
+}
+
+// The place of one screen, told in paragraphs, so a scroll of the same words opens at the same one.
+fun readerSpotOf(starts: List<NovelSpot>, screen: Int, paragraphs: Int): ReaderSpot {
+    val here = starts[screen]
+    val next = starts.getOrNull(screen + 1)
+    // The next screen starts at a new paragraph, or partway through the one that ends this screen.
+    val split = next != null && next.part > 0f
+    val reached = if (next == null) {
+        paragraphs - 1
+    } else if (split) {
+        next.paragraph
+    } else {
+        next.paragraph - 1
+    }
+    val seen = if (split) next.part else 1f
+    return ReaderSpot(here.paragraph, here.part, reached, seen, paragraphs, left = starts.lastIndex - screen)
+}
 
 // What fits on one screen of text, from the end of one chunk to the start of the next.
 data class NovelPage(val chunks: List<NovelChunk>)

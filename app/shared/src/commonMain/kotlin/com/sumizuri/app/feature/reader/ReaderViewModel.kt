@@ -13,6 +13,7 @@ import com.sumizuri.app.data.sources.SourceRepository
 import com.sumizuri.app.feature.comments.CommentsTarget
 import com.sumizuri.app.feature.reader.novel.hasWords
 import com.sumizuri.app.feature.reader.novel.wordCount
+import com.sumizuri.app.feature.reader.view.ReaderSpot
 import com.sumizuri.app.feature.reader.view.looksLikeStrip
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.reader_chapter_gone
@@ -27,7 +28,6 @@ import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.source.repo.pictureHeaders
 import com.sumizuri.app.source.valueOrNull
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -36,14 +36,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import kotlin.math.roundToInt
-import kotlin.time.Duration.Companion.milliseconds
-
-// A position this close to the end counts as finished, so opening the chapter again starts from the top.
-private const val FinishedAt = 0.99
-
-// The place in a chapter is saved at most this often while reading, and at once when a chapter is finished or the reader is left. Every save makes the lists that watch reading work themselves out again, which can hitch the page while it scrolls.
-private const val SaveEveryMs = 5_000L
 
 // This close to the end of a chapter, the pages of the next one are asked for, so turning to it does not wait for the source.
 private const val ReadNextWithin = 3
@@ -65,9 +57,7 @@ class ReaderViewModel(
     private var source: Source? = null
     private var installed: InstalledSource? = null
 
-    // The page last kept for each chapter in this visit, and the chapters whose last page has been on the screen.
-    private val kept = mutableMapOf<Long, Int>()
-    private val finished = mutableSetOf<Long>()
+    private val places = PlaceKeeper(library, auto, viewModelScope)
     private var appending = false
 
     // The chapters whose next chapter was asked for early already.
@@ -75,30 +65,21 @@ class ReaderViewModel(
     private var chapterList: Job? = null
     private var settingsJob: Job? = null
 
-    // The furthest place reached that is not saved yet. Every save makes the lists that show reading work themselves out again, so the place is saved at most once in a while, and at once when a chapter is finished or left.
-    private class PendingSave(val titleId: Long, val chapterId: Long, val position: Double)
-    private var pending: PendingSave? = null
-    private var saveJob: Job? = null
-
-    private fun flushProgress() {
-        val save = pending ?: return
-        pending = null
-        saveJob?.cancel()
-        saveJob = null
-        viewModelScope.launch { library.saveProgress(save.titleId, save.chapterId, save.position, finished = false) }
-    }
-
     // Called when the reader leaves the screen, so the place is saved before the title page reads it.
     fun onLeave() {
-        flushProgress()
+        places.flush()
         auto.onReaderLeft()
     }
 
+    // Called when the app goes out of sight, since the system may end it there.
+    fun onHidden() = places.flush()
+
+    // Called when a slider or a key jumps to a page, which does not count as reading up to it.
+    fun onJump() = places.onJump()
+
     // Called each time the reader is shown. The model outlives the page, so it forgets the last visit and reads the saved place again.
     fun open() {
-        flushProgress()
-        kept.clear()
-        finished.clear()
+        places.start()
         appending = false
         mutableState.value = ReaderState()
         chapterList?.cancel()
@@ -167,43 +148,12 @@ class ReaderViewModel(
         viewModelScope.launch { load() }
     }
 
-    // Called with the page in view and the furthest page on the screen. The place kept is the page in view, so going back a few pages and leaving opens there next time. A chapter is read once its last page has been on the screen.
-    fun onProgress(shown: Int, reached: Int, count: Int) {
-        readNextAhead(reached, count)
+    // Called each time the reader moves, with the place they are at.
+    fun onProgress(spot: ReaderSpot) {
+        readNextAhead(spot)
         val now = mutableState.value
         val titleId = place?.titleId ?: return
-        if (now.settings.incognito) return
-        // One chapter on the screen, as in the turned pages, counts its pages the way the viewer does. A scroll over several chapters knows each chapter's own count.
-        val many = now.segments.size > 1
-        fun segmentOf(index: Int) = if (many) now.segments.at(index) else now.segments.firstOrNull()
-        fun localOf(index: Int, segment: ReaderSegment) = if (many) index - segment.start else index
-        fun totalOf(segment: ReaderSegment) = if (many) segment.count else count
-        segmentOf(reached)?.let { segment ->
-            val total = totalOf(segment)
-            if (total > 0 && localOf(reached, segment) >= total - 1 && finished.add(segment.chapterId)) {
-                viewModelScope.launch {
-                    library.saveProgress(titleId, segment.chapterId, 1.0, finished = true)
-                    auto.onFinished(titleId, segment.chapterId)
-                }
-            }
-        }
-        val segment = segmentOf(shown) ?: return
-        val total = totalOf(segment)
-        val local = localOf(shown, segment)
-        if (total == 0 || kept[segment.chapterId] == local) return
-        kept[segment.chapterId] = local
-        val last = total - 1
-        val position = if (last <= 0) 1.0 else (local.toDouble() / last).coerceIn(0.0, 1.0)
-        // A place in another chapter saves the one before at once.
-        if (pending?.chapterId != segment.chapterId) flushProgress()
-        pending = PendingSave(titleId, segment.chapterId, position)
-        if (saveJob?.isActive != true) {
-            saveJob = viewModelScope.launch {
-                delay(SaveEveryMs.milliseconds)
-                saveJob = null
-                flushProgress()
-            }
-        }
+        if (!now.settings.incognito) places.onSpot(titleId, now.segments, spot, now.settings.countsAt)
     }
 
     // Called with the page in view. When the scroll has gone on into another chapter, that chapter becomes the one the bars talk about.
@@ -218,15 +168,14 @@ class ReaderViewModel(
     }
 
     // Near the end of a chapter the page list of the next one is asked for once and kept a while, so opening it is at once. A chapter saved to the device needs nothing.
-    private fun readNextAhead(index: Int, count: Int) {
+    private fun readNextAhead(spot: ReaderSpot) {
         val now = mutableState.value
         val many = now.segments.size > 1
-        val segment = (if (many) now.segments.at(index) else now.segments.firstOrNull()) ?: return
-        val local = if (many) index - segment.start else index
-        val total = if (many) segment.count else count
+        val segment = (if (many) now.segments.at(spot.reached) else now.segments.firstOrNull()) ?: return
+        val left = if (many) segment.count - 1 - (spot.reached - segment.start) else spot.left
         val next = segment.nextId ?: return
         val opened = source ?: return
-        if (total - 1 - local > ReadNextWithin || !readAhead.add(segment.chapterId)) return
+        if (left > ReadNextWithin || !readAhead.add(segment.chapterId)) return
         viewModelScope.launch {
             val here = library.chapterPlace(next) ?: return@launch
             if (savedChapterPages(downloads, here.titleId, here.id) != null) return@launch
@@ -367,7 +316,7 @@ class ReaderViewModel(
 
     // Shows the pages of the chapter, from the place the reader left it.
     private suspend fun show(here: ChapterPlace, shown: List<ReaderPage>, base: String, headers: Map<String, String>) {
-        val saved = here.position?.takeIf { it < FinishedAt } ?: 0.0
+        val (startPage, startPart) = here.startIn(shown.size)
         val needsLook = shown.first().imageUrl != null &&
             reading.titleMode(here.titleId) == null && !reading.modeChecked(here.titleId)
         mutableState.update {
@@ -377,8 +326,8 @@ class ReaderViewModel(
                 segments = listOf(segmentOf(here, 0, shown.size, base)),
                 modeKnown = !needsLook,
                 imageHeaders = headers,
-                startIndex = (saved * (shown.size - 1)).roundToInt(),
-                startFraction = saved,
+                startIndex = startPage,
+                startPart = startPart,
                 words = if (hasWords(shown)) wordCount(shown) else 0,
             )
         }

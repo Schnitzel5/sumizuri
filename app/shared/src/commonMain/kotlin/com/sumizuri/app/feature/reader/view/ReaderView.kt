@@ -4,14 +4,14 @@ import com.sumizuri.app.data.model.controls.ReaderAction
 
 // What a viewer is told about the reading in progress. It starts at a page, goes to a page when asked, and says which page it shows and how far the reader has got.
 class ReaderView(
+    // The page of the source to start at and how far into it.
     val startPage: Int,
+    val startPart: Float,
     val jump: Int?,
     val onJumped: () -> Unit,
     val onPage: (Int) -> Unit,
-    // The page in view, the furthest page on the screen and how many pages there are.
-    val onProgress: (shown: Int, reached: Int, count: Int) -> Unit,
-    // How far into the chapter the reader was, from 0 to 1, and a way to say how many pages the viewer made of it when that is not the number of pages the source gave.
-    val startFraction: Double,
+    val onProgress: (ReaderSpot) -> Unit,
+    // Says how many pages the viewer made of the chapter when that is not the number of pages the source gave.
     val onCount: (Int) -> Unit,
     val onToggleControls: () -> Unit,
     // Does what the viewer does not do itself, such as opening the next chapter or the options, with the value a key set for it. It says whether it did.
