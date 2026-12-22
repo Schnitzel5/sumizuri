@@ -1,10 +1,14 @@
 package com.sumizuri.app.ui.kit.input
 
+import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -46,7 +50,7 @@ actual fun rememberFileSaver(onDone: (Boolean) -> Unit): (name: String, file: Pa
     // The file waits here while the person picks where it goes.
     val waiting = remember { mutableStateOf<Path?>(null) }
     val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        rememberLauncherForActivityResult(NewFile()) { uri ->
             val file = waiting.value
             waiting.value = null
             if (uri == null || file == null) {
@@ -72,8 +76,25 @@ actual fun rememberFileSaver(onDone: (Boolean) -> Unit): (name: String, file: Pa
         }
     return { name, file ->
         waiting.value = file
-        launcher.launch(name)
+        // A device without a files app has nothing that can ask for the place.
+        try {
+            launcher.launch(name)
+        } catch (_: ActivityNotFoundException) {
+            waiting.value = null
+            latest.value(false)
+        }
     }
+}
+
+// Asks where a new file goes. A picture says that it is one, so the gallery finds it, and any other file goes as plain bytes, which keeps its name as it is.
+private class NewFile : ActivityResultContract<String, Uri?>() {
+    override fun createIntent(context: Context, input: String): Intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+        .addCategory(Intent.CATEGORY_OPENABLE)
+        .setType(pictureTypeOf(input) ?: "application/octet-stream")
+        .putExtra(Intent.EXTRA_TITLE, input)
+
+    override fun parseResult(resultCode: Int, intent: Intent?): Uri? =
+        intent.takeIf { resultCode == Activity.RESULT_OK }?.data
 }
 
 @Composable

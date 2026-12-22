@@ -276,6 +276,8 @@ private fun Reader(state: ReaderState, actions: ReaderActions, translator: Reade
                         PageMenuPanel(
                             page + 1,
                             address,
+                            state.imageHeaders,
+                            held.descramble,
                             onSetCover = if (held.descramble == null) ({ actions.onSetCover(address) }) else null,
                             onOpenBrowser = state.webUrl?.let { url -> { openSite(url) } },
                             onDismiss = close,

@@ -23,11 +23,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,14 +40,19 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import com.sumizuri.app.core.quietly
+import com.sumizuri.app.data.local.isLocalAddress
+import com.sumizuri.app.feature.reader.view.pageFile
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.close
 import com.sumizuri.app.shared.resources.reader_open_browser
 import com.sumizuri.app.shared.resources.reader_page_copy_link
 import com.sumizuri.app.shared.resources.reader_page_menu_title
+import com.sumizuri.app.shared.resources.reader_page_not_saved
 import com.sumizuri.app.shared.resources.reader_page_save
+import com.sumizuri.app.shared.resources.reader_page_saved
 import com.sumizuri.app.shared.resources.reader_page_set_cover
 import com.sumizuri.app.shared.resources.reader_page_share
+import com.sumizuri.app.source.model.Descramble
 import com.sumizuri.app.ui.kit.dock.DockAction
 import com.sumizuri.app.ui.kit.dock.LocalDockLabels
 import com.sumizuri.app.ui.kit.dock.PanelHead
@@ -56,28 +62,26 @@ import com.sumizuri.app.ui.kit.input.canShareFiles
 import com.sumizuri.app.ui.kit.input.rememberCopyText
 import com.sumizuri.app.ui.kit.input.rememberFileSaver
 import com.sumizuri.app.ui.kit.input.rememberFileSharer
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import okio.FileSystem
 import okio.Path
-import okio.buffer
-import okio.use
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-
-// The extensions a saved picture can have, and the one used when the address does not say.
-private val Extensions = setOf("jpg", "jpeg", "png", "webp", "gif", "avif")
-private const val UsualExtension = "jpg"
 
 // How tall the picture of the page is at the head of the panel.
 private val BannerHeight = 88.dp
 
-// What a long press on a page offers, as a panel the island grows to hold: saving or sharing the picture as a file, making it the cover of the title, and copying its address. The picture is taken from the copy the reader already holds, so a page that is not kept on the device cannot be saved or shared. The cover is not offered when it is null, as for a page that is shuffled.
+// How long the panel says that a picture was saved before it closes.
+private const val SavedMs = 1_200L
+
+// What a long press on a page offers, as a panel the island grows to hold: saving or sharing the picture as a file, making it the cover of the title, and copying its address. The picture is taken from wherever the page is kept, so a saved chapter and a file on the device work like a page from a site. The cover is not offered when it is null, as for a page that is shuffled.
 @Composable
 fun PageMenuPanel(
     number: Int,
     address: String,
+    headers: Map<String, String>,
+    descramble: Descramble?,
     onSetCover: (() -> Unit)?,
     onOpenBrowser: (() -> Unit)?,
     onDismiss: () -> Unit,
@@ -87,41 +91,48 @@ fun PageMenuPanel(
     val copy = rememberCopyText()
     val share = rememberFileSharer()
     val made = remember { mutableStateOf<Path?>(null) }
-    val saveFile = rememberFileSaver { _ ->
+    // The picture is being read, so a second tap does nothing until it is there.
+    var busy by remember(address) { mutableStateOf(false) }
+    var note by remember(address) { mutableStateOf<StringResource?>(null) }
+    val saveFile = rememberFileSaver { saved ->
         made.value?.let { quietly { FileSystem.SYSTEM.delete(it) } }
+        busy = false
+        note = if (saved) Res.string.reader_page_saved else Res.string.reader_page_not_saved
+    }
+    LaunchedEffect(note) {
+        if (note != Res.string.reader_page_saved) return@LaunchedEffect
+        delay(SavedMs)
         onDismiss()
     }
-    val saveable by produceState(false, address) {
-        value = withContext(Dispatchers.IO) {
-            val snapshot = PageImages.get(context).diskCache?.openSnapshot(address)
-            snapshot?.close()
-            snapshot != null
+
+    fun withFile(use: (Path) -> Unit) {
+        if (busy) return
+        busy = true
+        note = null
+        scope.launch {
+            val file = pageFile(context, address, headers, descramble, "page-$number")
+            if (file == null) {
+                busy = false
+                note = Res.string.reader_page_not_saved
+            } else {
+                use(file)
+            }
         }
     }
     val actions = buildList {
-        if (saveable) {
-            add(
-                PageAction(Icons.Outlined.Download, stringResource(Res.string.reader_page_save)) {
-                    scope.launch {
-                        val name = "page-$number.${extensionOf(address)}"
-                        val file = withContext(Dispatchers.IO) { copyOut(context, address, name) }
-                        if (file == null) {
-                            onDismiss()
-                        } else {
-                            made.value = file
-                            saveFile(name, file)
-                        }
-                    }
-                },
-            )
-        }
-        if (saveable && canShareFiles()) {
+        add(
+            PageAction(Icons.Outlined.Download, stringResource(Res.string.reader_page_save)) {
+                withFile { file ->
+                    made.value = file
+                    saveFile(file.name, file)
+                }
+            },
+        )
+        if (canShareFiles()) {
             add(
                 PageAction(Icons.Outlined.Share, stringResource(Res.string.reader_page_share)) {
-                    scope.launch {
-                        val name = "page-$number.${extensionOf(address)}"
-                        val file = withContext(Dispatchers.IO) { copyOut(context, address, name) }
-                        if (file != null) share(name, file)
+                    withFile { file ->
+                        share(file.name, file)
                         onDismiss()
                     }
                 },
@@ -135,12 +146,15 @@ fun PageMenuPanel(
                 },
             )
         }
-        add(
-            PageAction(Icons.Outlined.Link, stringResource(Res.string.reader_page_copy_link)) {
-                copy(address)
-                onDismiss()
-            },
-        )
+        // The address of a picture on the device means nothing outside the app.
+        if (!isLocalAddress(address)) {
+            add(
+                PageAction(Icons.Outlined.Link, stringResource(Res.string.reader_page_copy_link)) {
+                    copy(address)
+                    onDismiss()
+                },
+            )
+        }
         if (onOpenBrowser != null) {
             add(
                 PageAction(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(Res.string.reader_open_browser)) {
@@ -152,13 +166,21 @@ fun PageMenuPanel(
     }
     val title = stringResource(Res.string.reader_page_menu_title, number)
     Column(Modifier.verticalScroll(rememberScrollState())) {
-        // The page kept on the device heads the panel as a wide picture with its number and the close button on it, and the actions sit under it. A page that is not kept has the plain head.
-        if (saveable) PageBanner(address, title, onDismiss) else PanelHead(title, onDismiss)
+        // The page heads the panel as a wide picture with its number and the close button on it, and the actions sit under it. A shuffled page has the plain head, since its picture would show shuffled.
+        if (descramble == null) PageBanner(address, headers, title, onDismiss) else PanelHead(title, onDismiss)
         // The actions in one row, drawn as the buttons of the dock with their names, so the panel stays low over the page.
         CompositionLocalProvider(LocalDockLabels provides true) {
             Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
                 for (action in actions) DockAction(action.icon, action.label, false, action.onClick)
             }
+        }
+        note?.let { said ->
+            Text(
+                stringResource(said),
+                Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -168,9 +190,9 @@ private class PageAction(val icon: ImageVector, val label: String, val onClick: 
 
 // The page as a wide picture across the panel, its middle shown, darkened at the bottom where its number sits, with the close button in a corner.
 @Composable
-private fun PageBanner(address: String, title: String, onClose: () -> Unit) {
+private fun PageBanner(address: String, headers: Map<String, String>, title: String, onClose: () -> Unit) {
     val context = LocalPlatformContext.current
-    val request = remember(address) { buildImageRequest(context, address) }
+    val request = remember(address, headers) { buildImageRequest(context, address, headers) }
     Box(
         Modifier
             .fillMaxWidth()
@@ -201,37 +223,5 @@ private fun PageBanner(address: String, title: String, onClose: () -> Unit) {
                 contentColor = Color.White,
             ),
         ) { Icon(Icons.Outlined.Close, stringResource(Res.string.close)) }
-    }
-}
-
-private fun extensionOf(address: String): String {
-    val name = address.substringBefore('?').substringBefore('#').substringAfterLast('/')
-    val extension = name.substringAfterLast('.', "").lowercase()
-    return if (extension in Extensions) extension else UsualExtension
-}
-
-// Copies the kept file of a picture to a file of its own in the temporary folder, or gives null when it is not kept.
-private fun copyOut(context: coil3.PlatformContext, address: String, name: String): Path? {
-    val cache = PageImages.get(context).diskCache ?: return null
-    val snapshot = cache.openSnapshot(address) ?: return null
-    return try {
-        val target = FileSystem.SYSTEM_TEMPORARY_DIRECTORY
-            .resolve("sumizuri_save")
-            .also { FileSystem.SYSTEM.createDirectories(it) }
-            .resolve(name)
-        FileSystem.SYSTEM
-            .source(snapshot.data)
-            .buffer()
-            .use { from ->
-                FileSystem.SYSTEM
-                    .sink(target)
-                    .buffer()
-                    .use { to -> to.writeAll(from) }
-            }
-        target
-    } catch (_: Exception) {
-        null
-    } finally {
-        snapshot.close()
     }
 }

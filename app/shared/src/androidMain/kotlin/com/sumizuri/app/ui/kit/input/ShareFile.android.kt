@@ -25,7 +25,7 @@ actual fun rememberFileSharer(): (name: String, file: Path) -> Unit {
                 File(file.toString()).copyTo(copy, overwrite = true)
                 val uri = FileProvider.getUriForFile(context, "${context.packageName}.updates", copy)
                 val send = Intent(Intent.ACTION_SEND).apply {
-                    type = mimeOf(name)
+                    type = pictureTypeOf(name) ?: "application/octet-stream"
                     putExtra(Intent.EXTRA_STREAM, uri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
@@ -35,10 +35,12 @@ actual fun rememberFileSharer(): (name: String, file: Path) -> Unit {
     }
 }
 
-private fun mimeOf(name: String): String = when (name.substringAfterLast('.', "").lowercase()) {
+// The type of a picture by the ending of its name, or null for a file that is no picture.
+internal fun pictureTypeOf(name: String): String? = when (name.substringAfterLast('.', "").lowercase()) {
     "png" -> "image/png"
     "webp" -> "image/webp"
     "gif" -> "image/gif"
     "avif" -> "image/avif"
-    else -> "image/jpeg"
+    "jpg", "jpeg" -> "image/jpeg"
+    else -> null
 }
