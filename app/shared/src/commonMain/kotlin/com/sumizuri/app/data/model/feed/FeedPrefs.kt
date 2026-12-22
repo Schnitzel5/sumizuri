@@ -38,4 +38,6 @@ data class FeedPrefs(
     // A swipe on a row marks it read. Off, a swipe sideways changes the shelf.
     val swipeMarksRead: Boolean = false,
     val upcomingSide: UpcomingSide = UpcomingSide.Calendar,
+    // The updates page keeps every new chapter until it is read or cleared. Off, it lists only the newest.
+    val keepOlder: Boolean = true,
 )

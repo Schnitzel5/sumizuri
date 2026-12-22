@@ -62,6 +62,9 @@ internal fun UpdatesScreen(state: UpdatesState, calls: UpdatesCalls) {
     // With nothing to swipe between, rows keep their swipe to mark read.
     val rowSwipe = prefs.swipeMarksRead || state.tabs.size < 2
 
+    // A step of the check for new chapters changes the state but not the list, so a long list is not grouped again at every step.
+    val groups = remember(state.items, grid, state.now) { groupByHeading(state.items, grid, state.now) }
+
     // Marks the items read and offers to take that back for a moment.
     fun markRead(items: List<UpdateItem>) {
         calls.onMarkRead(items, true)
@@ -150,7 +153,7 @@ internal fun UpdatesScreen(state: UpdatesState, calls: UpdatesCalls) {
                                 )
                             }
                         }
-                        for ((heading, group) in groupByHeading(state.items, grid, state.now)) {
+                        for ((heading, group) in groups) {
                             // Every style can mark a whole day or week read from its heading.
                             feedHeading(heading, group, !grid) { markRead(group) }
                             feed(

@@ -137,7 +137,7 @@ class UpdatesViewModel(
         viewModelScope.launch { library.setUpdatesCleared(ids, true) }
     }
 
-    // Clears what the page lists, or every new chapter when nothing is narrowed, since the page lists only the newest.
+    // Clears what the page lists, or every new chapter when nothing is narrowed, also those past the newest when only they are listed.
     fun onClearAll() {
         val now = state.value
         if (now.kind != null || now.shelf != null) return onClear(now.items)

@@ -59,9 +59,6 @@ private const val ReadingsLimit = 400
 // Ids are sent to the database in parts, since a query takes only so many.
 private const val BulkChunk = 500
 
-// How many chapters the updates page reads, before the ones of a day are folded together.
-private const val UpdatesLimit = 200
-
 // A chapter opened again after this long counts as read again, and moves up the history.
 private const val ReadAgainMs = 30 * 60 * 1000L
 
@@ -73,6 +70,7 @@ class LibraryRepository(private val db: AppDatabase, private val scope: Coroutin
     val edits = TitleEdits(db)
 
     private val counts = UnreadCounts(db)
+    private val news = NewChapters(db, counts)
 
     // Titles load alone and the unread counts join in later, so the grid never waits for the counts.
     private val unread: Flow<Map<Long, UnreadCount>> = counts.all.shareHere()
@@ -185,17 +183,17 @@ class LibraryRepository(private val db: AppDatabase, private val scope: Coroutin
 
     val updates: Flow<List<FeedItem>> = feed(db.chapters().observeUpdates(FeedLimit))
 
-    // The newest chapters that are not read, for the updates page, of the titles whose source can be asked.
-    val unreadUpdates: Flow<List<UpdateRow>> = counts.shown(db.chapters().observeUnreadUpdates(UpdatesLimit))
+    // The new chapters that are not read, for the updates page, of the titles whose source can be asked.
+    val unreadUpdates: Flow<List<UpdateRow>> = news.rows
 
     // How many titles with chapters not read the updates page leaves out, because their source is missing or off.
     val unreachableUnreadTitles: Flow<Int> = db.chapters().observeUnreachableUnreadTitles()
 
     // The number for the badge of the updates tab, counted the way the page shows them.
-    val unreadUpdateCount: Flow<Int> = counts.shownNumber(db.chapters().observeUnreadUpdateCount()).shareHere()
+    val unreadUpdateCount: Flow<Int> = news.count.shareHere()
 
     // The badge number on a TV, which counts the new episodes of videos only.
-    val unreadVideoUpdateCount: Flow<Int> = counts.shownNumber(db.chapters().observeUnreadUpdateCountOfKind(Kind.Anime.code), Kind.Anime.code).shareHere()
+    val unreadVideoUpdateCount: Flow<Int> = news.videoCount.shareHere()
 
     val history: Flow<List<FeedItem>> = feed(db.progress().observeHistory(FeedLimit))
 

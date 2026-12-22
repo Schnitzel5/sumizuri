@@ -810,6 +810,8 @@
     <string name="display_row_style">Rows</string>
     <string name="updates_swipe_marks_read">Swipe a row to mark it read</string>
     <string name="updates_swipe_marks_read_hint">When off, swiping sideways switches shelves, like in the library.</string>
+    <string name="updates_keep_older">Keep older updates</string>
+    <string name="updates_keep_older_hint">New chapters stay here until you read or clear them. When off, only the newest 200 are listed and counted.</string>
     <string name="updates_side">Beside the list</string>
     <string name="updates_side_hint">On a wide window, what comes next shows to the right of the list. When off, it opens from the calendar button.</string>
     <string name="updates_side_off">Off</string>
