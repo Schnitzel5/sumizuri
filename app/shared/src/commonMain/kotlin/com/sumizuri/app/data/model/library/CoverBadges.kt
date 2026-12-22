@@ -47,7 +47,7 @@ data class CoverBadgeLayout(private val placed: Map<CoverBadgeKind, CoverCorner>
         private val Usual = mapOf(
             CoverBadgeKind.Unread to CoverCorner.TopEnd,
             CoverBadgeKind.Status to CoverCorner.Off,
-            CoverBadgeKind.Source to CoverCorner.Off,
+            CoverBadgeKind.Source to CoverCorner.BottomEnd,
             CoverBadgeKind.Language to CoverCorner.Off,
             CoverBadgeKind.Favorite to CoverCorner.TopStart,
         )
