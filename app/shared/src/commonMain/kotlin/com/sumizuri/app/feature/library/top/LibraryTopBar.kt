@@ -30,6 +30,7 @@ import com.sumizuri.app.feature.library.LibraryCalls
 import com.sumizuri.app.feature.library.LibraryState
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.display_shelves
+import com.sumizuri.app.shared.resources.download_some_failed
 import com.sumizuri.app.shared.resources.download_title
 import com.sumizuri.app.shared.resources.library_cancel_update
 import com.sumizuri.app.shared.resources.library_display
@@ -79,9 +80,17 @@ internal fun LibraryTopBar(
                 calls.onCancelUpdate,
             ) { Icon(Icons.Outlined.Close, stringResource(Res.string.library_cancel_update)) }
         }
-        // While chapters are being saved to the device, a button with how many are left leads to them.
-        val downloading by LocalAppContainer.current.downloads.active
-            .collectAsStateWithLifecycle(0)
+        // While chapters are being saved to the device, a button with how many are left leads to them. It stays while some that failed are left, so they are not missed.
+        val downloads = LocalAppContainer.current.downloads
+        val downloading by downloads.active.collectAsStateWithLifecycle(0)
+        val failed by downloads.failed.collectAsStateWithLifecycle(0)
+        if (downloading == 0 && failed > 0) {
+            IconButton(calls.onOpenDownloads) {
+                BadgedBox(badge = { Badge { Text("!") } }) {
+                    Icon(Icons.Outlined.Download, stringResource(Res.string.download_some_failed))
+                }
+            }
+        }
         if (downloading > 0) {
             IconButton(calls.onOpenDownloads) {
                 BadgedBox(badge = {

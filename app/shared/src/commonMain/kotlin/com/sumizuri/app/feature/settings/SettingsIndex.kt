@@ -84,6 +84,8 @@ import com.sumizuri.app.shared.resources.display_progress
 import com.sumizuri.app.shared.resources.display_style
 import com.sumizuri.app.shared.resources.display_title
 import com.sumizuri.app.shared.resources.download_ahead
+import com.sumizuri.app.shared.resources.download_chapters_at_once
+import com.sumizuri.app.shared.resources.download_try_again
 import com.sumizuri.app.shared.resources.download_delete_after
 import com.sumizuri.app.shared.resources.download_delete_on_mark
 import com.sumizuri.app.shared.resources.download_keep_bookmarked
@@ -293,7 +295,7 @@ internal fun settingsPages(now: SettingsNow, opens: SettingsOpens): List<Setting
         add(page(SettingsGroup.Reading, Icons.Outlined.TouchApp, stringResource(Res.string.controls_title), stringResource(Res.string.controls_hint), controlsItems, SettingsTarget.Controls))
 
         // Data: what is kept and moved, the backups, and the tools that mend the library.
-        add(page(SettingsGroup.Data, Icons.Outlined.Download, stringResource(Res.string.download_title), stringResource(Res.string.download_settings_hint), listOf(Res.string.download_queue_open, Res.string.download_place, Res.string.download_pause, Res.string.download_retry_all, Res.string.download_wifi_only, Res.string.download_pages_at_once, Res.string.download_new, Res.string.download_new_limit, Res.string.download_skip_shelves, Res.string.download_ahead, Res.string.download_delete_after, Res.string.download_delete_on_mark, Res.string.download_keep_bookmarked), SettingsTarget.DownloadOptions))
+        add(page(SettingsGroup.Data, Icons.Outlined.Download, stringResource(Res.string.download_title), stringResource(Res.string.download_settings_hint), listOf(Res.string.download_queue_open, Res.string.download_place, Res.string.download_pause, Res.string.download_retry_all, Res.string.download_wifi_only, Res.string.download_pages_at_once, Res.string.download_chapters_at_once, Res.string.download_try_again, Res.string.download_new, Res.string.download_new_limit, Res.string.download_skip_shelves, Res.string.download_ahead, Res.string.download_delete_after, Res.string.download_delete_on_mark, Res.string.download_keep_bookmarked), SettingsTarget.DownloadOptions))
         add(page(SettingsGroup.Data, Icons.Outlined.SettingsBackupRestore, stringResource(Res.string.settings_import_page), stringResource(Res.string.settings_import_page_hint), listOf(Res.string.settings_backup), SettingsTarget.Import))
         add(page(SettingsGroup.Data, Icons.Outlined.PieChart, stringResource(Res.string.settings_storage), stringResource(Res.string.settings_storage_hint), listOf(Res.string.storage_image_cache, Res.string.storage_page_cache, Res.string.storage_path_database, Res.string.storage_path_images), SettingsTarget.Storage))
         add(page(SettingsGroup.Data, Icons.Outlined.FolderOpen, stringResource(Res.string.storage_group_paths), stringResource(Res.string.storage_paths_hint), listOf(Res.string.place_downloads, Res.string.place_backups, Res.string.place_manga, Res.string.place_novels) + listOfNotNull(Res.string.place_library.takeIf { libraryPlace() != null }), SettingsTarget.Locations))

@@ -6,11 +6,12 @@ import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
 import coil3.network.ktor3.KtorNetworkFetcherFactory
+import com.sumizuri.app.data.net.AsksHomeNetwork
 import com.sumizuri.app.source.host.net.ImageHost
 import io.ktor.client.HttpClient
 
 // One network client for the covers and the pages, so pictures from the same site reuse their connections.
-private val pictureClient = lazy { HttpClient() }
+private val pictureClient = lazy { HttpClient { install(AsksHomeNetwork) } }
 
 // The most memory the covers may take, whatever the share is. A cover is drawn at the size it is shown, a few hundred kilobytes, so this holds several hundred.
 private const val MaxMemoryBytes = 128L * 1024 * 1024

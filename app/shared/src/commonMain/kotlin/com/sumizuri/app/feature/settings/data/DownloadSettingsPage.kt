@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sumizuri.app.data.LocalAppContainer
 import com.sumizuri.app.data.download.AheadChoices
+import com.sumizuri.app.data.download.ChaptersAtOnceChoices
 import com.sumizuri.app.data.download.DeleteAfterChoices
 import com.sumizuri.app.data.download.DownloadPrefs
 import com.sumizuri.app.data.download.NewLimitChoices
@@ -37,6 +38,8 @@ import com.sumizuri.app.shared.resources.count_off
 import com.sumizuri.app.shared.resources.download_ahead
 import com.sumizuri.app.shared.resources.download_ahead_saved
 import com.sumizuri.app.shared.resources.download_ahead_saved_hint
+import com.sumizuri.app.shared.resources.download_chapters_at_once
+import com.sumizuri.app.shared.resources.download_chapters_at_once_hint
 import com.sumizuri.app.shared.resources.download_delete_after
 import com.sumizuri.app.shared.resources.download_delete_keep
 import com.sumizuri.app.shared.resources.download_delete_never
@@ -69,6 +72,8 @@ import com.sumizuri.app.shared.resources.download_settings_hint
 import com.sumizuri.app.shared.resources.download_skip_shelves
 import com.sumizuri.app.shared.resources.download_skip_shelves_hint
 import com.sumizuri.app.shared.resources.download_title
+import com.sumizuri.app.shared.resources.download_try_again
+import com.sumizuri.app.shared.resources.download_try_again_hint
 import com.sumizuri.app.shared.resources.download_wifi_only
 import com.sumizuri.app.shared.resources.download_wifi_only_hint
 import com.sumizuri.app.shared.resources.place_downloads_missing
@@ -106,7 +111,12 @@ fun DownloadSettingsRoute(onBack: () -> Unit, onOpenPlaces: () -> Unit, onOpenQu
             downloads.nudge()
         }
     }
-    fun number(key: String): (Int) -> Unit = { value -> scope.launch { prefs.setNumber(key, value) } }
+    fun number(key: String): (Int) -> Unit = { value ->
+        scope.launch {
+            prefs.setNumber(key, value)
+            downloads.nudge()
+        }
+    }
     val chapters: @Composable (
         Int,
     ) -> String = { count -> pluralStringResource(Res.plurals.chapters_count, count, count) }
@@ -166,6 +176,28 @@ fun DownloadSettingsRoute(onBack: () -> Unit, onOpenPlaces: () -> Unit, onOpenQu
                 ChoiceSetting(Res.string.download_pages_at_once, PagesAtOnceChoices, now.pagesAtOnce, {
                     it.toString()
                 }, onSelect = number(SettingKey.DownloadPagesAtOnce))
+            }
+            padded {
+                ChoiceSetting(
+                    Res.string.download_chapters_at_once,
+                    ChaptersAtOnceChoices,
+                    now.chaptersAtOnce,
+                    {
+                        it.toString()
+                    },
+                    hint = Res.string.download_chapters_at_once_hint,
+                    onSelect = number(
+                        SettingKey.DownloadChaptersAtOnce,
+                    ),
+                )
+            }
+            padded {
+                SwitchSetting(
+                    Res.string.download_try_again,
+                    now.tryAgain,
+                    flag(SettingKey.DownloadTryAgain),
+                    Res.string.download_try_again_hint,
+                )
             }
         }
         SettingsSection(Res.string.download_group_new) {

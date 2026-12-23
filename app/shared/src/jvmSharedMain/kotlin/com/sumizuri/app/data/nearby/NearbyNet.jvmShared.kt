@@ -44,7 +44,8 @@ private const val TickMs = 1_000
 // The largest beacon read.
 private const val BeaconBytes = 2048
 
-actual val nearbySupported: Boolean = true
+// Off since 0.5.8 while sync is worked on. Nothing listens, shows or pairs while it is, and the devices paired before stay on file.
+actual val nearbySupported: Boolean = false
 
 // Listens for devices on a free port, and for beacons on the shared port when no other app holds it.
 actual fun openNearbyNet(): NearbyNet? = runCatching {

@@ -5,3 +5,6 @@ expect fun onUnmeteredNetwork(): Boolean
 
 // Whether the system can tell the kind of connection, so the choice of Wi-Fi only means something.
 expect val canTellNetwork: Boolean
+
+// Whether the device is on any network at all, a home network with no internet too. Where the system cannot tell, it counts as being on one.
+expect fun hasConnection(): Boolean

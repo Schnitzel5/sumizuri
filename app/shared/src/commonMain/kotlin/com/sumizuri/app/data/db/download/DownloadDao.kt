@@ -26,8 +26,26 @@ interface DownloadDao {
     @Query("SELECT COUNT(*) FROM download WHERE state IN (0, 1)")
     fun observeActive(): Flow<Int>
 
-    @Query("SELECT * FROM download WHERE state = 0 ORDER BY queuedAt, chapterId LIMIT 1")
-    suspend fun nextQueued(): DownloadEntity?
+    // How many failed, for the same mark once nothing is left to do.
+    @Query("SELECT COUNT(*) FROM download WHERE state = 3")
+    fun observeFailed(): Flow<Int>
+
+    // The first chapter that waits and is not of one of the sources given, which are saving a chapter already.
+    @Query(
+        """
+        SELECT d.* FROM download d JOIN chapter c ON c.id = d.chapterId JOIN title t ON t.id = d.titleId
+        WHERE d.state = 0 AND t.sourceId NOT IN (:busySources)
+        ORDER BY d.queuedAt, c.number, d.chapterId LIMIT 1
+        """,
+    )
+    suspend fun nextQueued(busySources: List<String>): DownloadEntity?
+
+    // The time the first chapter that waits was asked for, to put others ahead of it.
+    @Query("SELECT MIN(queuedAt) FROM download WHERE state = 0")
+    suspend fun firstQueuedAt(): Long?
+
+    @Query("UPDATE download SET queuedAt = :at WHERE chapterId = :chapterId")
+    suspend fun setQueuedAt(chapterId: Long, at: Long)
 
     @Query("SELECT * FROM download WHERE chapterId = :chapterId")
     suspend fun get(chapterId: Long): DownloadEntity?
@@ -40,6 +58,9 @@ interface DownloadDao {
 
     @Query("SELECT chapterId FROM download WHERE state = 2")
     suspend fun doneIds(): List<Long>
+
+    @Query("SELECT chapterId FROM download WHERE state != 2")
+    suspend fun openIds(): List<Long>
 
     // How much is saved for each title, the biggest first, for the storage page.
     @Query(

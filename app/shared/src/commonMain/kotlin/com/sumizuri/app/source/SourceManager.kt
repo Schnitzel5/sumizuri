@@ -86,6 +86,9 @@ class SourceManager(
     // Pictures of sites that put a bot check in front of them are loaded through the hidden browser.
     val images = ImageHost(broker, values, cookies, engine = ::engine)
 
+    // Whether the person let a source reach the home network, where a media server may be.
+    suspend fun mayReachHome(sourceId: String): Boolean = HomeNetwork.allowed(sourceId, values)
+
     suspend fun open(installed: InstalledSource): SourceResult<Source> = lock.withLock {
         // The sources of files on the device are built in, keep nothing between calls and need no engine.
         if (LocalSources.isLocal(

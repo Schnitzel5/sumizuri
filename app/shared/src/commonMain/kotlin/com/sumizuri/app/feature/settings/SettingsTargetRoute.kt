@@ -59,9 +59,9 @@ import com.sumizuri.app.feature.trackers.TrackerRulesRoute
 import com.sumizuri.app.feature.trackers.TrackersRoute
 import com.sumizuri.app.feature.widget.WidgetsRoute
 
-// The page a target of the settings stands for, for the targets that have no page of their own above. A page that leads on to another asks for it with onOpen, the page of the controls opens one of them with onOpenControls, and the page of the missing sources moves a title with onMove.
+// The page a target of the settings stands for, for the targets that have no page of their own above. A page that leads on to another asks for it with onOpen, the page of the controls opens one of them with onOpenControls, the page of the missing sources moves a title with onMove, and the page of downloads opens one with onOpenTitle.
 @Composable
-fun SettingsTargetRoute(target: SettingsTarget, onBack: () -> Unit, onOpen: (SettingsTarget) -> Unit, onMove: (Long) -> Unit, onMigrate: (List<Long>) -> Unit, onEditTheme: (String) -> Unit, onOpenControls: (ControlsPage) -> Unit) {
+fun SettingsTargetRoute(target: SettingsTarget, onBack: () -> Unit, onOpen: (SettingsTarget) -> Unit, onMove: (Long) -> Unit, onMigrate: (List<Long>) -> Unit, onEditTheme: (String) -> Unit, onOpenTitle: (Long) -> Unit, onOpenControls: (ControlsPage) -> Unit) {
     when (target) {
         SettingsTarget.Controls -> ControlsHubRoute(onBack, onOpenControls)
         SettingsTarget.Appearance -> AppearanceRoute(onBack, onEditTheme)
@@ -79,7 +79,7 @@ fun SettingsTargetRoute(target: SettingsTarget, onBack: () -> Unit, onOpen: (Set
         SettingsTarget.StorageReader -> StorageReaderRoute(onBack)
         SettingsTarget.StorageData -> StorageDataRoute(onBack)
         SettingsTarget.Locations -> LocationsRoute(onBack)
-        SettingsTarget.Downloads -> DownloadsRoute(onBack, { onOpen(SettingsTarget.Locations) }) { onOpen(SettingsTarget.DownloadOptions) }
+        SettingsTarget.Downloads -> DownloadsRoute(onBack, { onOpen(SettingsTarget.Locations) }, onOpenTitle) { onOpen(SettingsTarget.DownloadOptions) }
         SettingsTarget.DownloadOptions -> DownloadSettingsRoute(onBack, { onOpen(SettingsTarget.Locations) }) { onOpen(SettingsTarget.Downloads) }
         SettingsTarget.Sync -> SyncRoute(onBack, onOpen)
         SettingsTarget.SyncLink -> SyncLinkRoute(onBack)
