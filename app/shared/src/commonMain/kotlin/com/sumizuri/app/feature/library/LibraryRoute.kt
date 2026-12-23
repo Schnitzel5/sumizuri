@@ -16,7 +16,7 @@ fun LibraryRoute(kind: Kind?, onOpenTitle: (Long) -> Unit, onOpenChapter: (Long)
     val container = LocalAppContainer.current
     // Each tab of a split library has a model of its own, so the kinds keep their own place.
     val viewModel = viewModel(key = "library-" + (kind?.name ?: "all")) {
-        LibraryViewModel(container.library, container.session, container.libraryPrefs, container.categories, container.sources, container.sync, kind)
+        LibraryViewModel(container.library, container.session, container.libraryPrefs, container.categories, container.sources, container.sync, container.downloads, container.autoDownloads, kind)
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -33,6 +33,8 @@ fun LibraryRoute(kind: Kind?, onOpenTitle: (Long) -> Unit, onOpenChapter: (Long)
             onInvert = viewModel::onInvertSelection,
             onMarkRead = viewModel::onMarkRead,
             onFavorite = viewModel::onFavorite,
+            onDownloadUnread = viewModel::onDownloadUnread,
+            onUndoDownload = viewModel::onUndoDownload,
             onRemove = viewModel::onRemove,
             onShelves = viewModel::onShelves,
             onDropOnShelf = viewModel::onDropOnShelf,

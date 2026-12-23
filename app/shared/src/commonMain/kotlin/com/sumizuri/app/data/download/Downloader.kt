@@ -124,13 +124,14 @@ class Downloader(
         }
     }
 
-    // Puts chapters of a title in the queue, in the order given. A chapter saved or waiting already is left as it is, and one that failed is asked for again. A wish says which video of an episode to save.
-    suspend fun queue(titleId: Long, chapterIds: List<Long>, wish: EpisodeWish? = null) {
-        if (chapterIds.isEmpty()) return
+    // Puts chapters of a title in the queue, in the order given. A chapter saved or waiting already is left as it is, and one that failed is asked for again. A wish says which video of an episode to save. Gives back the chapters that were not in the queue or saved before.
+    suspend fun queue(titleId: Long, chapterIds: List<Long>, wish: EpisodeWish? = null): List<Long> {
+        if (chapterIds.isEmpty()) return emptyList()
         val now = nowMillis()
         val known = db.downloads().getMany(chapterIds).mapTo(HashSet()) { it.chapterId }
+        val fresh = chapterIds.filter { it !in known }
         db.downloads().insertAll(
-            chapterIds.filter { it !in known }.mapIndexed { index, id ->
+            fresh.mapIndexed { index, id ->
                 DownloadEntity(
                     id,
                     titleId,
@@ -143,6 +144,7 @@ class Downloader(
         if (wish != null) db.downloads().setWanted(chapterIds, wish.text())
         db.downloads().requeueFailed(chapterIds, now)
         wake.trySend(Unit)
+        return fresh
     }
 
     // Takes chapters out of the queue and off the device, stopping the one being saved when it is one of them.

@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -52,6 +53,8 @@ import com.sumizuri.app.feature.library.top.swipeShelves
 import com.sumizuri.app.feature.lists.AddToListDialog
 import com.sumizuri.app.navigation.LocalTabShown
 import com.sumizuri.app.shared.resources.Res
+import com.sumizuri.app.shared.resources.download_added
+import com.sumizuri.app.shared.resources.download_added_none
 import com.sumizuri.app.shared.resources.library_empty
 import com.sumizuri.app.shared.resources.library_nothing_matches
 import com.sumizuri.app.shared.resources.library_part_hidden
@@ -143,6 +146,20 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
             }
         }
     }
+    // Saving the unread chapters says how many were added, with Undo to take them out again.
+    val downloadUnread: () -> Unit = {
+        scope.launch {
+            val added = calls.onDownloadUnread()
+            snackbar.currentSnackbarData?.dismiss()
+            if (added.isEmpty()) {
+                snackbar.showSnackbar(getString(Res.string.download_added_none))
+                return@launch
+            }
+            val text = getString(Res.string.download_added, added.size)
+            val answer = snackbar.showSnackbar(text, getString(Res.string.undo), duration = SnackbarDuration.Long)
+            if (answer == SnackbarResult.ActionPerformed) calls.onUndoDownload(added)
+        }
+    }
     val context =
         remember(prefs, state.sources) {
             TileContext(
@@ -171,6 +188,7 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
         onInvert = calls.onInvert,
         onMarkRead = calls.onMarkRead,
         onFavorite = calls.onFavorite,
+        onDownloadUnread = downloadUnread,
         onShelves = { window = Window.Shelves },
         onLists = { window = Window.Lists },
         onMove = { state.selected.singleOrNull()?.let(calls.onMove) },
@@ -290,7 +308,7 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
                         }
                     }
                     // Room under the last row for the bar of actions.
-                    if (state.selecting) fullSpan { Spacer(Modifier.height(140.dp)) }
+                    if (state.selecting) fullSpan { Spacer(Modifier.height(200.dp)) }
                 }
                 SnackbarHost(
                     snackbar,

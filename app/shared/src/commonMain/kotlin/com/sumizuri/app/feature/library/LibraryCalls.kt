@@ -19,6 +19,9 @@ internal class LibraryCalls(
     val onInvert: () -> Unit,
     val onMarkRead: (Boolean) -> Unit,
     val onFavorite: (Boolean) -> Unit,
+    // Saves the unread chapters of the picked titles, and gives back the ones added so they can be taken out again.
+    val onDownloadUnread: suspend () -> List<Long>,
+    val onUndoDownload: (List<Long>) -> Unit,
     val onRemove: () -> Unit,
     val onShelves: (add: Set<Long>, remove: Set<Long>) -> Unit,
     // Puts titles on a shelf they were dragged onto.
@@ -56,6 +59,7 @@ internal class LibraryPickCalls(
     val onInvert: () -> Unit,
     val onMarkRead: (Boolean) -> Unit,
     val onFavorite: (Boolean) -> Unit,
+    val onDownloadUnread: () -> Unit,
     val onShelves: () -> Unit,
     val onLists: () -> Unit,
     val onMove: () -> Unit,

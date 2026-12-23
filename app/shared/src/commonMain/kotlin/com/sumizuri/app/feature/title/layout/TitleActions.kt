@@ -13,6 +13,7 @@ import androidx.compose.material.icons.outlined.DownloadForOffline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.PlaylistRemove
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.RemoveDone
@@ -43,6 +44,7 @@ import com.sumizuri.app.shared.resources.download_all
 import com.sumizuri.app.shared.resources.download_delete_all
 import com.sumizuri.app.shared.resources.download_title
 import com.sumizuri.app.shared.resources.download_unread
+import com.sumizuri.app.shared.resources.library_remove
 import com.sumizuri.app.shared.resources.list_add_to
 import com.sumizuri.app.shared.resources.refresh
 import com.sumizuri.app.shared.resources.title_action_background
@@ -152,6 +154,14 @@ internal fun RowScope.TitleBarActions(
                     stringResource(Res.string.title_action_background),
                     Icons.Outlined.CenterFocusStrong,
                     action = onBackground,
+                )
+            }
+            if (!state.preview && title.inLibrary) {
+                item(
+                    stringResource(Res.string.library_remove),
+                    Icons.Outlined.PlaylistRemove,
+                    danger = true,
+                    action = calls.onToggleLibrary,
                 )
             }
         }

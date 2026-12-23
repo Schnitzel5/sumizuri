@@ -5,6 +5,8 @@ import com.sumizuri.app.data.library.CategoryRepository
 import com.sumizuri.app.data.library.LibraryRepository
 import com.sumizuri.app.data.model.Chapter
 import com.sumizuri.app.data.model.Kind
+import com.sumizuri.app.data.model.SourceState
+import com.sumizuri.app.data.model.Title
 import com.sumizuri.app.data.model.inLanguage
 import com.sumizuri.app.data.model.languageRead
 import com.sumizuri.app.data.settings.SettingsRepository
@@ -39,18 +41,22 @@ class AutoDownloads(
         val order = library.chaptersInOrder(titleId).first()
         if (now.newOnlyStarted && order.none { it.read }) return
         val fresh = chapterIds.toHashSet()
-        val picked = order
-            .inLanguage(order.languageRead({ it.read }, { it.season to it.number }) { it.language }) { it.language }
-            .filter {
-                it.id in
-                    fresh &&
-                    !it.read
-            }.map { it.id }
+        val picked = unreadIn(order).filter { it in fresh }
         val kept = if (now.newLimit > 0) picked.take(now.newLimit) else picked
         if (kept.isEmpty()) return
         AppLog.info(Tag, "title $titleId queued ${kept.size} new chapters")
         downloads.queue(titleId, kept)
     }
+
+    // Saves every unread chapter of titles the person picked, in reading order and only in the language each is read in. Titles whose source cannot be asked are left out. Gives back the chapters that were added to the queue.
+    suspend fun saveUnread(titles: List<Title>): List<Long> = titles
+        .filter { it.sourceState == SourceState.Ready && canBeSaved(it.kind, it.sourceId) }
+        .flatMap { downloads.queue(it.id, unreadIn(library.chaptersInOrder(it.id).first())) }
+
+    private fun unreadIn(order: List<Chapter>): List<Long> = order
+        .inLanguage(order.languageRead({ it.read }, { it.season to it.number }) { it.language }) { it.language }
+        .filter { !it.read }
+        .map { it.id }
 
     // A chapter was opened in the reader. The unread chapters after it in its language are saved, as many as the person chose.
     fun onOpened(titleId: Long, chapterId: Long) {
