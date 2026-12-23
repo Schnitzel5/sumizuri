@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sumizuri.app.data.LocalAppContainer
 import com.sumizuri.app.data.model.Kind
+import com.sumizuri.app.data.net.HomeAccess
 import com.sumizuri.app.data.pair.PairLink
 import com.sumizuri.app.data.pair.PairPackage
 import com.sumizuri.app.data.pair.PairSource
@@ -111,7 +112,10 @@ private fun PhonePairDialog(link: PairLink, onClose: () -> Unit) {
             sync = sync,
             trackers = if (withTrackers) trackers.mapKeys { it.key.id } else emptyMap(),
         )
-        scope.launch { stage = if (sendPair(link, pack.sealFor(link))) Sending.Sent else Sending.Failed }
+        scope.launch {
+            HomeAccess.reach(link.address.substringBeforeLast(':'))
+            stage = if (sendPair(link, pack.sealFor(link))) Sending.Sent else Sending.Failed
+        }
     }
     AppDialog(
         onDismissRequest = onClose,

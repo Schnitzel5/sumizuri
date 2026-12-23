@@ -2,6 +2,7 @@ package com.sumizuri.app.data.download
 
 import com.sumizuri.app.StartQuietMs
 import com.sumizuri.app.core.log.AppLog
+import com.sumizuri.app.core.quietly
 import com.sumizuri.app.data.db.AppDatabase
 import com.sumizuri.app.data.db.download.DownloadEntity
 import com.sumizuri.app.data.db.download.DownloadRow
@@ -9,6 +10,7 @@ import com.sumizuri.app.data.db.download.DownloadState
 import com.sumizuri.app.data.db.download.status
 import com.sumizuri.app.data.library.LibraryRepository
 import com.sumizuri.app.data.local.LocalSources
+import com.sumizuri.app.data.model.ChapterPlace
 import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.data.settings.PlayerPrefsRepository
 import com.sumizuri.app.data.settings.SettingKey
@@ -20,62 +22,53 @@ import com.sumizuri.app.data.work.BusyKind
 import com.sumizuri.app.data.work.BusyWork
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.download_err_kind
-import com.sumizuri.app.shared.resources.download_err_no_pages
-import com.sumizuri.app.shared.resources.download_err_page
 import com.sumizuri.app.shared.resources.download_save_failed
 import com.sumizuri.app.shared.resources.download_saved_quality
 import com.sumizuri.app.shared.resources.download_saved_sound
 import com.sumizuri.app.source.SourceManager
-import com.sumizuri.app.source.model.PictureHeaders
-import com.sumizuri.app.source.model.SourceChapter
 import com.sumizuri.app.source.model.SourcePage
 import com.sumizuri.app.source.model.SourceVideo
-import com.sumizuri.app.source.repo.pictureHeaders
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.updateAndGet
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.getString
-import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.TimeSource
 
-// How many times a page that fails is asked for again. How many pages are fetched at once is a choice of the person.
-private const val PageTries = 3
+// How often the queue looks again whether what holds it is over, such as no connection.
+private const val HoldCheckMs = 30_000L
 
-// How often the queue looks again whether the device is on Wi-Fi, while it waits for it.
-private const val NetworkCheckMs = 30_000L
+// How long the queue rests after a fault of its own, so it never spins on it.
+private const val FaultRestMs = 5_000L
+
+// How long taking a chapter out waits for the saving of it to stop.
+private const val StopMs = 5_000L
 
 // Progress reaches the database at most this often, as each write redraws every page that shows it.
 internal const val ProgressEveryMs = 500L
 
-// Why a chapter could not be saved, in words for the page of downloads.
-class DownloadProblem(message: String, val challengeUrl: String? = null) : Exception(message)
+// Why a chapter could not be saved, in words for the page of downloads. One that lasts, such as a source that is not installed, is not tried again by itself.
+class DownloadProblem(message: String, val challengeUrl: String? = null, val lasting: Boolean = false) :
+    Exception(message)
 
 // Whether the chapters of a title can be saved to the device. Files that are on the device already need no saving.
 fun canBeSaved(kind: Kind, sourceId: String?): Boolean = !LocalSources.isLocal(sourceId)
 
-// Saves chapters to the device so they can be read with no connection. Chapters wait in a queue and are saved one at a time, a few pages at once. The queue is kept in the database, so it goes on after the app is opened again, and a chapter that was being saved when it closed starts over.
+// Saves chapters to the device so they can be read with no connection. Chapters wait in a queue, and a few are saved at a time, each from another source. The queue is kept in the database, so it goes on after the app is opened again.
 class Downloader(
     private val db: AppDatabase,
     private val library: LibraryRepository,
@@ -87,24 +80,31 @@ class Downloader(
     playerPrefs: PlayerPrefsRepository,
 ) {
     private val wake = Channel<Unit>(Channel.CONFLATED)
-    private val lock = Mutex()
-    private var running: Pair<Long, Job>? = null
+
+    // A chapter being saved, and the source it comes from.
+    private class Saving(val sourceId: String, val job: Job)
+
+    private val running = MutableStateFlow<Map<Long, Saving>>(emptyMap())
 
     val paused: Flow<Boolean> = settings.flag(SettingKey.DownloadsPaused, false)
 
     private val prefs = settings.downloadPrefs()
+    private val pages = PageSaver(db, files, manager)
     private val episodes = EpisodeSaver(db, files, playerPrefs, prefs)
+    private val retries = DownloadRetries()
 
-    // True while chapters wait because only Wi-Fi may be used and the device is on another connection.
-    private val mutableWaitingForWifi = MutableStateFlow(false)
-    val waitingForWifi: StateFlow<Boolean> = mutableWaitingForWifi
+    // The chapters that failed and are tried again by themselves, with when.
+    val retrying: StateFlow<Map<Long, Retry>> = retries.all
 
-    // True while chapters wait because the place they are saved to is not there, such as a drive that was taken out.
-    private val mutablePlaceMissing = MutableStateFlow(false)
-    val placeMissing: StateFlow<Boolean> = mutablePlaceMissing
+    // Why chapters wait although the queue is not paused, or null when nothing holds them.
+    private val mutableHold = MutableStateFlow<DownloadHold?>(null)
+    val hold: StateFlow<DownloadHold?> = mutableHold
 
     // How many chapters wait or are being saved.
     val active: Flow<Int> = db.downloads().observeActive()
+
+    // How many chapters failed and are still on the page of downloads.
+    val failed: Flow<Int> = db.downloads().observeFailed()
 
     fun observeAll(): Flow<List<DownloadRow>> = db.downloads().observeAll()
 
@@ -142,33 +142,56 @@ class Downloader(
             },
         )
         if (wish != null) db.downloads().setWanted(chapterIds, wish.text())
+        retries.forget(chapterIds)
         db.downloads().requeueFailed(chapterIds, now)
         wake.trySend(Unit)
         return fresh
     }
 
-    // Takes chapters out of the queue and off the device, stopping the one being saved when it is one of them.
-    suspend fun remove(chapterIds: List<Long>) {
-        if (chapterIds.isEmpty()) return
+    // Takes chapters out of the queue and off the device, stopping those being saved. Gives back what was not saved yet, so it can be put back.
+    suspend fun remove(chapterIds: List<Long>): List<DownloadEntity> {
+        if (chapterIds.isEmpty()) return emptyList()
         val rows = db.downloads().getMany(chapterIds)
-        lock.withLock {
-            val current = running
-            if (current != null && current.first in chapterIds) current.second.cancel()
-        }
         db.downloads().deleteMany(chapterIds)
+        retries.forget(chapterIds)
+        val stopping = running.value.filterKeys { it in chapterIds }.values
+        for (saving in stopping) saving.job.cancel()
+        withTimeoutOrNull(StopMs.milliseconds) { for (saving in stopping) saving.job.join() }
         withContext(Dispatchers.IO) { for (row in rows) files.delete(row.titleId, row.chapterId) }
+        wake.trySend(Unit)
+        return rows.filter { it.status != DownloadState.Done }
+    }
+
+    // Puts chapters that were just taken out of the queue back where they were. What was there of them is gone, so they start over.
+    suspend fun putBack(rows: List<DownloadEntity>) {
+        val fresh = rows.map {
+            val state = if (it.status == DownloadState.Failed) it.state else DownloadState.Queued.code
+            it.copy(state = state, saved = 0, bytes = 0)
+        }
+        // A chapter that left the library meanwhile has nothing to come back to.
+        for (row in fresh) quietly { db.downloads().insertAll(listOf(row)) }
+        wake.trySend(Unit)
+    }
+
+    // Puts chapters that wait ahead of all others, in the order given.
+    suspend fun saveNext(chapterIds: List<Long>) {
+        val first = db.downloads().firstQueuedAt() ?: return
+        chapterIds.forEachIndexed { index, id -> db.downloads().setQueuedAt(id, first - chapterIds.size + index) }
+        wake.trySend(Unit)
     }
 
     // Asks again for every chapter that failed.
     suspend fun retryFailed() {
+        retries.forgetAll()
         db.downloads().requeueFailed(nowMillis())
         wake.trySend(Unit)
     }
 
-    // Stops saving, putting the chapter being saved back in the queue, until resumed. The choice is kept for the next time the app opens.
+    // Stops saving, putting the chapters being saved back in the queue, until resumed. The choice is kept for the next time the app opens.
     suspend fun pause() {
         settings.setFlag(SettingKey.DownloadsPaused, true)
-        lock.withLock { running?.second?.cancel() }
+        for (saving in running.value.values) saving.job.cancel()
+        wake.trySend(Unit)
     }
 
     suspend fun resume() {
@@ -215,181 +238,141 @@ class Downloader(
 
     private suspend fun work() {
         while (true) {
-            if (paused.first()) {
-                idle()
-                wake.receive()
-                continue
-            }
-            val next = db.downloads().nextQueued()
-            if (next == null) {
-                mutableWaitingForWifi.value = false
-                mutablePlaceMissing.value = false
-                idle()
-                wake.receive()
-                continue
-            }
-            // On a metered connection with Wi-Fi only chosen, the queue waits and looks again now and then.
-            if (prefs.first().wifiOnly && !onUnmeteredNetwork()) {
-                mutableWaitingForWifi.value = true
-                idle()
-                withTimeoutOrNull(NetworkCheckMs.milliseconds) { wake.receive() }
-                continue
-            }
-            mutableWaitingForWifi.value = false
-            // The queue also waits for the drive it saves to, and looks again now and then.
-            if (!files.ready) {
-                mutablePlaceMissing.value = true
-                idle()
-                withTimeoutOrNull(NetworkCheckMs.milliseconds) { wake.receive() }
-                continue
-            }
-            mutablePlaceMissing.value = false
-            leftInQueue = active.first()
-            if (busy == null) {
-                savedThisRun = 0
-                busy =
-                    BusyWork.begin(
-                        BusyKind.Downloads,
-                        { savedThisRun to savedThisRun + leftInQueue },
-                        { scope.launch { pause() } },
-                    )
-            }
-            coroutineScope {
-                val job = launch { save(next) }
-                lock.withLock { running = next.chapterId to job }
-                job.join()
-                lock.withLock { running = null }
-                savedThisRun++
+            try {
+                step()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                // One fault, such as a drive that answers badly, never ends the queue.
+                AppLog.error(Tag, "the queue stumbled and goes on", error)
+                delay(FaultRestMs.milliseconds)
             }
         }
     }
 
-    private suspend fun save(item: DownloadEntity) {
+    // Starts the next chapter when there is one and room for it, or else waits until something changes. What was chosen is read from the database itself, as what the pages watch may still be a moment behind.
+    private suspend fun step() {
+        val chosen = settings.withPrefix(SettingKey.DownloadPrefix)
+        val prefs = downloadPrefsOf(chosen)
+        val saving = running.value
+        if (chosen[SettingKey.DownloadsPaused].toBoolean()) {
+            for (each in saving.values) each.job.cancel()
+            mutableHold.value = null
+            if (saving.isEmpty()) idle()
+            wake.receive()
+            return
+        }
+        if (!prefs.tryAgain) retries.forgetAll()
+        val due = retries.takeDue(nowMillis())
+        if (due.isNotEmpty()) db.downloads().requeueFailed(due, nowMillis())
+        val next = if (saving.size < prefs.chaptersAtOnce) {
+            db.downloads().nextQueued(saving.values.map { it.sourceId })
+        } else {
+            null
+        }
+        val held = if (next == null) null else downloadHold(files, prefs.wifiOnly)
+        mutableHold.value = held
+        leftInQueue = active.first()
+        if (next != null && held == null) {
+            begin(next, prefs)
+            return
+        }
+        if (saving.isEmpty()) idle()
+        val wait = listOfNotNull(HoldCheckMs.takeIf { held != null }, retries.nextIn(nowMillis())).minOrNull()
+        if (wait == null) wake.receive() else withTimeoutOrNull(wait.milliseconds) { wake.receive() }
+    }
+
+    private suspend fun begin(item: DownloadEntity, prefs: DownloadPrefs) {
         val place = library.chapterPlace(item.chapterId)
         if (place == null) {
             db.downloads().deleteMany(listOf(item.chapterId))
             return
         }
+        if (busy == null) {
+            savedThisRun = 0
+            busy =
+                BusyWork.begin(
+                    BusyKind.Downloads,
+                    { savedThisRun to savedThisRun + leftInQueue },
+                    { scope.launch { pause() } },
+                )
+        }
         db.downloads().setState(item.chapterId, DownloadState.Running.code)
+        // Entered at once, so a chapter that is stopped right away still goes back to the queue.
+        val job = scope.launch(Dispatchers.IO, CoroutineStart.UNDISPATCHED) { save(item, place, prefs) }
+        running.update { it + (item.chapterId to Saving(place.sourceId, job)) }
+        job.invokeOnCompletion {
+            running.update { it - item.chapterId }
+            wake.trySend(Unit)
+        }
+    }
+
+    private suspend fun save(item: DownloadEntity, place: ChapterPlace, prefs: DownloadPrefs) {
         try {
-            if (!canBeSaved(place.kind, place.sourceId)) throw DownloadProblem(getString(Res.string.download_err_kind))
+            if (!canBeSaved(place.kind, place.sourceId)) {
+                throw DownloadProblem(getString(Res.string.download_err_kind), lasting = true)
+            }
             val installed = sources.toSaveFrom(place)
             val source = manager.opened(installed)
-            if (place.kind == Kind.Anime) return episodes.save(item, place, source)
-            val pages = source
-                .pages(SourceChapter(url = place.url, title = ""))
-                .orProblem()
-                .sortedBy { it.index }
-                .filter { it.imageUrl != null || !it.text.isNullOrBlank() }
-            if (pages.isEmpty()) throw DownloadProblem(getString(Res.string.download_err_no_pages))
-            val headers = pictureHeaders(installed, pages.firstNotNullOfOrNull { it.imageUrl })
-            val part = withContext(Dispatchers.IO) { files.begin(place.titleId, place.id) }
-            val progress = MutableStateFlow(0 to 0L)
-            val clock = TimeSource.Monotonic.markNow()
-            val written = MutableStateFlow(Duration.ZERO)
-            val gate = Semaphore(prefs.first().pagesAtOnce)
-            db.downloads().setProgress(item.chapterId, pages.size, 0, 0)
-            val saved = coroutineScope {
-                pages
-                    .mapIndexed { index, page ->
-                        async {
-                            gate.withPermit {
-                                val url = page.imageUrl ?: return@withPermit SavedPage(text = page.text)
-                                val bytes = fetch(url, headers + PictureHeaders.of(url))
-                                val name = (index + 1).toString().padStart(4, '0') + "." + extensionOf(bytes)
-                                withContext(Dispatchers.IO) { files.write(part, name, bytes) }
-                                val (count, size) = progress.updateAndGet { (count, size) ->
-                                    count + 1 to
-                                        size + bytes.size
-                                }
-                                val now = clock.elapsedNow()
-                                if (now - written.value >= ProgressEveryMs.milliseconds) {
-                                    written.value = now
-                                    db.downloads().setProgress(item.chapterId, pages.size, count, size)
-                                }
-                                SavedPage(file = name, descramble = page.descramble)
-                            }
-                        }
-                    }.awaitAll()
+            if (place.kind == Kind.Anime) {
+                episodes.save(item, place, source)
+            } else {
+                pages.save(item, place, installed, source, prefs.pagesAtOnce)
             }
-            withContext(Dispatchers.IO) { files.finish(place.titleId, place.id, part, SavedChapter(saved)) }
-            db.downloads().setDone(item.chapterId, pages.size, progress.value.second, nowMillis())
-            AppLog.info(
-                Tag,
-                "saved ${place.titleName} ${place.number}, ${pages.size} pages, ${progress.value.second / 1024} KB",
-            )
+            retries.forget(listOf(item.chapterId))
+            savedThisRun++
+            // Taken out just as it was done, so what was saved goes too.
+            if (db.downloads().get(item.chapterId) == null) files.delete(place.titleId, place.id)
         } catch (error: CancellationException) {
-            // Paused or taken out: what was saved so far goes, and a paused chapter waits again at the front.
-            withContext(NonCancellable) {
-                files.abandon(place.titleId, place.id)
-                if (db.downloads().get(item.chapterId) !=
-                    null
-                ) {
-                    db.downloads().setState(item.chapterId, DownloadState.Queued.code)
-                }
-            }
+            // Paused or taken out: a paused chapter waits again at the front.
+            withContext(NonCancellable) { letGo(place, DownloadState.Queued) }
             throw error
         } catch (error: Throwable) {
-            withContext(NonCancellable) { files.abandon(place.titleId, place.id) }
-            // A drive that was taken out is no fault of the chapter, so it waits for the drive.
-            if (!files.ready) {
-                AppLog.warn(Tag, "the place of the downloads went away while ${place.titleName} was saved")
-                db.downloads().setState(item.chapterId, DownloadState.Queued.code)
-                return
+            withContext(NonCancellable) {
+                // A drive that was taken out or a lost connection is no fault of the chapter, so it waits for that to pass.
+                val held = downloadHold(files, prefs.wifiOnly)
+                if (held != null) {
+                    AppLog.warn(Tag, "${place.titleName} ${place.number} waits, $held, ${error.message}")
+                    letGo(place, DownloadState.Queued)
+                    return@withContext
+                }
+                val message = error.message ?: getString(Res.string.download_save_failed)
+                AppLog.warn(Tag, "could not save ${place.titleName} ${place.number}, $message")
+                if (prefs.tryAgain &&
+                    (error as? DownloadProblem)?.lasting != true
+                ) {
+                    retries.failed(place.id, nowMillis())
+                }
+                letGo(place, DownloadState.Failed, message)
             }
-            val message = error.message ?: getString(Res.string.download_save_failed)
-            AppLog.warn(Tag, "could not save ${place.titleName} ${place.number}, $message")
-            db.downloads().setState(item.chapterId, DownloadState.Failed.code, message)
         }
     }
 
-    // A page, asked for again a few times, as a site may drop one now and then.
-    private suspend fun fetch(url: String, headers: Map<String, String>): ByteArray {
-        var last: Throwable? = null
-        repeat(PageTries) { attempt ->
-            try {
-                return manager.images.load(url, headers)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Throwable) {
-                last = error
-                delay((500L * (attempt + 1)).milliseconds)
-            }
+    // A chapter that stopped before it was whole. Its pages stay for the next try, but not a video, whose parts belong to an address that runs out, nor anything of a chapter that was taken out.
+    private suspend fun letGo(place: ChapterPlace, state: DownloadState, message: String? = null) {
+        val gone = db.downloads().get(place.id) == null
+        if (gone ||
+            place.kind == Kind.Anime
+        ) {
+            files.abandon(place.titleId, place.id)
+        } else {
+            files.stop(place.titleId, place.id)
         }
-        throw DownloadProblem(getString(Res.string.download_err_page, last?.message ?: url))
+        if (gone) retries.forget(listOf(place.id)) else db.downloads().setState(place.id, state.code, message)
     }
 
-    // Folders of chapters that are no longer saved, such as those of a title that was deleted, are cleared.
+    // Folders of chapters that are no longer saved or waiting, such as those of a title that was deleted, are cleared.
     private suspend fun sweep() {
         val kept = db.downloads().doneIds().toHashSet()
         val gone = files.saved().filter { (_, chapterId) -> chapterId !in kept }
         for ((titleId, chapterId) in gone) files.delete(titleId, chapterId)
-        if (gone.isNotEmpty()) AppLog.info(Tag, "cleared ${gone.size} saved chapters the library no longer has")
+        val parts = files.clearParts(db.downloads().openIds().toHashSet())
+        if (gone.isNotEmpty() || parts > 0) {
+            AppLog.info(Tag, "cleared ${gone.size} saved chapters and $parts halves the library no longer has")
+        }
     }
 
     private companion object {
         const val Tag = "downloads"
-    }
-}
-
-// The kind of picture by its first bytes, for the name of its file.
-internal fun extensionOf(bytes: ByteArray): String {
-    fun at(index: Int) = bytes.getOrNull(index)?.toInt()?.and(0xFF) ?: -1
-    fun text(from: Int, length: Int) = if (bytes.size >=
-        from + length
-    ) {
-        bytes.decodeToString(from, from + length)
-    } else {
-        ""
-    }
-    return when {
-        at(0) == 0xFF && at(1) == 0xD8 -> "jpg"
-        at(0) == 0x89 && text(1, 3) == "PNG" -> "png"
-        text(0, 4) == "GIF8" -> "gif"
-        text(0, 4) == "RIFF" && text(8, 4) == "WEBP" -> "webp"
-        text(4, 4) == "ftyp" && (text(8, 4) == "avif" || text(8, 4) == "avis") -> "avif"
-        text(4, 4) == "ftyp" && text(8, 3) == "hei" -> "heic"
-        text(0, 2) == "BM" -> "bmp"
-        else -> "img"
     }
 }

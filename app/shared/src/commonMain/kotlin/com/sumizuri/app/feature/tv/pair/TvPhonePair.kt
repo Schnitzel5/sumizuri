@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sumizuri.app.core.quietly
 import com.sumizuri.app.data.LocalAppContainer
+import com.sumizuri.app.data.net.HomeAccess
 import com.sumizuri.app.data.pair.PairLink
 import com.sumizuri.app.data.pair.PairPlace
 import com.sumizuri.app.data.pair.PairResult
@@ -83,6 +84,7 @@ internal fun TvPhonePair(onClose: (done: Boolean) -> Unit) {
     DisposableEffect(listener) { onDispose { listener?.close() } }
     LaunchedEffect(listener) {
         if (listener == null || link == null) return@LaunchedEffect
+        HomeAccess.ask()
         while (true) {
             val body = runCatching { listener.receive(link.token) }.getOrNull() ?: return@LaunchedEffect
             val pack = openPackage(link, body)

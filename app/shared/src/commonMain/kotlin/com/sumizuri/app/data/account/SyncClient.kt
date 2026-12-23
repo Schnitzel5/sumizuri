@@ -1,5 +1,6 @@
 package com.sumizuri.app.data.account
 
+import com.sumizuri.app.data.net.AsksHomeNetwork
 import com.sumizuri.sync.core.AccountAnswer
 import com.sumizuri.sync.core.AccountDelete
 import com.sumizuri.sync.core.AdminOverview
@@ -86,6 +87,7 @@ class SyncClient {
     }
     private val http = HttpClient {
         expectSuccess = false
+        install(AsksHomeNetwork)
         install(HttpTimeout) {
             connectTimeoutMillis = 10_000
             requestTimeoutMillis = 30_000

@@ -75,7 +75,8 @@ class EpisodeChoices(
 
 // The source the chapters of a place are saved from, which has to be installed and on.
 internal suspend fun SourceRepository.toSaveFrom(place: ChapterPlace): InstalledSource =
-    find(place.sourceId)?.takeIf { it.enabled } ?: throw DownloadProblem(getString(Res.string.download_err_source))
+    find(place.sourceId)?.takeIf { it.enabled }
+        ?: throw DownloadProblem(getString(Res.string.download_err_source), lasting = true)
 
 internal suspend fun SourceManager.opened(installed: InstalledSource): Source = open(installed).orProblem()
 
@@ -84,6 +85,11 @@ internal suspend fun videosOf(source: Source, place: ChapterPlace): List<SourceV
     expandHlsMasters(source.videos(SourceChapter(url = place.url, title = "")).orProblem())
 
 internal fun <T> SourceResult<T>.orProblem(): T = when (this) {
-    is SourceResult.Err -> throw DownloadProblem(error.message, (error as? SourceError.Challenge)?.url)
+    is SourceResult.Err -> throw DownloadProblem(
+        error.message,
+        (error as? SourceError.Challenge)?.url,
+        lasting = error is SourceError.Challenge || error is SourceError.Blocked || error is SourceError.NotImplemented,
+    )
+
     is SourceResult.Ok -> value
 }

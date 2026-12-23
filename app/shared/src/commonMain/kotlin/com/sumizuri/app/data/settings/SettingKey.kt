@@ -88,6 +88,8 @@ object SettingKey {
     const val DownloadPrefix = "downloads."
     const val DownloadWifiOnly = "downloads.wifiOnly"
     const val DownloadPagesAtOnce = "downloads.pagesAtOnce"
+    const val DownloadChaptersAtOnce = "downloads.chaptersAtOnce"
+    const val DownloadTryAgain = "downloads.tryAgain"
     const val DownloadNew = "downloads.new"
     const val DownloadNewStarted = "downloads.new.startedOnly"
     const val DownloadNewLimit = "downloads.new.limit"

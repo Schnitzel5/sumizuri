@@ -27,7 +27,7 @@ class ImageHost(
     private val engine: () -> HttpClientEngine? = { null },
 ) {
     private val lock = Mutex()
-    private val hosts = HashMap<String, HttpHost>()
+    private val hosts = HashMap<Pair<String, Boolean>, HttpHost>()
 
     // What is known of each site, so a picture does not ask the database whether its site is guarded every time it is drawn.
     private val guarded = HashMap<String, Boolean>()
@@ -49,9 +49,10 @@ class ImageHost(
         lock.withLock { guarded[origin] = true }
     }
 
-    // The headers are those the source asks pictures to be loaded with, such as the site it calls the referrer.
-    suspend fun load(url: String, headers: Map<String, String> = emptyMap()): ByteArray {
-        val host = lock.withLock { hosts.getOrPut(originOf(url)) { hostFor(originOf(url)) } }
+    // The headers are those the source asks pictures to be loaded with, such as the site it calls the referrer. A source that may reach the home network has its pictures there loaded too, as those of a media server at home are.
+    suspend fun load(url: String, headers: Map<String, String> = emptyMap(), atHome: Boolean = false): ByteArray {
+        val origin = originOf(url)
+        val host = lock.withLock { hosts.getOrPut(origin to atHome) { hostFor(origin, atHome) } }
         val answer = host.fetch(
             buildJsonObject {
                 put("url", url)
@@ -79,13 +80,14 @@ class ImageHost(
 
     private fun flagOf(origin: String) = StoredBrowserFirstFlag(scopeOf(origin), values)
 
-    private fun hostFor(origin: String) = HttpHost(
+    private fun hostFor(origin: String, atHome: Boolean) = HttpHost(
         engine = engine(),
         browser = browser,
         browserFirst = flagOf(origin),
         label = TAG,
         cookieStore = cookies,
         cookieScope = scopeOf(origin),
+        homeNetwork = if (atHome) ({ true }) else null,
     )
 
     private fun originOf(url: String): String =

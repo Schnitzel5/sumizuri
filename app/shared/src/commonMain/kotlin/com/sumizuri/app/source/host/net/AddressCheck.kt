@@ -1,5 +1,6 @@
 package com.sumizuri.app.source.host.net
 
+import com.sumizuri.app.data.net.HomeAccess
 import com.sumizuri.app.data.net.hostOf
 import com.sumizuri.app.source.host.BlockedException
 import kotlinx.coroutines.sync.Mutex
@@ -30,7 +31,7 @@ internal class AddressCheck(
         }
         if (allowPrivateAddresses) return url.trim()
         // With the home network allowed for this source, only the kind of address is still checked.
-        if (homeNetwork?.invoke() == true) return AddressGuard.checkScheme(url)
+        if (homeNetwork?.invoke() == true) return AddressGuard.checkScheme(url).also { HomeAccess.reach(hostOf(it)) }
         val homeAllowable = homeNetwork != null
         val clean = AddressGuard.check(url, homeAllowable)
         val host = hostOf(clean)

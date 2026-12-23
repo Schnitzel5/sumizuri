@@ -16,6 +16,7 @@ import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.DensitySmall
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.DownloadDone
+import androidx.compose.material.icons.outlined.DynamicFeed
 import androidx.compose.material.icons.outlined.FastForward
 import androidx.compose.material.icons.outlined.FiberNew
 import androidx.compose.material.icons.outlined.FilterAlt
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.outlined.Password
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.Photo
 import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.RocketLaunch
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.SdStorage
@@ -66,6 +68,7 @@ import com.sumizuri.app.shared.resources.chapter_list_pictures
 import com.sumizuri.app.shared.resources.chapter_sort_title
 import com.sumizuri.app.shared.resources.download_ahead
 import com.sumizuri.app.shared.resources.download_ahead_saved
+import com.sumizuri.app.shared.resources.download_chapters_at_once
 import com.sumizuri.app.shared.resources.download_delete_after
 import com.sumizuri.app.shared.resources.download_delete_on_mark
 import com.sumizuri.app.shared.resources.download_keep_bookmarked
@@ -75,6 +78,7 @@ import com.sumizuri.app.shared.resources.download_new_started
 import com.sumizuri.app.shared.resources.download_pages_at_once
 import com.sumizuri.app.shared.resources.download_pause
 import com.sumizuri.app.shared.resources.download_place
+import com.sumizuri.app.shared.resources.download_try_again
 import com.sumizuri.app.shared.resources.download_wifi_only
 import com.sumizuri.app.shared.resources.incognito_mode
 import com.sumizuri.app.shared.resources.lock_after
@@ -155,6 +159,10 @@ fun settingIconOf(title: StringResource): ImageVector? = rowSettingIconOf(title)
     Res.string.download_wifi_only -> Icons.Outlined.Wifi
 
     Res.string.download_pages_at_once -> Icons.Outlined.Layers
+
+    Res.string.download_chapters_at_once -> Icons.Outlined.DynamicFeed
+
+    Res.string.download_try_again -> Icons.Outlined.Replay
 
     Res.string.download_new -> Icons.Outlined.NewReleases
 

@@ -9,11 +9,12 @@ import com.sumizuri.app.feature.trackers.TrackerRemovePrompt
 import com.sumizuri.app.feature.tv.profile.TvWhoIsWatching
 import com.sumizuri.app.ui.theme.ThemeWipeLayer
 
-// The prompts any screen can raise over the app: what to do on the trackers with titles just removed, a tracker whose login ended, sending to a TV whose code was opened, nearby sync and the code of a nearby device, on a TV who is watching when it starts, and the ink of a change of look.
+// The prompts any screen can raise over the app: what to do on the trackers with titles just removed, a tracker whose login ended, the question for the home network, sending to a TV whose code was opened, nearby sync and the code of a nearby device, on a TV who is watching when it starts, and the ink of a change of look.
 @Composable
 internal fun AppPrompts(onOpenSettings: (SettingsTarget) -> Unit) {
     TrackerRemovePrompt()
     TrackerEndedPrompt { onOpenSettings(SettingsTarget.Trackers) }
+    HomeNetworkPrompt()
     PhonePairPrompt()
     NearbyPrompts(onOpenSettings)
     TvWhoIsWatching()

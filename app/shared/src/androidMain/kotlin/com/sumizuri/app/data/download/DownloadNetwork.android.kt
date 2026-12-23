@@ -11,3 +11,8 @@ actual fun onUnmeteredNetwork(): Boolean {
 }
 
 actual val canTellNetwork: Boolean = true
+
+actual fun hasConnection(): Boolean {
+    val manager = AndroidApp.context.getSystemService(ConnectivityManager::class.java) ?: return true
+    return manager.activeNetwork != null
+}

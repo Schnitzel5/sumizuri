@@ -4,6 +4,7 @@ import com.sumizuri.app.core.quietly
 import com.sumizuri.app.data.db.download.DownloadEntity
 import com.sumizuri.app.data.local.localFileAddress
 import com.sumizuri.app.data.storage.places.PlaceFiles
+import com.sumizuri.app.data.storage.places.freeAt
 import com.sumizuri.app.data.storage.places.isInside
 import com.sumizuri.app.source.model.Descramble
 import com.sumizuri.app.source.model.SourcePage
@@ -32,6 +33,13 @@ data class SavedVideo(val file: String, val subtitles: List<SavedTrack> = emptyL
 @Serializable
 data class SavedTrack(val file: String, val label: String, val language: String? = null)
 
+// The pages of a chapter that is not whole yet: how many it has, and the ones that are there by their place. A chapter that stopped goes on from them.
+@Serializable
+data class KeptPages(val count: Int, val pages: Map<Int, KeptPage>)
+
+@Serializable
+data class KeptPage(val file: String, val bytes: Long)
+
 private val Format = Json { ignoreUnknownKeys = true }
 
 // Where saved chapters are kept: a folder for each title, and in it a folder for each chapter with its pictures and a list of its pages. A chapter is saved into a folder of its own first and moved to its place only when it is whole, so a save that stops never leaves half a chapter that looks saved.
@@ -44,6 +52,13 @@ class DownloadFiles(
 ) {
     // Whether the place new chapters are saved to is there now. It is not when its drive is out or the system took the folder back.
     val ready: Boolean get() = isThere()
+
+    // How much room is left where new chapters are saved, or null when that is not known.
+    fun free(): Long? = runCatching { freeAt(nearest(roots().first())) }.getOrNull()
+
+    // The folder itself, or the closest one above it that is there, as the folder of a new profile is only made with its first chapter.
+    private fun nearest(folder: Path): Path =
+        generateSequence(folder) { it.parent }.firstOrNull { fs.exists(it) } ?: folder
 
     private fun folderIn(root: Path, titleId: Long, chapterId: Long): Path =
         root / titleId.toString() / chapterId.toString()
@@ -65,16 +80,58 @@ class DownloadFiles(
         return part
     }
 
+    // The folder to go on saving a chapter in, with the pages that are whole in it from before. It starts empty when there are none, or when the chapter has another number of pages now.
+    fun resume(titleId: Long, chapterId: Long, count: Int): Pair<Path, Map<Int, KeptPage>> {
+        if (!ready) throw IOException("The place downloads are kept in is not there")
+        val all = roots()
+        val part = partIn(all.first(), titleId, chapterId)
+        val kept = keptIn(part, count)
+        if (kept.isEmpty()) return begin(titleId, chapterId) to kept
+        SavingParts.add(part)
+        val names = kept.values.mapTo(HashSet()) { it.file }
+        for (file in fs.list(part)) if (file.name !in names) fs.delete(file)
+        for (root in all.drop(1)) fs.deleteRecursively(partIn(root, titleId, chapterId))
+        return part to kept
+    }
+
+    // The pages written down for a chapter that stopped, those whose file is there in full.
+    private fun keptIn(part: Path, count: Int): Map<Int, KeptPage> = runCatching {
+        if (!fs.exists(part / Kept)) return emptyMap()
+        val kept = Format.decodeFromString(KeptPages.serializer(), fs.read(part / Kept) { readUtf8() })
+        if (kept.count != count) return emptyMap()
+        kept.pages.filterValues { fs.metadataOrNull(part / it.file)?.size == it.bytes }
+    }.getOrDefault(emptyMap())
+
+    // Writes down which pages of a chapter are whole, so it can go on from them.
+    fun keep(part: Path, pages: KeptPages) =
+        fs.write(part / Kept) { writeUtf8(Format.encodeToString(KeptPages.serializer(), pages)) }
+
+    // Clears what is there of chapters that are not in the queue any more, such as those of a title that was deleted.
+    fun clearParts(queued: Set<Long>): Int = roots().sumOf { root ->
+        fs.listOrNull(root).orEmpty().filter { it.name.toLongOrNull() != null }.sumOf { title ->
+            val gone = fs.listOrNull(title).orEmpty().filter {
+                it.name.endsWith(".part") && it.name.removeSuffix(".part").toLongOrNull() !in queued
+            }
+            for (part in gone) fs.deleteRecursively(part)
+            title.name.toLongOrNull()?.let { clearEmpty(root, it) }
+            gone.size
+        }
+    }
+
     fun write(folder: Path, name: String, bytes: ByteArray) = fs.write(folder / name) { write(bytes) }
 
     // Writes the list of pages and moves the chapter to its place. A chapter saved before is replaced.
     fun finish(titleId: Long, chapterId: Long, part: Path, chapter: SavedChapter) {
+        fs.delete(part / Kept, mustExist = false)
         fs.write(part / Manifest) { writeUtf8(Format.encodeToString(SavedChapter.serializer(), chapter)) }
         for (root in roots()) fs.deleteRecursively(folderIn(root, titleId, chapterId))
         // The place may have changed while the chapter was saved, so it stays in the one it was begun in and moves on from there.
         fs.atomicMove(part, part.parent!! / chapterId.toString())
         SavingParts.remove(part)
     }
+
+    // The chapter is not being saved any more, but what is there of it stays for the next try.
+    fun stop(titleId: Long, chapterId: Long) = SavingParts.forget(titleId, chapterId)
 
     fun abandon(titleId: Long, chapterId: Long) {
         for (root in roots()) {
@@ -203,6 +260,7 @@ class DownloadFiles(
 
     private companion object {
         const val Manifest = "pages.json"
+        const val Kept = "kept.json"
     }
 }
 
