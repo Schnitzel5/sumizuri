@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.painter.Painter
@@ -41,6 +42,8 @@ import com.sumizuri.app.shared.resources.window_maximize
 import com.sumizuri.app.shared.resources.window_minimize
 import com.sumizuri.app.shared.resources.window_restore
 import com.sumizuri.app.ui.kit.art.IconPainter
+import com.sumizuri.app.ui.kit.glass.glassLight
+import com.sumizuri.app.ui.kit.glass.glassOn
 import com.sumizuri.app.ui.text.appName
 import org.jetbrains.compose.resources.stringResource
 
@@ -59,7 +62,11 @@ fun WindowBar(
 ) {
     val colors = MaterialTheme.colorScheme
     // Drawn above the app and outside its surface, so it sets the color of its own text and icons.
-    Surface(modifier.fillMaxWidth(), color = colors.surfaceContainer, contentColor = colors.onSurface) {
+    Surface(
+        modifier.fillMaxWidth(),
+        color = if (glassOn) glassLight().compositeOver(colors.background) else colors.surfaceContainer,
+        contentColor = colors.onSurface,
+    ) {
         Column {
             Row(Modifier.fillMaxWidth().height(BarHeight), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f).fillMaxHeight()) {

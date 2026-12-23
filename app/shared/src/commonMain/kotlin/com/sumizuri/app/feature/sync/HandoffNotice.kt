@@ -31,7 +31,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.handoff_continue
 import com.sumizuri.app.shared.resources.handoff_title
 import com.sumizuri.app.ui.kit.art.InkButton
-import com.sumizuri.app.ui.kit.card.AppCard
+import com.sumizuri.app.ui.kit.glass.FloatSurface
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
@@ -59,7 +59,7 @@ fun HandoffNotice(titleId: Long?, onContinue: (Long) -> Unit, onDismiss: () -> U
         exit =
         slideOutVertically { -it } + fadeOut(),
     ) {
-        AppCard(Modifier.widthIn(max = 520.dp)) {
+        FloatSurface(MaterialTheme.shapes.large, Modifier.widthIn(max = 520.dp)) {
             Row(
                 Modifier.padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,

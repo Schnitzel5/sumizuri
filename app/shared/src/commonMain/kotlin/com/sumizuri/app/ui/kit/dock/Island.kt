@@ -40,6 +40,11 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.ui.kit.glass.FloatSurface
+import com.sumizuri.app.ui.kit.glass.GlassSurface
+import com.sumizuri.app.ui.kit.glass.LocalGlass
+import com.sumizuri.app.ui.kit.glass.controlShade
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.theme.LocalReduceMotion
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -79,10 +84,17 @@ fun IslandSurface(
     content: @Composable () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(corner)
+    val glass = LocalGlass.current
+    val base = modifier.inkRing(open, LocalReduceMotion.current, colors.primary, corner).keepTaps()
+    if (glass != null) {
+        GlassSurface(glass, shape, base, solid, content)
+        return
+    }
     Surface(
-        modifier.inkRing(open, LocalReduceMotion.current, colors.primary, corner).keepTaps(),
-        shape = RoundedCornerShape(corner),
-        color = colors.surfaceContainerHigh.copy(alpha = if (solid) 1f else shade),
+        base.glassPane(shape),
+        shape = shape,
+        color = colors.surfaceContainerHigh.copy(alpha = if (solid) 1f else controlShade(shade)),
         border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
         content = content,
     )
@@ -118,15 +130,14 @@ fun <T> ColumnScope.IslandHang(shown: T, none: T, bottom: Boolean, panelMax: Dp,
         },
         exit = fadeOut(tween(120)),
     ) {
-        Surface(
+        FloatSurface(
+            RoundedCornerShape(24.dp),
             Modifier
                 .padding(
                     top = if (bottom) 0.dp else 8.dp,
                     bottom = if (bottom) 8.dp else 0.dp,
                 ).width(HangWidth)
                 .keepTaps(),
-            shape = RoundedCornerShape(24.dp),
-            color = colors.surfaceContainerHigh,
             border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
         ) {
             AnimatedContent(shown, transitionSpec = { panelChange(reduce, none) }, label = "hanging panel") { now ->

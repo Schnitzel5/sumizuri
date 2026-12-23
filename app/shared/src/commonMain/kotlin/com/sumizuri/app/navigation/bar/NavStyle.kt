@@ -1,10 +1,17 @@
 package com.sumizuri.app.navigation.bar
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.nav_labels_always
@@ -15,6 +22,9 @@ import com.sumizuri.app.shared.resources.nav_style_bar
 import com.sumizuri.app.shared.resources.nav_style_drawer
 import com.sumizuri.app.shared.resources.nav_style_island
 import com.sumizuri.app.shared.resources.nav_style_rail
+import com.sumizuri.app.ui.kit.glass.LocalGlassLook
+import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.kit.glass.glassPane
 import org.jetbrains.compose.resources.StringResource
 
 // Where the tabs are: floating over the bottom, along the bottom edge, in a rail down the side, in a wide panel down the side, or by the width of the window.
@@ -44,6 +54,23 @@ internal object IslandMetrics {
     val MaxSlot = 52.dp
     val MinSlot = 36.dp
     val Reach = Margin + SlotHeight + Padding * 2 + 8.dp
+}
+
+// The corners of the tabs at the side when they are a panel of glass, and how far it keeps from the edges of the window.
+private val SideShape = RoundedCornerShape(26.dp)
+private val SideInset = 8.dp
+
+// The body of the tabs at the side: no panel of its own but a faint line, or with glass a rounded panel that floats beside the page.
+@Composable
+internal fun Modifier.sideBody(width: Dp): Modifier {
+    val body = fillMaxHeight().width(width)
+    if (!glassOn) return body.sideEdge()
+    val fill = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = LocalGlassLook.current.solid)
+    return body
+        .padding(start = SideInset, top = SideInset, bottom = SideInset)
+        .background(fill, SideShape)
+        .glassPane(SideShape)
+        .clip(SideShape)
 }
 
 // The faint line down the right edge of the tabs at the side, which sets them apart from the page without a panel.

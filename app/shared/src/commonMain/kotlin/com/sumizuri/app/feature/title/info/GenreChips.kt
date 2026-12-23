@@ -10,7 +10,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.kit.glass.glassPane
 
 // The genres as small outlined tags that wrap onto more lines.
 @OptIn(ExperimentalLayoutApi::class)
@@ -19,9 +22,10 @@ internal fun GenreChips(genres: List<String>) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (genre in genres) {
             Surface(
+                Modifier.glassPane(MaterialTheme.shapes.small),
                 shape = MaterialTheme.shapes.small,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                color = if (glassOn) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant).takeUnless { glassOn },
             ) {
                 Text(
                     genre,

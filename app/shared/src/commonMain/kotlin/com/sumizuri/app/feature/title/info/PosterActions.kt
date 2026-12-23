@@ -31,6 +31,7 @@ import com.sumizuri.app.shared.resources.title_favorite
 import com.sumizuri.app.ui.kit.card.ActionStrip
 import com.sumizuri.app.ui.kit.card.StripAction
 import com.sumizuri.app.ui.kit.card.cardFill
+import com.sumizuri.app.ui.kit.glass.glassPane
 import org.jetbrains.compose.resources.stringResource
 
 // The actions of a title as parts of a strip, at the foot of the continue card: the library, the favorite star when there is one, the trackers of a saved title, and the comments when the source has them. The rest of what can be done with the title is in the menu of the bar at the top.
@@ -85,7 +86,7 @@ internal fun RowScope.TitleStripActions(state: TitleState, title: Title, calls: 
 @Composable
 internal fun TitleActionCard(state: TitleState, title: Title, calls: TitleCallbacks, modifier: Modifier = Modifier) {
     val shape = MaterialTheme.shapes.large
-    Column(modifier.fillMaxWidth().clip(shape)) {
+    Column(modifier.fillMaxWidth().clip(shape).glassPane(shape)) {
         ActionStrip(
             MaterialTheme.colorScheme.onSurface,
             shade = cardFill(),

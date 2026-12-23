@@ -41,6 +41,8 @@ import com.sumizuri.app.shared.resources.profile_pin_locked
 import com.sumizuri.app.shared.resources.profile_search_hint
 import com.sumizuri.app.shared.resources.profile_switch
 import com.sumizuri.app.ui.kit.card.AppListRow
+import com.sumizuri.app.ui.kit.card.cardFill
+import com.sumizuri.app.ui.kit.glass.glassOn
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.page.AppSheet
 import org.jetbrains.compose.resources.stringResource
@@ -91,7 +93,7 @@ private fun ProfileCard(profile: Profile, isActive: Boolean, onPick: () -> Unit,
         onPick,
         Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
-        color = colors.surfaceContainerHigh,
+        color = if (glassOn) cardFill() else colors.surfaceContainerHigh,
         border = BorderStroke(1.dp, if (isActive) colors.primary.copy(alpha = 0.6f) else colors.outlineVariant),
     ) {
         Row(

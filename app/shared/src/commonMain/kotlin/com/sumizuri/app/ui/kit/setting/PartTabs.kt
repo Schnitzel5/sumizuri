@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import kotlin.math.roundToInt
@@ -78,6 +79,7 @@ fun <T> PartTabs(
             .fillMaxWidth()
             .height(height)
             .background(track, TrackShape)
+            .glassPane(TrackShape)
             .padding(TrackInset),
     ) {
         val each = maxWidth / parts.size.coerceAtLeast(1)

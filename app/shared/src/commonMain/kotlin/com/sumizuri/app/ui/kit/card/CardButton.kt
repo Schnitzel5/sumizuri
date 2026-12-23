@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.feedbackScale
 import com.sumizuri.app.ui.motion.motionMs
@@ -32,8 +34,8 @@ val SoftGap = 6.dp
 fun softFill(lit: Boolean = false, strong: Boolean = false): Color = MaterialTheme.colorScheme.primary.copy(
     alpha = when {
         strong -> 0.24f
-        lit -> 0.19f
-        else -> 0.13f
+        lit -> if (glassOn) 0.13f else 0.19f
+        else -> if (glassOn) 0.07f else 0.13f
     },
 )
 
@@ -45,7 +47,7 @@ fun Modifier.softCard(
     shape: CornerBasedShape = MaterialTheme.shapes.small,
 ): Modifier {
     val fill by animateColorAsState(softFill(lit, strong), tween(motionMs(AppMotion.Fast)), label = "soft")
-    return clip(shape).background(fill, shape)
+    return clip(shape).background(fill, shape).glassPane(shape)
 }
 
 // A soft card that is pressed like a button: lighter under the mouse and a little smaller under the finger, with an optional long press.

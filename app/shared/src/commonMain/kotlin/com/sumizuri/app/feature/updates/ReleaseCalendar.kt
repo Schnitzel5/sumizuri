@@ -48,6 +48,7 @@ import com.sumizuri.app.shared.resources.calendar_came_out
 import com.sumizuri.app.shared.resources.calendar_expected
 import com.sumizuri.app.shared.resources.calendar_nothing
 import com.sumizuri.app.ui.kit.cover.CoverArt
+import com.sumizuri.app.ui.kit.glass.glassOn
 import org.jetbrains.compose.resources.stringResource
 
 private const val DayMs = 86_400_000L
@@ -149,8 +150,13 @@ private fun DayCell(day: Long, start: Long, items: List<DayItem>, today: Boolean
             .fillMaxWidth()
             .aspectRatio(0.62f)
             .clip(MaterialTheme.shapes.small)
-            .background(if (picked) colors.primaryContainer else colors.surfaceContainerLow)
-            .then(if (today) Modifier.border(1.5.dp, colors.primary, MaterialTheme.shapes.small) else Modifier)
+            .background(
+                when {
+                    picked -> colors.primaryContainer
+                    glassOn -> colors.onSurface.copy(alpha = 0.06f)
+                    else -> colors.surfaceContainerLow
+                },
+            ).then(if (today) Modifier.border(1.5.dp, colors.primary, MaterialTheme.shapes.small) else Modifier)
             .clickable(onClick = onPick)
             .padding(3.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

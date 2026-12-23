@@ -59,6 +59,9 @@ import com.sumizuri.app.feature.reader.view.ReaderView
 import com.sumizuri.app.feature.reader.view.sampleUrls
 import com.sumizuri.app.playback.LocalFullscreen
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
+import com.sumizuri.app.ui.kit.glass.LocalGlass
+import com.sumizuri.app.ui.kit.glass.glassSource
+import com.sumizuri.app.ui.kit.glass.rememberGlassSource
 import com.sumizuri.app.ui.kit.image.LocalPageFilter
 import com.sumizuri.app.ui.kit.image.PageSnapshots
 import com.sumizuri.app.ui.kit.image.pageFilterOf
@@ -291,73 +294,90 @@ private fun Reader(state: ReaderState, actions: ReaderActions, translator: Reade
         val bar = BarState(state.mode, auto, state.mode == ReaderMode.Continuous, dim, warmth, state.isText)
         Box(Modifier.fillMaxSize().background(settings.background.fill())) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
-                // A new chapter, mode, or page pairing starts the viewer at the right place and takes the zoom off.
-                key(rootChapterId, state.mode, settings.dual) {
-                    val zoom = rememberPinchZoomState()
-                    CompositionLocalProvider(LocalPinchZoom provides zoom) {
-                        Box(Modifier.fillMaxSize().pinchZoom(zoom)) {
-                            when {
-                                state.mode == ReaderMode.Continuous -> ContinuousReader(
-                                    state,
-                                    view,
-                                    actions.onOpenChapter,
-                                )
+                // The page and its light are what the controls see through when the theme has glass.
+                val glass = rememberGlassSource()
+                val fill = settings.background.fill()
+                Box(
+                    Modifier.fillMaxSize().glassSource(glass).then(
+                        if (glass ==
+                            null
+                        ) {
+                            Modifier
+                        } else {
+                            Modifier.background(fill)
+                        },
+                    ),
+                ) {
+                    // A new chapter, mode, or page pairing starts the viewer at the right place and takes the zoom off.
+                    key(rootChapterId, state.mode, settings.dual) {
+                        val zoom = rememberPinchZoomState()
+                        CompositionLocalProvider(LocalPinchZoom provides zoom) {
+                            Box(Modifier.fillMaxSize().pinchZoom(zoom)) {
+                                when {
+                                    state.mode == ReaderMode.Continuous -> ContinuousReader(
+                                        state,
+                                        view,
+                                        actions.onOpenChapter,
+                                    )
 
-                                state.isText -> NovelPagedReader(state, view, actions.onOpenChapter)
+                                    state.isText -> NovelPagedReader(state, view, actions.onOpenChapter)
 
-                                else -> PagedReader(state, view, actions.onOpenChapter)
+                                    else -> PagedReader(state, view, actions.onOpenChapter)
+                                }
                             }
                         }
                     }
+                    // In the bedtime hours the screen is at least as warm and as dim as bedtime asks, over what was set by hand.
+                    val bedtime by rememberBedtime(settings.bedtime, settings.bedtimeFrom, settings.bedtimeTo)
+                    val shownDim = if (bedtime) maxOf(dim, settings.bedtimeDim) else dim
+                    val shownWarmth = if (bedtime) maxOf(warmth, settings.bedtimeWarmth) else warmth
+                    ReaderLight(shownDim, shownWarmth)
                 }
-                // In the bedtime hours the screen is at least as warm and as dim as bedtime asks, over what was set by hand.
-                val bedtime by rememberBedtime(settings.bedtime, settings.bedtimeFrom, settings.bedtimeTo)
-                val shownDim = if (bedtime) maxOf(dim, settings.bedtimeDim) else dim
-                val shownWarmth = if (bedtime) maxOf(warmth, settings.bedtimeWarmth) else warmth
-                ReaderLight(shownDim, shownWarmth)
                 val first = segment?.start ?: 0
-                ReaderChrome(
-                    state,
-                    controls,
-                    shownPage,
-                    total,
-                    minutesLeft,
-                    bar,
-                    ChromeCalls(
-                        onBack = actions.onBack,
-                        onBookmark = actions.onBookmark,
-                        onOpenBrowser = state.webUrl?.let { address -> { openSite(address) } },
-                        onPageMenu = if (state.isText) null else ({ show(DockPanel.Page) }),
-                        onComments = state.comments?.let { target -> { actions.onComments(target) } },
-                        onJump = jumpTo,
-                        onOpenChapter = actions.onOpenChapter,
-                        onMode = actions.onMode,
-                        onLight = { newDim, newWarmth ->
-                            dim = newDim
-                            warmth = newWarmth
-                        },
-                        onLightDone = { actions.onSettings(settings.copy(dim = dim, warmth = warmth)) },
-                        onAuto = {
-                            auto = !auto
-                            // Out of the way, so the page can be read while it moves.
-                            if (auto) controls = false
-                        },
-                        panel = panel,
-                        onPanel = { panel = it },
-                        panelContent = panelView,
-                        onShowControls = { controls = true },
-                        onHideControls = { controls = false },
-                        onDefaultMode = actions.onDefaultMode,
-                        translator = translator,
-                        preview = { at ->
-                            state.pages
-                                .getOrNull(first + at)
-                                ?.takeIf { it.descramble == null }
-                                ?.imageUrl
-                                ?.let { PagePreview(it, state.imageHeaders) }
-                        },
-                    ),
-                )
+                CompositionLocalProvider(LocalGlass provides glass) {
+                    ReaderChrome(
+                        state,
+                        controls,
+                        shownPage,
+                        total,
+                        minutesLeft,
+                        bar,
+                        ChromeCalls(
+                            onBack = actions.onBack,
+                            onBookmark = actions.onBookmark,
+                            onOpenBrowser = state.webUrl?.let { address -> { openSite(address) } },
+                            onPageMenu = if (state.isText) null else ({ show(DockPanel.Page) }),
+                            onComments = state.comments?.let { target -> { actions.onComments(target) } },
+                            onJump = jumpTo,
+                            onOpenChapter = actions.onOpenChapter,
+                            onMode = actions.onMode,
+                            onLight = { newDim, newWarmth ->
+                                dim = newDim
+                                warmth = newWarmth
+                            },
+                            onLightDone = { actions.onSettings(settings.copy(dim = dim, warmth = warmth)) },
+                            onAuto = {
+                                auto = !auto
+                                // Out of the way, so the page can be read while it moves.
+                                if (auto) controls = false
+                            },
+                            panel = panel,
+                            onPanel = { panel = it },
+                            panelContent = panelView,
+                            onShowControls = { controls = true },
+                            onHideControls = { controls = false },
+                            onDefaultMode = actions.onDefaultMode,
+                            translator = translator,
+                            preview = { at ->
+                                state.pages
+                                    .getOrNull(first + at)
+                                    ?.takeIf { it.descramble == null }
+                                    ?.imageUrl
+                                    ?.let { PagePreview(it, state.imageHeaders) }
+                            },
+                        ),
+                    )
+                }
             }
         }
     }

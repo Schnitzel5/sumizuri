@@ -10,10 +10,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.navigation.Destination
 import com.sumizuri.app.ui.kit.card.Hairline
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.kit.glass.GlassInk
+import com.sumizuri.app.ui.kit.glass.LocalGlass
+import com.sumizuri.app.ui.kit.glass.glass
 import com.sumizuri.app.ui.kit.page.keptNavigationBars
 
 // The bar along the bottom edge, with every tab the same width.
@@ -31,7 +35,14 @@ internal fun BottomNavBar(
     marker.Follow(tabs.indexOf(selected), vertical = false)
     val fill = softFill(strong = true)
     val ring = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
-    Surface(Modifier.fillMaxWidth(), color = Color.Transparent) {
+    // With glass the page runs on behind the bar.
+    val glass = LocalGlass.current
+    val body = if (glass == null) {
+        Modifier
+    } else {
+        Modifier.glass(glass, RectangleShape, MaterialTheme.colorScheme.surfaceContainer, edge = false)
+    }
+    Surface(Modifier.fillMaxWidth().then(body), color = Color.Transparent) {
         Column {
             Hairline(alpha = 0.5f)
             Row(
@@ -43,9 +54,12 @@ internal fun BottomNavBar(
                     .inkLayer(marker, vertical = false, fill, ring),
             ) {
                 tabs.forEachIndexed { at, tab ->
-                    NavItem(tab, tab == selected, avatar, badges[tab] ?: 0, labels, wide = false, onClick = {
-                        onSelect(tab)
-                    }, modifier = Modifier.weight(1f), spot = Modifier.inkSpot(marker, at))
+                    val item = @Composable {
+                        NavItem(tab, tab == selected, avatar, badges[tab] ?: 0, labels, wide = false, onClick = {
+                            onSelect(tab)
+                        }, modifier = Modifier.weight(1f), spot = Modifier.inkSpot(marker, at))
+                    }
+                    if (glass == null) item() else GlassInk(item)
                 }
             }
         }

@@ -57,6 +57,7 @@ import coil3.compose.LocalPlatformContext
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.reader_jump
 import com.sumizuri.app.shared.resources.reader_page_of
+import com.sumizuri.app.ui.kit.glass.FloatSurface
 import com.sumizuri.app.ui.kit.image.PageImages
 import com.sumizuri.app.ui.kit.image.buildImageRequest
 import org.jetbrains.compose.resources.stringResource
@@ -248,12 +249,11 @@ private fun PageTag(page: Int, total: Int) {
 @Composable
 internal fun PageBubble(page: Int, preview: PagePreview?) {
     val context = LocalPlatformContext.current
-    Surface(
+    FloatSurface(
+        MaterialTheme.shapes.medium,
         Modifier.width(PreviewWidth),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        shadowElevation = 8.dp,
+        shadow = 8.dp,
     ) {
         Column(
             Modifier.padding(4.dp),

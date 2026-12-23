@@ -3,6 +3,7 @@ package com.sumizuri.app.feature.title.layout
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +20,7 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -43,6 +45,9 @@ import com.sumizuri.app.feature.title.info.TitleHeading
 import com.sumizuri.app.feature.title.info.TitleSummary
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.title_continue_next
+import com.sumizuri.app.ui.kit.glass.LocalGlass
+import com.sumizuri.app.ui.kit.glass.glassSource
+import com.sumizuri.app.ui.kit.glass.rememberGlassSource
 import com.sumizuri.app.ui.kit.page.LoadStatus
 import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.page.keptNavigationBars
@@ -94,6 +99,9 @@ internal fun PhoneTitle(
     val barAt = with(LocalDensity.current) { (if (beside) BesideReach * 0.5f else reach * 0.6f).toPx() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns = maxOf(2, ((maxWidth - PageGutter * 2) / CellWidth).toInt())
+        val glass = rememberGlassSource()
+        // The page is what the bar and the picking bar see through when they are glass.
+        Box(Modifier.fillMaxSize().glassSource(glass)) {
         if (beside) {
             TitleBackdrop(title, bar + BesideReach, state.focus) { scroll }
         } else {
@@ -151,6 +159,7 @@ internal fun PhoneTitle(
                 chaptersWait()
             }
         }
+        }
         // Once the continue button has scrolled away with the banner, a smaller one waits at the bottom, so going on never needs a scroll back up.
         val target = state.target
         Rise(
@@ -172,6 +181,7 @@ internal fun PhoneTitle(
                 )
             }
         }
+        CompositionLocalProvider(LocalGlass provides glass) {
         if (state.selecting) {
             SelectionBar(
                 state.selected.size,
@@ -187,6 +197,7 @@ internal fun PhoneTitle(
                 calls.onBack,
                 Modifier.align(Alignment.TopCenter),
             ) { shade -> TitleBarActions(state, title, calls, onBackground, shade) }
+        }
         }
     }
 }

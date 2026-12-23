@@ -71,7 +71,7 @@ import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import org.jetbrains.compose.resources.stringResource
 
 // Titles made up for the preview of an empty library, with some read and some unread. A phone shows the first three and a desktop as many as its rows of covers hold.
-private val Samples = listOf(
+internal val Samples = listOf(
     Title(1, "Moonlit Garden", Kind.Manga, null, 3, Status.Ongoing, "", inLibrary = true, chapterCount = 20),
     Title(2, "Paper Lanterns", Kind.Manga, null, 8, Status.Ongoing, "", inLibrary = true, chapterCount = 24),
     Title(3, "The Quiet Tide", Kind.Manga, null, 0, Status.Completed, "", inLibrary = true, chapterCount = 12),

@@ -20,7 +20,6 @@ import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -69,6 +68,7 @@ import com.sumizuri.app.shared.resources.undo
 import com.sumizuri.app.ui.kit.art.Notice
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
+import com.sumizuri.app.ui.kit.glass.NoticeHost
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.kit.page.HidingBarFrame
@@ -212,7 +212,7 @@ fun DownloadsRoute(onBack: () -> Unit, onOpenPlaces: () -> Unit, onOpenTitle: (L
                 }
             }
         }
-        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = LocalBottomClearance.current))
+        NoticeHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = LocalBottomClearance.current))
     }
     choosing?.let { id -> EpisodeQualitySheet(listOf(id), { choosing = null }) }
     deleting?.let { group ->

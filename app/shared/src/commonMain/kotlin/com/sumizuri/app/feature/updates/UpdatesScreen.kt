@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -34,6 +33,7 @@ import com.sumizuri.app.shared.resources.undo
 import com.sumizuri.app.shared.resources.updates_cleared
 import com.sumizuri.app.shared.resources.updates_empty
 import com.sumizuri.app.shared.resources.updates_marked
+import com.sumizuri.app.ui.kit.glass.NoticeHost
 import com.sumizuri.app.ui.kit.page.ListWithSide
 import com.sumizuri.app.ui.kit.page.LocalBottomClearance
 import com.sumizuri.app.ui.kit.page.PageGrid
@@ -171,7 +171,7 @@ internal fun UpdatesScreen(state: UpdatesState, calls: UpdatesCalls) {
                 }
             }
         }
-        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = LocalBottomClearance.current))
+        NoticeHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = LocalBottomClearance.current))
     }
     val close = { window = Window.None }
     when (window) {

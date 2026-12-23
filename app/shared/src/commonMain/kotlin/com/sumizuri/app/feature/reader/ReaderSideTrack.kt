@@ -29,6 +29,8 @@ import com.sumizuri.app.feature.reader.controls.PageTrack
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.reader_next_chapter
 import com.sumizuri.app.shared.resources.reader_previous_chapter
+import com.sumizuri.app.ui.kit.glass.controlShade
+import com.sumizuri.app.ui.kit.glass.glassPane
 import org.jetbrains.compose.resources.stringResource
 
 // The chapter before or after, by its id and the number shown under its arrow.
@@ -49,7 +51,10 @@ internal fun SideTrack(
         modifier
             .width(
                 44.dp,
-            ).background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.95f), RoundedCornerShape(22.dp))
+            ).background(
+                MaterialTheme.colorScheme.surfaceContainer.copy(alpha = controlShade(0.95f)),
+                RoundedCornerShape(22.dp),
+            ).glassPane(RoundedCornerShape(22.dp))
             .padding(vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

@@ -31,6 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.ui.kit.glass.controlShade
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import kotlinx.coroutines.launch
@@ -78,10 +80,11 @@ private fun Arrow(shown: Boolean, forward: Boolean, modifier: Modifier, onClick:
             Modifier
                 .size(ArrowSize)
                 .shadow(8.dp, CircleShape)
-                .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), CircleShape),
+                .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), CircleShape)
+                .glassPane(CircleShape),
             shape = CircleShape,
             colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = scheme.surfaceContainerHighest.copy(alpha = 0.92f),
+                containerColor = scheme.surfaceContainerHighest.copy(alpha = controlShade(0.92f)),
                 contentColor = scheme.onSurface,
             ),
         ) {

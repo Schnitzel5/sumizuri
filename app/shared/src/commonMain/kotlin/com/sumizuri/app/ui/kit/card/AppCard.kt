@@ -18,7 +18,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+import com.sumizuri.app.ui.kit.glass.glassLight
+import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.motion.feedbackScale
 
 // The corners of every card, the small ones of the theme like the soft cards, unless a theme of its own has others.
@@ -36,6 +40,7 @@ internal fun darkPage(): Boolean = MaterialTheme.colorScheme.background.luminanc
 @Composable
 fun cardFill(lit: Boolean = false): Color {
     val colors = MaterialTheme.colorScheme
+    if (glassOn) return glassLight().compositeOver(softFill(lit))
     return if (darkPage()) {
         if (lit) colors.surfaceContainerHighest.copy(alpha = 0.9f) else colors.surfaceContainerHigh.copy(alpha = 0.85f)
     } else {
@@ -59,7 +64,7 @@ fun AppCard(
 ) {
     if (onClick == null) {
         Surface(
-            modifier.background(softFill(), CardShape),
+            modifier.background(softFill(), CardShape).glassPane(CardShape),
             CardShape,
             Color.Transparent,
         ) {
@@ -74,6 +79,7 @@ fun AppCard(
                 modifier
                     .feedbackScale(source, hover = false)
                     .background(fill, CardShape)
+                    .glassPane(CardShape)
                     .clip(CardShape)
                     .combinedClickable(
                         interactionSource = source,
@@ -90,7 +96,7 @@ fun AppCard(
         }
         Surface(
             onClick,
-            modifier.feedbackScale(source, hover = false).background(fill, CardShape),
+            modifier.feedbackScale(source, hover = false).background(fill, CardShape).glassPane(CardShape),
             shape = CardShape,
             color = Color.Transparent,
             interactionSource = source,

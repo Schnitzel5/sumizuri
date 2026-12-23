@@ -13,7 +13,6 @@ import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -44,7 +43,9 @@ import com.sumizuri.app.shared.resources.undo
 import com.sumizuri.app.ui.kit.chips.ChipRow
 import com.sumizuri.app.ui.kit.chips.KindChips
 import com.sumizuri.app.ui.kit.chips.hasKindChoice
+import com.sumizuri.app.ui.kit.glass.NoticeHost
 import com.sumizuri.app.ui.kit.input.AppSearchBar
+import com.sumizuri.app.ui.kit.page.HidingBarFrame
 import com.sumizuri.app.ui.kit.page.LocalBottomClearance
 import com.sumizuri.app.ui.kit.page.PageGrid
 import com.sumizuri.app.ui.kit.page.PageTopBar
@@ -53,7 +54,6 @@ import com.sumizuri.app.ui.kit.page.fullSpan
 import com.sumizuri.app.ui.motion.entrance
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import com.sumizuri.app.ui.kit.page.HidingBarFrame
 
 // The history page as in the Flutter app, built like the updates page: a bar on top with a search and the display choices, the kinds as chips, and what was read under a heading for each day. A row is taken out of the history by its button or a swipe, with a way to take that back for a moment.
 @Composable
@@ -103,7 +103,7 @@ internal fun HistoryScreen(state: HistoryState, calls: HistoryCalls) {
                 }
             }
         }
-        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = LocalBottomClearance.current))
+        NoticeHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = LocalBottomClearance.current))
     }
     if (displayOpen) FeedDisplaySheet(Res.string.display_history_title, prefs, state.library.cellWidth, calls.onPrefs, calls.onCoverSize, { displayOpen = false })
 }

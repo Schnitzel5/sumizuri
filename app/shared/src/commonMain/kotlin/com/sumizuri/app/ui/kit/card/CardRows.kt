@@ -11,6 +11,8 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.ui.kit.glass.glassLight
+import com.sumizuri.app.ui.kit.glass.glassOn
 
 // Where a row stands among the rows of one card: its place and how many there are.
 class CardPlace(val index: Int, val count: Int) {
@@ -38,9 +40,12 @@ fun Modifier.cardRow(place: CardPlace, tint: Color? = null): Modifier {
     val fill = softFill()
     val divider = colors.outlineVariant.copy(alpha = 0.6f)
     val shape = cardRowShape(place)
+    // The light of glass is even over the rows, so the rows together still look like one card.
+    val light = if (glassOn) glassLight().let { it.copy(alpha = it.alpha * 0.6f) } else null
     return drawBehind {
         val outline = shape.createOutline(size, layoutDirection, this)
         drawOutline(outline, fill)
+        if (light != null) drawOutline(outline, light)
         if (tint != null) drawOutline(outline, tint)
         if (!place.first) {
             val inset = 14.dp.toPx()

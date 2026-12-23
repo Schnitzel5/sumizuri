@@ -65,9 +65,17 @@ class SettingsRepository(private val db: AppDatabase, scope: CoroutineScope? = n
     // Takes back every choice whose name starts with the prefix, except those that start with the other one, so they have their usual values again.
     suspend fun reset(prefix: String, except: String = "~none~") = db.settings().deleteWithPrefix(prefix, except)
 
-    // Takes the look of the app back: the theme in use, dark mode and the black backgrounds. The themes a person made stay, only the choice of the one in use goes.
+    // Takes the look of the app back: the theme in use, dark mode, the black backgrounds and the glass. The themes a person made stay, only the choice of the one in use goes.
     suspend fun resetLook() {
-        resetNames(ThemeKey, SettingKey.Oled, SettingKey.OledGlow)
+        resetNames(
+            ThemeKey,
+            SettingKey.Oled,
+            SettingKey.OledGlow,
+            SettingKey.Glass,
+            SettingKey.GlassBlur,
+            SettingKey.GlassSolid,
+            SettingKey.GlassGlow,
+        )
         reset("theme.", except = "theme.custom.")
     }
 

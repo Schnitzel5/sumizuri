@@ -61,6 +61,7 @@ import com.sumizuri.app.shared.resources.title_continue_resume
 import com.sumizuri.app.shared.resources.title_continue_watched
 import com.sumizuri.app.ui.kit.card.cardFill
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import org.jetbrains.compose.resources.pluralStringResource
@@ -102,7 +103,7 @@ internal fun ContinueButton(
     val lift by animateColorAsState(cardFill(lit = hovered), tween(fast), label = "lift")
     val wash by animateFloatAsState(if (hovered) 0.22f else 0.14f, tween(fast), label = "wash")
     val accent = colors.primary
-    Column(modifier.fillMaxWidth().clip(shape)) {
+    Column(modifier.fillMaxWidth().clip(shape).glassPane(shape)) {
         Column(
             Modifier
                 .fillMaxWidth()
