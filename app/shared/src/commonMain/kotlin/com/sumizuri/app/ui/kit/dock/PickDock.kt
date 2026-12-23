@@ -8,6 +8,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,7 +46,7 @@ import org.jetbrains.compose.resources.stringResource
 private val PickDockMost = 1100.dp
 private val OneRowFrom = 760.dp
 
-// The dock of picked items, the same for every list that picks: how many are picked with the ways to pick all, flip the picks and stop, then the actions of the list. It floats over the foot of the page like the dock of the reader. A wide window puts it all in one row with the names of the actions, and a phone gives the actions a row of their own. The count changes with a quick fade.
+// The dock of picked items, the same for every list that picks: how many are picked with the ways to pick all, flip the picks and stop, then the actions of the list. It floats over the foot of the page like the dock of the reader. A wide window puts it all in one row with the names of the actions, and a phone gives the actions rows of their own. The count changes with a quick fade.
 @Composable
 fun PickDock(
     count: Int,
@@ -54,6 +55,8 @@ fun PickDock(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     onInvert: (() -> Unit)? = null,
+    // How many actions a phone puts in one row, for a list with too many to name in one.
+    perRow: Int = Int.MAX_VALUE,
     actions: @Composable RowScope.() -> Unit,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth().padding(DockMargin), contentAlignment = Alignment.BottomCenter) {
@@ -75,7 +78,7 @@ fun PickDock(
                             PickHead(count, allPicked, onAll, onClose, onInvert, stretch = true)
                         }
                         DockRule()
-                        Row(Modifier.fillMaxWidth(), content = actions)
+                        FlowRow(Modifier.fillMaxWidth(), maxItemsInEachRow = perRow) { actions() }
                     }
                 }
             }

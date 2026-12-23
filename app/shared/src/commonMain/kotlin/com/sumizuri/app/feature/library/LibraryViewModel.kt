@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sumizuri.app.core.flow.atMostEvery
 import com.sumizuri.app.core.perf.timed
+import com.sumizuri.app.data.download.AutoDownloads
+import com.sumizuri.app.data.download.Downloader
 import com.sumizuri.app.data.library.CategoryRepository
 import com.sumizuri.app.data.library.LibraryRepository
 import com.sumizuri.app.data.library.youngestAge
@@ -27,6 +29,7 @@ import com.sumizuri.app.feature.library.top.settled
 import com.sumizuri.app.source.model.AgeLimit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -85,6 +88,8 @@ class LibraryViewModel(
     private val shelves: CategoryRepository,
     sources: SourceRepository,
     private val sync: TitleSync,
+    private val downloads: Downloader,
+    private val auto: AutoDownloads,
     private val only: Kind? = null,
 ) : ViewModel() {
     private val look = MutableStateFlow(Look())
@@ -308,6 +313,17 @@ class LibraryViewModel(
             library.setFavorite(ids, favorite)
             onClearSelection()
         }
+    }
+
+    // Saves the unread chapters of the picked titles, also when the page is left before all of them are in the queue.
+    suspend fun onDownloadUnread(): List<Long> {
+        val ids = look.value.selected
+        onClearSelection()
+        return viewModelScope.async { auto.saveUnread(library.library.first().filter { it.id in ids }) }.await()
+    }
+
+    fun onUndoDownload(chapterIds: List<Long>) {
+        viewModelScope.launch { downloads.remove(chapterIds) }
     }
 
     fun onRemove() {
