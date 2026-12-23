@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -23,6 +24,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import coil3.compose.LocalPlatformContext
 import com.sumizuri.app.data.model.controls.ReaderAction
 import com.sumizuri.app.data.model.controls.TapLayout
@@ -87,15 +89,43 @@ fun PagedReader(state: ReaderState, view: ReaderView, onOpenChapter: (Long) -> U
 
     val zoom = LocalPinchZoom.current
 
+    // The height over the width of each page drawn so far, which tells where its picture ends on the screen.
+    val shapes = remember(state.pages) { mutableStateMapOf<Int, Float>() }
+
+    // How large the picture of a screen is before any zoom, or null when it fills the screen or is not known yet.
+    fun pictureOf(screen: Int): Size? {
+        val window = zoom?.size ?: return null
+        val shown = spreads.getOrNull(screen)
+        if (shown.isNullOrEmpty() || settings.scale != ReaderScale.Screen || panel >= 0) return null
+        val sizes = shown.map { page ->
+            val shape = shapes[page] ?: return null
+            if (shape < 1f && settings.wide == ReaderWide.Height) return null
+            val width = minOf(window.width.toFloat() / shown.size, window.height / shape)
+            Size(width, width * shape)
+        }
+        return Size(sizes.maxOf { it.width } * shown.size, sizes.maxOf { it.height })
+    }
+    LaunchedEffect(pager, spreads, zoom, settings.scale, settings.wide) {
+        snapshotFlow { pictureOf(pager.currentPage) }.collect {
+            zoom?.picture = it
+            zoom?.settle()
+        }
+    }
+
     fun turn(next: Boolean) {
-        // While zoomed in, a turn steps across the page in reading order first, and the next page opens zoomed at its start.
+        // While zoomed in, a turn goes across the page in reading order first, and the next page opens zoomed at its start. With that off it turns at once, and every page opens at its start.
         if (zoom != null && zoom.zoomed) {
-            if (zoom.step(next, rtl)) return
+            if (settings.zoomSteps && zoom.step(next, rtl)) return
             val target = (pager.currentPage + if (next) 1 else -1).coerceIn(0, end)
             if (target == pager.currentPage) return
             scope.launch {
                 pager.scrollToPage(target)
-                zoom.toPageEdge(start = next, rightToLeft = rtl)
+                if (target == end) {
+                    zoom.reset()
+                } else {
+                    zoom.picture = pictureOf(target)
+                    zoom.toPageEdge(start = next || !settings.zoomSteps, rightToLeft = rtl)
+                }
             }
             return
         }
@@ -196,7 +226,7 @@ fun PagedReader(state: ReaderState, view: ReaderView, onOpenChapter: (Long) -> U
                     )
                 } else {
                     val focus = if (index == pager.currentPage && panel >= 0) panelsHere()?.getOrNull(panel) else null
-                    Spread(spreads[index], state, rtl, focus)
+                    Spread(spreads[index], state, rtl, focus) { page, shape -> shapes[page] = shape }
                 }
             }
         }
@@ -217,7 +247,13 @@ fun PagedReader(state: ReaderState, view: ReaderView, onOpenChapter: (Long) -> U
 
 // One screen of pictures, a single page or two side by side. A right to left book puts the first of the two on the right. A page found to be wider than it is tall takes the size chosen for wide pages.
 @Composable
-private fun Spread(pages: List<Int>, state: ReaderState, rtl: Boolean, focus: Rect? = null) {
+private fun Spread(
+    pages: List<Int>,
+    state: ReaderState,
+    rtl: Boolean,
+    focus: Rect? = null,
+    onShape: (Int, Float) -> Unit,
+) {
     val usual = when (state.settings.scale) {
         ReaderScale.Screen -> ImageFit.Screen
         ReaderScale.Width -> ImageFit.Width
@@ -260,7 +296,10 @@ private fun Spread(pages: List<Int>, state: ReaderState, rtl: Boolean, focus: Re
                     index + 1,
                     fit = fit,
                     bias = bias,
-                    onShape = { shape = it },
+                    onShape = {
+                        shape = it
+                        onShape(index, it)
+                    },
                     maxWidth = state.settings.quality.maxWidth,
                     descramble = page.descramble,
                     crop = state.settings.cropBorders,

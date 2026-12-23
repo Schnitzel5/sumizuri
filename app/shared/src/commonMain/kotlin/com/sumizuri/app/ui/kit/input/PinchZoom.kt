@@ -18,6 +18,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.graphicsLayer
@@ -34,6 +35,7 @@ import com.sumizuri.app.ui.motion.motionMs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlin.math.ceil
 import kotlin.math.exp
 
 // Under this the content counts as not zoomed, so it snaps back and a single finger scrolls it again.
@@ -59,6 +61,10 @@ class PinchZoomState internal constructor(private val scope: CoroutineScope, pri
     internal var size by mutableStateOf(IntSize.Zero)
     internal var glideMs = 0
     private var glide: Job? = null
+    private var glideEnd = Offset.Zero
+
+    // How large the picture is before the zoom, in the middle of the window, or null when it fills it. The view stays on the picture and never stops on the empty space around it.
+    internal var picture: Size? = null
 
     val zoomed: Boolean get() = scale > Snap
 
@@ -68,8 +74,26 @@ class PinchZoomState internal constructor(private val scope: CoroutineScope, pri
         return (point - middle) * scale + middle + offset
     }
 
-    // How far the offset can go each way before the content leaves the window.
-    private fun limits(at: Float = scale) = Offset(size.width * (at - 1f) / 2f, size.height * (at - 1f) / 2f)
+    // How far the offset can go each way before the picture leaves the window. A side that fits in the window stays in the middle.
+    private fun limits(at: Float = scale): Offset {
+        val width = picture?.width ?: size.width.toFloat()
+        val height = picture?.height ?: size.height.toFloat()
+        return Offset(((width * at - size.width) / 2f).coerceAtLeast(0f), ((height * at - size.height) / 2f).coerceAtLeast(0f))
+    }
+
+    // Brings the view back onto the picture after another one took its place.
+    internal fun settle() {
+        if (!zoomed || glide?.isActive == true) return
+        val limit = limits()
+        offset = Offset(offset.x.coerceIn(-limit.x, limit.x), offset.y.coerceIn(-limit.y, limit.y))
+    }
+
+    // Takes the zoom off at once.
+    fun reset() {
+        glide?.cancel()
+        scale = 1f
+        offset = Offset.Zero
+    }
 
     // Where a zoom by the factor around the focus ends: the point under it stays where it is, and the content never leaves the window.
     internal fun zoomed(focus: Offset, factor: Float, pan: Offset): Pair<Float, Offset>? {
@@ -85,6 +109,8 @@ class PinchZoomState internal constructor(private val scope: CoroutineScope, pri
 
     // Fingers and the wheel move the zoom at once, and take over from a glide that is still going.
     internal fun zoomAt(focus: Offset, factor: Float, pan: Offset) {
+        // A finger that only rests on the page does not stop a step that is still going.
+        if (factor == 1f && pan == Offset.Zero) return
         val (next, moved) = zoomed(focus, factor, pan) ?: return
         glide?.cancel()
         scale = next
@@ -101,6 +127,7 @@ class PinchZoomState internal constructor(private val scope: CoroutineScope, pri
         }
         val fromScale = scale
         val fromOffset = offset
+        glideEnd = to
         glide = scope.launch {
             animate(0f, 1f, animationSpec = tween(glideMs, easing = AppMotion.Entrance)) { t, _ ->
                 scale = fromScale + (target - fromScale) * t
@@ -113,13 +140,15 @@ class PinchZoomState internal constructor(private val scope: CoroutineScope, pri
     fun step(forward: Boolean, rightToLeft: Boolean): Boolean {
         if (!zoomed) return false
         val limit = limits()
-        val across = size.width * StepShare
-        val down = size.height * StepShare
+        val across = evenStep(limit.x * 2f, size.width * StepShare)
+        val down = evenStep(limit.y * 2f, size.height * StepShare)
         // A larger offset shows more of the left of the content, so reading right to left moves it up.
         val onward = if (rightToLeft == forward) 1f else -1f
         val rowStart = if (rightToLeft == forward) -limit.x else limit.x
-        val x = offset.x
-        val y = offset.y
+        // A tap that comes before the last step has settled goes on from where that step ends.
+        val from = if (glide?.isActive == true) glideEnd else offset
+        val x = from.x
+        val y = from.y
         val edge = 0.5f
         val target = when {
             if (onward > 0) x < limit.x - edge else x > -limit.x + edge ->
@@ -133,6 +162,9 @@ class PinchZoomState internal constructor(private val scope: CoroutineScope, pri
         glideTo(scale, target)
         return true
     }
+
+    // The way there cut into steps of one size, none longer than the most, so the last one is not a tiny move.
+    private fun evenStep(way: Float, most: Float): Float = if (way <= 0f || most <= 0f) 0f else way / ceil(way / most)
 
     // Puts a zoomed view at the start of a page, or at its end when going back, for the page a step turned to.
     fun toPageEdge(start: Boolean, rightToLeft: Boolean) {

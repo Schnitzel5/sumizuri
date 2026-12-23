@@ -73,6 +73,8 @@ import com.sumizuri.app.shared.resources.reader_warmth
 import com.sumizuri.app.shared.resources.reader_wide
 import com.sumizuri.app.shared.resources.reader_wpm
 import com.sumizuri.app.shared.resources.reader_zoom_start
+import com.sumizuri.app.shared.resources.reader_zoom_steps
+import com.sumizuri.app.shared.resources.reader_zoom_steps_hint
 import com.sumizuri.app.shared.resources.reading_group_screen
 import com.sumizuri.app.shared.resources.reading_group_scroll
 import com.sumizuri.app.shared.resources.reading_group_speed
@@ -262,6 +264,11 @@ private fun MangaPart(settings: ReaderSettings, model: GlobalReaderViewModel) {
             ChoiceSetting(Res.string.reader_zoom_start, ReaderZoomStart.entries, settings.zoomStart, {
                 stringResource(it.label)
             }) { value -> model.update { it.copy(zoomStart = value) } }
+        }
+        padded {
+            SwitchSetting(Res.string.reader_zoom_steps, settings.zoomSteps, { on ->
+                model.update { it.copy(zoomSteps = on) }
+            }, Res.string.reader_zoom_steps_hint)
         }
         padded {
             SwitchSetting(Res.string.reader_panel_zoom, settings.panelZoom, { on ->

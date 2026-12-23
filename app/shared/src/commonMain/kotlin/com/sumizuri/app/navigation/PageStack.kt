@@ -22,9 +22,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -52,8 +54,9 @@ import com.sumizuri.app.ui.theme.background.BackdropSlot
 import com.sumizuri.app.ui.theme.background.HideBackdropBehind
 import com.sumizuri.app.ui.theme.background.LocalBackdropSlot
 import com.sumizuri.app.ui.theme.background.ambientBackground
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlin.time.Duration.Companion.milliseconds
 
 // What the page layer shows: the page on top, or none, and how many pages are open, which tells a page coming in from one going back.
 private data class Shown(val page: Page?, val depth: Int)
@@ -63,12 +66,16 @@ private fun pageKey(depth: Int, page: Page): String = "$depth:${page::class.simp
 
 // Tells the page layer that a back gesture was given up, so the page it was uncovering slides back.
 class PageBack {
-    internal val cancels = Channel<Unit>(Channel.CONFLATED)
+    internal var givenUp by mutableIntStateOf(0)
+        private set
 
     fun cancel() {
-        cancels.trySend(Unit)
+        givenUp++
     }
 }
+
+// How long a back gesture that ended has to close its page before the page slides back anyway.
+private const val CloseWaitMs = 150L
 
 // The pages over the tabs, which come and go the way the person chose. A back gesture of the system moves the top page as the finger moves, uncovering the one under it, and lets it go or springs it back when the finger lifts.
 @Composable
@@ -92,20 +99,23 @@ internal fun PageStack(
     LaunchedEffect(shown) {
         if (seekable.currentState != shown || seekable.targetState != shown) seekable.animateTo(shown)
     }
-    // The page under the top one follows a back gesture, for as long as there is a page to close.
-    LaunchedEffect(back, place.pages) {
+    // The page under the top one follows a back gesture, for as long as there is a page to close, and the top page slides back when the gesture ends without closing it. Each change starts over from here, so a slide cut off by the next gesture never leaves two pages half shown.
+    LaunchedEffect(back, pageBack, place.pages) {
         if (place.pages.isEmpty() || ms == 0) return@LaunchedEffect
+        var seen = pageBack.givenUp
         val under = Shown(place.pages.getOrNull(place.pages.size - 2), place.pages.size - 1)
-        snapshotFlow { back.transitionState }.collect { gesture ->
+        snapshotFlow { back.transitionState to pageBack.givenUp }.collectLatest { (gesture, givenUp) ->
             if (gesture is NavigationEventTransitionState.InProgress &&
                 gesture.direction == NavigationEventTransitionState.TRANSITIONING_BACK
             ) {
                 seekable.seekTo(gesture.latestEvent.progress.coerceIn(0f, 1f), under)
+            } else if (seekable.targetState != shown) {
+                // A gesture that went through closes the page in a moment, which starts all of this over.
+                if (givenUp == seen) delay(CloseWaitMs.milliseconds)
+                seen = givenUp
+                seekable.animateTo(shown)
             }
         }
-    }
-    LaunchedEffect(pageBack) {
-        pageBack.cancels.receiveAsFlow().collect { seekable.animateTo(seekable.currentState) }
     }
     // Each open page keeps what it saved, such as how far its list was scrolled, while another page covers it, and lets go of it once it is closed.
     val saved = rememberSaveableStateHolder()

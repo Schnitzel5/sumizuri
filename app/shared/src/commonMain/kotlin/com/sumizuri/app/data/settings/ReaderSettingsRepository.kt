@@ -118,6 +118,7 @@ class ReaderSettingsRepository(private val db: AppDatabase) {
         put("${Prefix}animatePages", settings.animatePages.toString())
         put("${Prefix}pageTurn", settings.pageTurn.name)
         put("${Prefix}panelZoom", settings.panelZoom.toString())
+        put("${Prefix}zoomSteps", settings.zoomSteps.toString())
         put("${Prefix}cropBorders", settings.cropBorders.toString())
         put("${Prefix}grayscale", settings.grayscale.toString())
         put("${Prefix}invertColors", settings.invertColors.toString())
@@ -175,6 +176,7 @@ class ReaderSettingsRepository(private val db: AppDatabase) {
             animatePages = rows["${Prefix}animatePages"] != "false",
             pageTurn = enumNamed<ReaderPageTurn>(read("pageTurn")) ?: usual.pageTurn,
             panelZoom = rows["${Prefix}panelZoom"] == "true",
+            zoomSteps = rows["${Prefix}zoomSteps"] != "false",
             cropBorders = rows["${Prefix}cropBorders"] == "true",
             grayscale = rows["${Prefix}grayscale"] == "true",
             invertColors = rows["${Prefix}invertColors"] == "true",

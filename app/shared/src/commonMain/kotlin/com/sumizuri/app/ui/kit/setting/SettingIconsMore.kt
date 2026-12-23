@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.InvertColors
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.outlined.OpenWith
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PhonelinkErase
 import androidx.compose.material.icons.outlined.Replay
@@ -90,6 +91,7 @@ import com.sumizuri.app.shared.resources.reader_page_turn
 import com.sumizuri.app.shared.resources.reader_panel_zoom
 import com.sumizuri.app.shared.resources.reader_sepia
 import com.sumizuri.app.shared.resources.reader_zoom_start
+import com.sumizuri.app.shared.resources.reader_zoom_steps
 import com.sumizuri.app.shared.resources.search_history
 import com.sumizuri.app.shared.resources.settings_title_beside
 import com.sumizuri.app.shared.resources.settings_title_split
@@ -144,6 +146,7 @@ internal fun rowSettingIconOf(title: StringResource): ImageVector? = when (title
     Res.string.reader_invert_colors -> Icons.Outlined.InvertColors
     Res.string.reader_orientation -> Icons.Outlined.ScreenRotation
     Res.string.reader_panel_zoom -> Icons.Outlined.ZoomIn
+    Res.string.reader_zoom_steps -> Icons.Outlined.OpenWith
     Res.string.reader_sepia -> Icons.Outlined.FilterVintage
     Res.string.reader_zoom_start -> Icons.Outlined.ZoomOutMap
     Res.string.reader_page_turn -> Icons.Outlined.Animation

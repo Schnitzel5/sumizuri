@@ -60,6 +60,8 @@ import com.sumizuri.app.shared.resources.reader_text_size
 import com.sumizuri.app.shared.resources.reader_wide
 import com.sumizuri.app.shared.resources.reader_wpm
 import com.sumizuri.app.shared.resources.reader_zoom_start
+import com.sumizuri.app.shared.resources.reader_zoom_steps
+import com.sumizuri.app.shared.resources.reader_zoom_steps_hint
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.PartTabs
 import com.sumizuri.app.ui.kit.setting.SettingsSection
@@ -176,6 +178,11 @@ private fun PagesPart(
             ) {
                 onSettings(settings.copy(zoomStart = it))
             }
+        }
+        padded {
+            SwitchSetting(Res.string.reader_zoom_steps, settings.zoomSteps, {
+                onSettings(settings.copy(zoomSteps = it))
+            }, Res.string.reader_zoom_steps_hint)
         }
         padded {
             SwitchSetting(Res.string.reader_crop_borders, settings.cropBorders, {

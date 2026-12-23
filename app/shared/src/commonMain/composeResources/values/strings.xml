@@ -3536,6 +3536,8 @@
     <string name="reader_tab_text">Text</string>
     <string name="reader_tab_look">Look</string>
     <string name="reader_tab_controls">Controls</string>
+    <string name="reader_zoom_steps">Move across a zoomed page</string>
+    <string name="reader_zoom_steps_hint">While zoomed in, a tap goes to the next part of the page and turns it at the end. Off, a tap turns the page right away.</string>
     <string name="reader_panel_zoom">Panel by panel</string>
     <string name="reader_panel_zoom_hint">In the paged modes with the page fitted to the screen, each turn zooms to the next panel, and the page turns after the last one. Pages read before it was turned on show whole.</string>
     <string name="player_set_ambient">Ambient light</string>
