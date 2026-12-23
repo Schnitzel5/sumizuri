@@ -11,7 +11,10 @@ import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sumizuri.app.data.download.Online
 import com.sumizuri.app.feature.library.LibraryPickCalls
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.download_unread
@@ -37,6 +40,7 @@ internal fun LibraryPickBottom(
     calls: LibraryPickCalls,
     modifier: Modifier = Modifier,
 ) {
+    val online by Online.state.collectAsStateWithLifecycle()
     PickDock(count, count == total, calls.onSelectAll, calls.onClose, modifier, onInvert = calls.onInvert, perRow = 4) {
         DockAction(Icons.Outlined.DoneAll, stringResource(Res.string.pick_read), false, { calls.onMarkRead(true) })
         DockAction(
@@ -71,9 +75,10 @@ internal fun LibraryPickBottom(
             false,
             calls.onLists,
         )
-        if (count == 1) {
+        // Moving a title asks its new source, which needs a connection.
+        if (online && count == 1) {
             DockAction(Icons.Outlined.SwapHoriz, stringResource(Res.string.title_action_move), false, calls.onMove)
-        } else {
+        } else if (online) {
             DockAction(Icons.Outlined.SwapHoriz, stringResource(Res.string.pick_migrate), false, calls.onMigrate)
         }
         DockAction(Icons.Outlined.PlaylistRemove, stringResource(Res.string.remove), false, calls.onRemove)

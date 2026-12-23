@@ -6,6 +6,7 @@ import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
 import coil3.network.ktor3.KtorNetworkFetcherFactory
+import com.sumizuri.app.data.library.KeptCovers
 import com.sumizuri.app.data.net.AsksHomeNetwork
 import com.sumizuri.app.source.host.net.ImageHost
 import io.ktor.client.HttpClient
@@ -22,12 +23,13 @@ fun coverImageLoader(
     images: ImageHost,
     diskMegabytes: Int = 256,
     memoryPercent: Int = 15,
+    kept: KeptCovers? = null,
 ): ImageLoader = ImageLoader
     .Builder(context)
     .components {
         // Pictures on the device, such as saved pages and pages inside archives.
         add(LocalPictureFetcher.Factory())
-        add(GuardedImageFetcher.Factory(images, KtorNetworkFetcherFactory(httpClient = { pictureClient.value })))
+        add(GuardedImageFetcher.Factory(images, KtorNetworkFetcherFactory(httpClient = { pictureClient.value }), kept))
         addSharpDecoder()
     }
     // The share of the memory the person chose, but never more than a fixed amount, since a share of a large heap would hold gigabytes of covers.

@@ -22,6 +22,8 @@ internal data class StorageCounts(
     val downloads: Long,
     val pages: Long,
     val free: Long?,
+    // The covers of the library kept beside it, which are not part of the cache.
+    val covers: Long,
 )
 
 // The counts of the storage, taken again whenever the round changes, such as after a clear.
@@ -39,5 +41,6 @@ internal fun rememberStorageCounts(round: Int, diskMb: Int): StorageCounts {
         round,
         database,
     ) { value = withContext(Dispatchers.IO) { freeBytes(database) } }
-    return StorageCounts(images, data, saved, downloads, pages, free)
+    val covers by produceState(0L, round) { value = withContext(Dispatchers.IO) { container.keptCovers.bytes() } }
+    return StorageCounts(images, data, saved, downloads, pages, free, covers)
 }

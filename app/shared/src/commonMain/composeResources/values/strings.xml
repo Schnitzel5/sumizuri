@@ -444,6 +444,7 @@
     <string name="migrate_failed">Couldn't migrate the title: %1$s</string>
     <string name="source_missing_notice">The source %1$s isn't installed, so this title can't be updated or read. Reinstall it, or migrate the title to another source.</string>
     <string name="source_off_notice">The source %1$s is disabled, so this title can't be updated or read.</string>
+    <string name="title_offline_notice">You are offline. Chapters you downloaded still open.</string>
     <string name="source_broken_notice">Not working? The site may have changed its links. Migrate this title to the same source or another one.</string>
     <string name="source_turn_on">Enable</string>
     <string name="source_unreachable">Source missing or disabled</string>
@@ -1376,6 +1377,8 @@
     <string name="storage_usage">%1$s of %2$s used</string>
     <string name="storage_image_disk_limit">Disk cache limit</string>
     <string name="storage_image_memory_limit">Memory cache limit</string>
+    <string name="storage_keep_covers">Library covers offline</string>
+    <string name="storage_keep_covers_hint">Keeps the covers of your library on the device, so they show without a connection and stay when the image cache is emptied. Covers you have not seen yet are fetched on Wi-Fi.</string>
     <string name="storage_anilist_season_covers">Season posters</string>
     <string name="storage_anilist_season_covers_hint">Video seasons show their poster from AniList, or from TVmaze for shows AniList does not have, such as live action. Only the names of the show and its seasons are sent. Posters of titles in your library are kept until you clear the image cache.</string>
     <string name="storage_episode_pictures">Episode pictures</string>
@@ -1397,6 +1400,7 @@
     <string name="storage_free">%1$s free on this drive</string>
     <string name="storage_part_downloads">Downloads</string>
     <string name="storage_part_images">Image cache</string>
+    <string name="storage_part_covers">Library covers</string>
     <string name="storage_part_reader">Reader memory</string>
     <plurals name="storage_downloads_summary">
         <item quantity="one">%1$s in %2$d title</item>

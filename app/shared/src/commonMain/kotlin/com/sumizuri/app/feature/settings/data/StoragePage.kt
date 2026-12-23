@@ -34,6 +34,7 @@ import com.sumizuri.app.shared.resources.storage_downloads_summary
 import com.sumizuri.app.shared.resources.storage_group_paths
 import com.sumizuri.app.shared.resources.storage_library_data
 import com.sumizuri.app.shared.resources.storage_library_data_hint
+import com.sumizuri.app.shared.resources.storage_part_covers
 import com.sumizuri.app.shared.resources.storage_part_downloads
 import com.sumizuri.app.shared.resources.storage_part_images
 import com.sumizuri.app.shared.resources.storage_part_reader
@@ -63,7 +64,7 @@ fun StorageRoute(onBack: () -> Unit, onOpen: (SettingsTarget) -> Unit) {
     val scope = rememberCoroutineScope()
     // Counted again after each clear.
     var round by remember { mutableIntStateOf(0) }
-    val (images, data, saved, downloads, pages, free) = rememberStorageCounts(round, diskMb)
+    val (images, data, saved, downloads, pages, free, covers) = rememberStorageCounts(round, diskMb)
     val colors = MaterialTheme.colorScheme
     val downloadsLabel = stringResource(Res.string.storage_part_downloads)
     val imagesLabel = stringResource(Res.string.storage_part_images)
@@ -76,6 +77,7 @@ fun StorageRoute(onBack: () -> Unit, onOpen: (SettingsTarget) -> Unit) {
                 UsePart(downloadsLabel, downloads, colors.primary),
                 UsePart(imagesLabel, images, colors.tertiary),
                 UsePart(dataLabel, data.databaseBytes, colors.primary.copy(alpha = 0.45f)),
+                UsePart(stringResource(Res.string.storage_part_covers), covers, colors.primary.copy(alpha = 0.25f)),
             ),
             free,
         )

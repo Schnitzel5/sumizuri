@@ -11,6 +11,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import coil3.ImageLoader
+import coil3.compose.LocalPlatformContext
 import com.sumizuri.app.core.log.StartGuard
 import com.sumizuri.app.core.perf.FrameActivity
 import com.sumizuri.app.core.perf.Perf
@@ -32,6 +33,7 @@ import com.sumizuri.app.feature.sync.account.DefaultSyncMinutes
 import com.sumizuri.app.source.browser.OnScreen
 import com.sumizuri.app.source.model.AgeLimit
 import com.sumizuri.app.ui.kit.cover.CoverMemo
+import com.sumizuri.app.ui.kit.image.keepLibraryCovers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
@@ -81,6 +83,9 @@ internal fun AppBackgroundWork(container: AppContainer, loader: ImageLoader) {
             delay(DueLookEveryMs.milliseconds)
         }
     }
+    // Keeps the covers of the library beside it, so they show with no connection.
+    val context = LocalPlatformContext.current
+    LaunchedEffect(container, loader) { keepLibraryCovers(container, context, loader) }
     // Goes on moving files to a place chosen for them, after the app was closed in the middle or once a drive is back.
     LaunchedEffect(Unit) {
         while (true) {

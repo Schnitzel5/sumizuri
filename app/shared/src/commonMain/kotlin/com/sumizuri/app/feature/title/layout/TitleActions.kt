@@ -29,6 +29,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sumizuri.app.data.download.Online
 import com.sumizuri.app.data.model.Title
 import com.sumizuri.app.feature.lists.AddToListDialog
 import com.sumizuri.app.feature.title.TitleCallbacks
@@ -72,6 +74,7 @@ internal fun RowScope.TitleBarActions(
     var options by remember { mutableStateOf(false) }
     var open by remember { mutableStateOf(false) }
     val openSite = LocalOpenSite.current
+    val online by Online.state.collectAsStateWithLifecycle()
     if (state.readable) {
         IconButton(calls.onRefresh, enabled = !state.loading, colors = shade) {
             Icon(Icons.Outlined.Refresh, stringResource(Res.string.refresh))
@@ -143,10 +146,8 @@ internal fun RowScope.TitleBarActions(
                 item(stringResource(Res.string.title_action_web), Icons.Outlined.Public) { openSite(address) }
             }
             item(stringResource(Res.string.list_add_to), Icons.AutoMirrored.Outlined.PlaylistAdd) { lists = true }
-            // A title that cannot be reached has a button for moving it of its own.
-            if (!state.preview &&
-                state.readable
-            ) {
+            // A title that cannot be reached has a button for moving it of its own, and moving needs a connection.
+            if (!state.preview && state.readable && online) {
                 item(stringResource(Res.string.title_action_move), Icons.Outlined.SwapHoriz, action = calls.onMigrate)
             }
             if (!state.preview && !title.coverUrl.isNullOrBlank()) {
