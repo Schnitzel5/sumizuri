@@ -48,6 +48,8 @@ data class ReaderSettings(
     val hideSystemBars: Boolean = true,
     val orientation: ReaderOrientation = ReaderOrientation.Free,
     val zoomStart: ReaderZoomStart = ReaderZoomStart.Auto,
+    // Whether a tap on a zoomed page goes across it first, and turns it only at its end.
+    val zoomSteps: Boolean = true,
     // Whether turning a page slides to it. Off, the next page is there at once.
     val animatePages: Boolean = true,
     val pageTurn: ReaderPageTurn = ReaderPageTurn.Slide,

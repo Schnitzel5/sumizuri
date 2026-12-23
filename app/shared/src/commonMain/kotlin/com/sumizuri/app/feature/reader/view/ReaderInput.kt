@@ -76,12 +76,20 @@ fun Modifier.readerInput(
             val bind = event.toChord()?.let { binds.find(KeyPlace.Reader, it) } ?: return@onPreviewKeyEvent false
             runBind(bind, act)
         }.pointerInput(Unit) {
-            // A tap that shows or hides the controls waits a moment for a second tap, since two taps zoom the page and should not bring the controls up as well.
+            // A tap that shows or hides the controls waits a moment for a second tap, since two taps zoom the page and should not bring the controls up as well. On a zoomed page every tap waits, so two taps anywhere zoom out and do not move or turn the page first.
             coroutineScope {
                 var pending: Job? = null
+                var waiting: ReaderAction? = null
                 detectTapGestures(
-                    onPress = { pending?.cancel() },
-                    onLongPress = { if (controls.longTapMenu) perform(ReaderAction.PageMenu, true) },
+                    onPress = {
+                        pending?.cancel()
+                        // A second tap that zoomed, or a finger that moved on, drops the action of the first.
+                        if (!tryAwaitRelease()) waiting = null
+                    },
+                    onLongPress = {
+                        waiting = null
+                        if (controls.longTapMenu) perform(ReaderAction.PageMenu, true)
+                    },
                     onTap = { tapped ->
                         // A zoomed page is drawn larger than the window, so the zone of a tap is found by where it lands on the window.
                         val at = zoom?.onWindow(tapped) ?: tapped
@@ -90,9 +98,14 @@ fun Modifier.readerInput(
                             (at.x / size.width).coerceIn(0f, 1f),
                             (at.y / size.height).coerceIn(0f, 1f),
                         )
-                        if (action == ReaderAction.ToggleControls) {
+                        // Two quick taps that were no double tap both count.
+                        waiting?.takeIf { it != ReaderAction.ToggleControls }?.let { perform(it, true) }
+                        waiting = null
+                        if (action != null && (action == ReaderAction.ToggleControls || zoom?.zoomed == true)) {
+                            waiting = action
                             pending = launch {
                                 delay(viewConfiguration.doubleTapTimeoutMillis.milliseconds)
+                                waiting = null
                                 perform(action, true)
                             }
                         } else if (action != null) {
