@@ -6,8 +6,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sumizuri.app.data.download.Online
 import com.sumizuri.app.data.model.SourceState
 import com.sumizuri.app.data.model.Title
 import com.sumizuri.app.feature.title.TitleCallbacks
@@ -27,6 +30,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun UnreachableActions(state: TitleState, title: Title, calls: TitleCallbacks, modifier: Modifier = Modifier) {
     val off = title.sourceState == SourceState.Off
+    val online by Online.state.collectAsStateWithLifecycle()
     val read = state.counted.count { it.read }
     // These lines often stand over the faded cover, so they are a step brighter than the usual quiet grey.
     val quiet = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.86f)
@@ -48,11 +52,13 @@ internal fun UnreachableActions(state: TitleState, title: Title, calls: TitleCal
         )
         if (off) {
             InkButton(calls.onEnableSource, Modifier.fillMaxWidth()) { Text(stringResource(Res.string.source_turn_on)) }
-            InkOutlinedButton(
-                calls.onMigrate,
-                Modifier.fillMaxWidth(),
-            ) { Text(stringResource(Res.string.migrate_title)) }
-        } else {
+            if (online) {
+                InkOutlinedButton(
+                    calls.onMigrate,
+                    Modifier.fillMaxWidth(),
+                ) { Text(stringResource(Res.string.migrate_title)) }
+            }
+        } else if (online) {
             InkButton(calls.onMigrate, Modifier.fillMaxWidth()) { Text(stringResource(Res.string.migrate_title)) }
         }
     }

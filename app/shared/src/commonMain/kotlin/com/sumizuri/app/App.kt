@@ -170,7 +170,7 @@ private fun AppContent(container: AppContainer, windowBar: (@Composable () -> Un
     val pageKeepMinutes by settings.pageKeepMinutes.collectAsStateWithLifecycle()
     val booksKept by settings.booksKept.collectAsStateWithLifecycle()
     // The loader is made again when a size of the cache changes, and the one it replaces is shut down so it lets go of its files and memory.
-    val loader = remember(container, imageDiskMb, imageMemoryPercent) { coverImageLoader(context, container.manager.images, imageDiskMb, imageMemoryPercent).also { SingletonImageLoader.setUnsafe(it) } }
+    val loader = remember(container, imageDiskMb, imageMemoryPercent) { coverImageLoader(context, container.manager.images, imageDiskMb, imageMemoryPercent, container.keptCovers).also { SingletonImageLoader.setUnsafe(it) } }
     DisposableEffect(loader) { onDispose { loader.shutdown() } }
     val pageLoader = remember(container, imageDiskMb) { pageImageLoader(context, container.manager.images, imageDiskMb).also { PageImages.set(it) } }
     DisposableEffect(pageLoader) {

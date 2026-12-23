@@ -25,10 +25,12 @@ import com.sumizuri.app.data.library.CategoryRepository
 import com.sumizuri.app.data.library.ChapterCarry
 import com.sumizuri.app.data.library.CoverFiles
 import com.sumizuri.app.data.library.EpisodeStills
+import com.sumizuri.app.data.library.KeptCovers
 import com.sumizuri.app.data.library.LibraryRepository
 import com.sumizuri.app.data.library.SeasonCovers
 import com.sumizuri.app.data.library.StatisticsRepository
 import com.sumizuri.app.data.library.coverFolder
+import com.sumizuri.app.data.library.keptCoverFolder
 import com.sumizuri.app.data.lists.ListRepository
 import com.sumizuri.app.data.migration.MigrationPrefsRepository
 import com.sumizuri.app.data.migration.MigrationSession
@@ -113,6 +115,9 @@ class AppContainer(
 
     // The covers the person chose from a file or another source, kept as files of this profile.
     val coverFiles = CoverFiles(coverFolder(databasePath))
+
+    // The covers of the library, kept so they show with no connection.
+    val keptCovers = KeptCovers(keptCoverFolder(databasePath))
     val settings = SettingsRepository(database, shared)
 
     // The covers of the seasons of anime from AniList, kept beside the cache of pictures.

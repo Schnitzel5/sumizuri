@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -25,10 +28,13 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.sumizuri.app.data.download.Online
 import com.sumizuri.app.data.model.Title
 import com.sumizuri.app.ui.kit.image.ImageFilter
+import com.sumizuri.app.ui.kit.image.forgetFailedPicture
 import com.sumizuri.app.ui.kit.image.imageRequest
 import com.sumizuri.app.ui.theme.LocalThemeSpec
+import kotlinx.coroutines.flow.first
 
 // The cover picture over a painted stand in. The paint shows while the picture loads and when there is none. The shape is two wide for three high unless another is asked for, and the picture is cut to it around the point that is asked for.
 @Composable
@@ -50,6 +56,18 @@ fun CoverArt(
         }
     val url = title.coverUrl
     var shown by remember(url) { mutableStateOf(false) }
+    // Raised once the device is back on a network, so a cover that failed without one is asked for again.
+    var round by remember(url) { mutableIntStateOf(0) }
+    var failed by remember(url) { mutableStateOf(false) }
+    if (failed && url != null) {
+        LaunchedEffect(url) {
+            Online.state.first { !it }
+            Online.state.first { it }
+            forgetFailedPicture(url)
+            failed = false
+            round++
+        }
+    }
     val behind = standIn?.coverUrl?.takeIf { it.isNotBlank() && it != url }
     var behindShown by remember(behind) { mutableStateOf(false) }
     val theme = LocalThemeSpec.current
@@ -92,16 +110,21 @@ fun CoverArt(
             )
         }
         if (!url.isNullOrBlank()) {
-            AsyncImage(
-                model = noFade(imageRequest(url, sourceId = title.sourceId)),
-                contentDescription = title.name,
-                modifier = Modifier.matchParentSize(),
-                contentScale = ContentScale.Crop,
-                alignment = alignment,
-                filterQuality = ImageFilter,
-                onSuccess = { shown = true },
-                onError = { shown = false },
-            )
+            key(round) {
+                AsyncImage(
+                    model = noFade(imageRequest(url, sourceId = title.sourceId)),
+                    contentDescription = title.name,
+                    modifier = Modifier.matchParentSize(),
+                    contentScale = ContentScale.Crop,
+                    alignment = alignment,
+                    filterQuality = ImageFilter,
+                    onSuccess = { shown = true },
+                    onError = {
+                        shown = false
+                        failed = true
+                    },
+                )
+            }
         }
     }
 }

@@ -11,6 +11,7 @@ import coil3.network.HttpException
 import coil3.request.CachePolicy
 import coil3.request.Options
 import com.sumizuri.app.core.quietly
+import com.sumizuri.app.data.library.KeptCovers
 import com.sumizuri.app.data.text.nowMillis
 import com.sumizuri.app.source.host.net.ImageException
 import com.sumizuri.app.source.host.net.ImageHost
@@ -18,6 +19,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import okio.Buffer
+import okio.FileSystem
 
 private val BotCheckCodes = setOf(403, 503)
 
@@ -56,8 +58,13 @@ class GuardedImageFetcher(
     private val loader: ImageLoader,
     // The usual way again, past the disk cache, for a picture that came cut short.
     private val fresh: () -> Fetcher?,
+    private val kept: KeptCovers?,
 ) : Fetcher {
     override suspend fun fetch(): FetchResult? {
+        // A cover of the library is on the device already, and asks for no connection.
+        if (options.diskCachePolicy.readEnabled) {
+            kept?.find(url)?.let { return SourceFetchResult(ImageSource(it, FileSystem.SYSTEM), null, DataSource.DISK) }
+        }
         if (FailedPictures.recently(url)) throw ImageException("failed a moment ago, ${url.substringBefore('?')}")
         try {
             if (plain != null && !images.isGuarded(url)) {
@@ -143,7 +150,11 @@ class GuardedImageFetcher(
 
     private fun diskKey(): String = options.diskCacheKey ?: url
 
-    class Factory(private val images: ImageHost, private val plain: Fetcher.Factory<Uri>) : Fetcher.Factory<Uri> {
+    class Factory(
+        private val images: ImageHost,
+        private val plain: Fetcher.Factory<Uri>,
+        private val kept: KeptCovers? = null,
+    ) : Fetcher.Factory<Uri> {
         override fun create(data: Uri, options: Options, imageLoader: ImageLoader): Fetcher? {
             if (data.scheme != "http" && data.scheme != "https") return null
             return GuardedImageFetcher(
@@ -152,7 +163,9 @@ class GuardedImageFetcher(
                 images,
                 plain.create(data, options, imageLoader),
                 imageLoader,
-            ) { plain.create(data, options.copy(diskCachePolicy = CachePolicy.WRITE_ONLY), imageLoader) }
+                { plain.create(data, options.copy(diskCachePolicy = CachePolicy.WRITE_ONLY), imageLoader) },
+                kept,
+            )
         }
     }
 }

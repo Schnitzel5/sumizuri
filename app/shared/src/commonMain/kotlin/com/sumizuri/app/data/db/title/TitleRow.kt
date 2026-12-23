@@ -40,3 +40,6 @@ data class TitleNamesRow(val id: Long, val name: String, val altNames: String)
 
 // The text of a title.
 data class TitleText(val id: Long, val summary: String)
+
+// The cover of a title and the source it came from.
+data class CoverRow(val coverUrl: String, val sourceId: String?)

@@ -16,3 +16,9 @@ actual fun hasConnection(): Boolean {
     val manager = AndroidApp.context.getSystemService(ConnectivityManager::class.java) ?: return true
     return manager.activeNetwork != null
 }
+
+actual fun hasInternet(): Boolean {
+    val manager = AndroidApp.context.getSystemService(ConnectivityManager::class.java) ?: return true
+    val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
+    return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+}

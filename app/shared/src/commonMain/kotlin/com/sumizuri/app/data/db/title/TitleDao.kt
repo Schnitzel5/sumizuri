@@ -117,6 +117,10 @@ interface TitleDao {
     @Query("SELECT id, name, kind, sourceId, altNames FROM title WHERE inLibrary = 1")
     suspend fun libraryNames(): List<TitleName>
 
+    // The covers of the library that come from the web, the newest title first.
+    @Query("SELECT coverUrl, sourceId FROM title WHERE inLibrary = 1 AND coverUrl LIKE 'http%' ORDER BY addedAt DESC")
+    fun observeLibraryCovers(): Flow<List<CoverRow>>
+
     // The entries of one source that are in the library, read from the index alone.
     @Query("SELECT externalId FROM title WHERE sourceId = :sourceId AND inLibrary = 1")
     fun observeSavedKeys(sourceId: String): Flow<List<String>>

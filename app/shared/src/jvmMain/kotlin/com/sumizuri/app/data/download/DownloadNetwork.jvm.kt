@@ -13,3 +13,5 @@ actual fun hasConnection(): Boolean = runCatching {
             face.inetAddresses.asSequence().any { !it.isLinkLocalAddress && !it.isLoopbackAddress }
     }
 }.getOrDefault(true)
+
+actual fun hasInternet(): Boolean = hasConnection()

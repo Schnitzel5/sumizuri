@@ -2,6 +2,7 @@ package com.sumizuri.app.feature.settings.data
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Movie
@@ -46,6 +47,8 @@ import com.sumizuri.app.shared.resources.storage_image_cache
 import com.sumizuri.app.shared.resources.storage_image_disk_limit
 import com.sumizuri.app.shared.resources.storage_image_memory_limit
 import com.sumizuri.app.shared.resources.storage_images_hint
+import com.sumizuri.app.shared.resources.storage_keep_covers
+import com.sumizuri.app.shared.resources.storage_keep_covers_hint
 import com.sumizuri.app.shared.resources.storage_library_data
 import com.sumizuri.app.shared.resources.storage_minutes
 import com.sumizuri.app.shared.resources.storage_page_cache
@@ -85,6 +88,9 @@ internal fun StorageImagesRoute(onBack: () -> Unit) {
     val episodePictures by remember(container) {
         container.settings.flag(SettingKey.EpisodePictures, true)
     }.collectAsStateWithLifecycle(true)
+    val keepCovers by remember(container) {
+        container.settings.flag(SettingKey.KeepCovers, true)
+    }.collectAsStateWithLifecycle(true)
     val scope = rememberCoroutineScope()
     var round by remember { mutableIntStateOf(0) }
     val images = rememberImageBytes(round, diskMb)
@@ -92,6 +98,7 @@ internal fun StorageImagesRoute(onBack: () -> Unit) {
         container.settings.resetNames(
             SettingKey.ImageDiskMb,
             SettingKey.ImageMemoryPercent,
+            SettingKey.KeepCovers,
             SettingKey.AniListSeasonCovers,
             SettingKey.EpisodePictures,
         )
@@ -116,6 +123,11 @@ internal fun StorageImagesRoute(onBack: () -> Unit) {
             }
         }
         SettingsSection {
+            padded {
+                SwitchSetting(Res.string.storage_keep_covers, keepCovers, { on ->
+                    scope.launch { container.settings.setFlag(SettingKey.KeepCovers, on) }
+                }, hint = Res.string.storage_keep_covers_hint, icon = Icons.Outlined.CloudOff)
+            }
             padded {
                 SwitchSetting(
                     Res.string.storage_anilist_season_covers,

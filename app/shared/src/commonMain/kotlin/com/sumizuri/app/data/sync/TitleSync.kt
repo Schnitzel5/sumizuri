@@ -67,7 +67,9 @@ private val NoConnectionWords = listOf(
 )
 
 // True when the failure looks like the device has no connection.
-private fun SourceError.looksOffline(): Boolean = NoConnectionWords.any { message.contains(it, ignoreCase = true) }
+private fun SourceError.looksOffline(): Boolean = looksOffline(message)
+
+internal fun looksOffline(message: String): Boolean = NoConnectionWords.any { message.contains(it, ignoreCase = true) }
 
 // Asks a title's source again, so new chapters and changed details reach a saved title.
 class TitleSync(

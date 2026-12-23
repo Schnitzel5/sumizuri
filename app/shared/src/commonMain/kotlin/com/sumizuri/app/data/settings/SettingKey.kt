@@ -132,6 +132,7 @@ object SettingKey {
 
     // The most the image cache may keep on disk in megabytes, and the share of memory it may take in percent.
     const val ImageDiskMb = "cache.imageDiskMb"
+    const val KeepCovers = "cache.keepCovers"
     const val ImageMemoryPercent = "cache.imageMemoryPercent"
 
     // The most memory the pages of the reader may take in megabytes, and how long a page stays in minutes.
