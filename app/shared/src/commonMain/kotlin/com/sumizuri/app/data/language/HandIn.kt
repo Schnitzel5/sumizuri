@@ -4,6 +4,7 @@ import io.ktor.http.encodeURLParameter
 import okio.Buffer
 import okio.Deflater
 import okio.DeflaterSink
+import okio.use
 
 // GitHub fails on longer addresses when somebody has to sign in first, as it puts the whole address into another one.
 private const val LongestAddress = 5500
