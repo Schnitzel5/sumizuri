@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
@@ -42,6 +40,7 @@ import com.sumizuri.app.ui.kit.glass.rememberGlassSource
 import com.sumizuri.app.ui.kit.page.LoadStatus
 import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.kit.scroll.scrollFrom
 import com.sumizuri.app.ui.text.displayName
 import kotlin.math.max
@@ -165,7 +164,7 @@ internal fun WideTitle(
                         .offset { IntOffset(0, panelTop) }
                         .width(PanelWidth + PageGutter)
                         .roomUnder { panelTop }
-                        .verticalScroll(rememberScrollState())
+                        .panelScroll()
                         .padding(end = PageGutter),
                 ) {
                     if (settled) AboutPanel(state, title, panel = true)

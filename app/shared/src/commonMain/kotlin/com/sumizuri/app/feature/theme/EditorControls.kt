@@ -8,8 +8,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +27,7 @@ import com.sumizuri.app.shared.resources.editor_reset_section
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.card.Hairline
 import com.sumizuri.app.ui.kit.glass.FloatSurface
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import org.jetbrains.compose.resources.stringResource
@@ -50,9 +49,8 @@ internal fun EditorControls(state: ThemeEditorState, modifier: Modifier) {
                     Column(
                         Modifier
                             .fillMaxWidth()
-                            .verticalScroll(
-                                rememberScrollState(),
-                            ).padding(horizontal = 16.dp, vertical = 8.dp),
+                            .panelScroll()
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
                     ) {
                         when (shown) {
                             EditorSection.Basics -> BasicsPanel(state)

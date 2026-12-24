@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +20,7 @@ import com.sumizuri.app.ui.controls.text
 import com.sumizuri.app.ui.controls.words
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.dialog.AppDialog
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import org.jetbrains.compose.resources.stringResource
 
 // The list of keys of the app and what each does, which opens with a key too.
@@ -32,7 +31,7 @@ internal fun ShortcutsDialog(binds: KeyBinds, onDismiss: () -> Unit) {
         title = { Text(stringResource(Res.string.shortcut_help_title)) },
         text = {
             Column(
-                Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
+                Modifier.heightIn(max = 420.dp).panelScroll(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 if (binds.everywhere.isEmpty()) {

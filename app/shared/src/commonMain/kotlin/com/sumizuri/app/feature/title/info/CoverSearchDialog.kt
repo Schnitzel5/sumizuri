@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,6 +36,7 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.input.AppSearchBar
+import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -62,6 +64,7 @@ internal fun CoverSearchDialog(title: Title, onPick: (FoundCover) -> Unit, onDis
     var query by remember { mutableStateOf(title.name) }
     val found = remember { mutableStateListOf<FoundCover>() }
     var busy by remember { mutableStateOf(true) }
+    val grid = rememberLazyGridState()
     LaunchedEffect(query) {
         found.clear()
         val words = query.trim()
@@ -116,7 +119,8 @@ internal fun CoverSearchDialog(title: Title, onPick: (FoundCover) -> Unit, onDis
 
                     else -> LazyVerticalGrid(
                         GridCells.Adaptive(96.dp),
-                        Modifier.fillMaxWidth().heightIn(max = 420.dp),
+                        Modifier.fillMaxWidth().heightIn(max = 420.dp).mouseDragScroll(grid, panel = true),
+                        grid,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {

@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +38,7 @@ import com.sumizuri.app.ui.kit.glass.glass
 import com.sumizuri.app.ui.kit.glass.glassBehind
 import com.sumizuri.app.ui.kit.glass.panelSolid
 import com.sumizuri.app.ui.kit.input.closesKeyboard
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 
 // A window at least this wide shows a sheet as a panel in the middle, as a sheet across a wide window leaves its words far apart.
 private val PanelFrom = 600.dp
@@ -71,9 +70,8 @@ fun AppSheet(
         }
         Column(
             Modifier
-                .verticalScroll(
-                    rememberScrollState(),
-                ).padding(horizontal = PageGutter)
+                .panelScroll()
+                .padding(horizontal = PageGutter)
                 .padding(top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(spacing),
             content = content,

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +39,7 @@ import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.input.MenuButton
+import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -86,7 +88,8 @@ internal fun ManualMatchDialog(
                             color = MaterialTheme.colorScheme.outline,
                         )
                     }
-                    LazyColumn(Modifier.heightIn(max = 320.dp)) {
+                    val list = rememberLazyListState()
+                    LazyColumn(Modifier.heightIn(max = 320.dp).mouseDragScroll(list, panel = true), list) {
                         items(found, key = { it.url }) { entry ->
                             Column(
                                 Modifier

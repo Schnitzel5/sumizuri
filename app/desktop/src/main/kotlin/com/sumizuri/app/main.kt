@@ -143,6 +143,7 @@ fun main(args: Array<String>) {
             Forward.value++
         }
     }
+    if (isLinux) LinuxMouse.install()
     val runtime = DesktopBrowserRuntime(File(folder, "browser"))
     // The pages that show a site inside the app use the same browser, and so the same cookies, as the sources.
     DesktopWeb.runtime = runtime

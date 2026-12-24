@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.outlined.DeleteOutline
@@ -65,6 +63,7 @@ import com.sumizuri.app.ui.kit.input.rememberImagePicker
 import com.sumizuri.app.ui.kit.input.squareAvatar
 import com.sumizuri.app.ui.kit.page.BottomSheet
 import com.sumizuri.app.ui.kit.page.PageGutter
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -119,7 +118,7 @@ internal fun ProfileFormSheet(profile: Profile?, isActive: Boolean, calls: Profi
             return@BottomSheet
         }
         Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(horizontal = PageGutter).padding(bottom = 24.dp),
+            Modifier.panelScroll().padding(horizontal = PageGutter).padding(bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {

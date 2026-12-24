@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,6 +42,7 @@ import com.sumizuri.app.ui.kit.art.InkLinearProgressIndicator
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.CheckRow
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import org.jetbrains.compose.resources.stringResource
 
 // Moves the sources of a repo to another, in three steps in one window: the repo to move to is picked, every source is matched in it and the matches are shown before anything changes, and then the move runs and says what it did.
@@ -63,7 +62,7 @@ internal fun RepoMoveDialog(
         title = { Text(stringResource(Res.string.repo_move_title, state.from.name)) },
         text = {
             Column(
-                Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
+                Modifier.heightIn(max = 460.dp).panelScroll(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 when {

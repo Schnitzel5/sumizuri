@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -46,6 +44,7 @@ import com.sumizuri.app.shared.resources.alt_names_saved
 import com.sumizuri.app.shared.resources.alt_names_title
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.text.languageName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -91,7 +90,7 @@ private fun AltNamesDialog(title: Title, scope: CoroutineScope, onDismiss: () ->
         title = { Text(stringResource(Res.string.alt_names_title)) },
         text = {
             Column(
-                Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
+                Modifier.heightIn(max = 420.dp).panelScroll(),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(

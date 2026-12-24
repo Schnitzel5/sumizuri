@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,7 @@ import com.sumizuri.app.ui.kit.chips.FilterTabs
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.AppSearchBar
+import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
 import com.sumizuri.app.ui.kit.text.NoteText
 import org.jetbrains.compose.resources.stringResource
 
@@ -71,7 +73,11 @@ internal fun ActionPicker(place: KeyPlace, onPick: (String) -> Unit, onDismiss: 
                         Modifier.padding(top = 12.dp),
                     )
                 }
-                LazyColumn(Modifier.heightIn(max = 420.dp).padding(top = 8.dp)) {
+                val list = rememberLazyListState()
+                LazyColumn(
+                    Modifier.heightIn(max = 420.dp).padding(top = 8.dp).mouseDragScroll(list, panel = true),
+                    list,
+                ) {
                     for ((group, items) in groups) {
                         item(key = "group:${group.name}") {
                             Text(
