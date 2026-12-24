@@ -41,6 +41,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
@@ -105,6 +106,13 @@ class Downloader(
 
     // How many chapters failed and are still on the page of downloads.
     val failed: Flow<Int> = db.downloads().observeFailed()
+
+    // The titles with at least one saved chapter. The table changes often while a chapter is saved, and this set seldom does.
+    val savedTitles: Flow<Set<Long>> = db
+        .downloads()
+        .observeSavedTitles()
+        .map { it.toSet() }
+        .distinctUntilChanged()
 
     fun observeAll(): Flow<List<DownloadRow>> = db.downloads().observeAll()
 

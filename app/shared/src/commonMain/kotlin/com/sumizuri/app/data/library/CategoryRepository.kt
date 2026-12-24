@@ -113,6 +113,9 @@ class CategoryRepository(private val db: AppDatabase) {
 
     suspend fun categoriesOf(titleId: Long): Set<Long> = db.categories().categoriesOf(titleId).toSet()
 
+    // The titles that were put on a shelf by hand.
+    suspend fun titlesOn(shelf: Long): Set<Long> = db.categories().titlesOn(shelf).toSet()
+
     // Puts the titles on the shelves to add and takes them off the shelves to remove.
     suspend fun change(titleIds: Collection<Long>, add: Set<Long>, remove: Set<Long>) {
         for (part in titleIds.chunked(Chunk)) {

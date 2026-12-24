@@ -58,7 +58,7 @@ fun syncKey(sourceId: String, url: String): String = sourceId + "\n" + url
 private fun linksOf(backup: ImportedBackup): Map<String, String> = backup.titles
     .flatMap { title ->
         val source = title.sourceId ?: return@flatMap emptyList()
-        title.trackers.map { LinkSync.key(it.tracker, syncKey(source, title.url)) to LinkSync.value(it) }
+        title.trackers.map { LinkSync.key(it.tracker, it.season, syncKey(source, title.url)) to LinkSync.value(it) }
     }.toMap()
 
 // The sync view of a backup of this app.
@@ -87,7 +87,7 @@ fun stateOf(backup: ImportedBackup): SyncState = SyncState(
     backup.extras
         ?.settings
         .orEmpty()
-        .filterKeys(::syncsAcrossDevices) + linksOf(backup),
+        .filterKeys { syncsAcrossDevices(it) && LinkSync.parts(it) == null } + linksOf(backup),
     backup.extras
         ?.sources
         .orEmpty()

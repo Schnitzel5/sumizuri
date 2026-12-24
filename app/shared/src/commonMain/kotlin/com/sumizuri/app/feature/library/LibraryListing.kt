@@ -18,6 +18,7 @@ import com.sumizuri.app.data.text.nowMillis
 internal class Listing(
     val shown: Shown,
     val sources: Map<String, SourceBrief>,
+    val saved: Set<Long>,
     val query: String,
     val kind: Kind?,
     val onlyUnreachable: Boolean,
@@ -62,6 +63,7 @@ internal class LibraryLister(private val seed: Long) {
     ): Listing {
         last?.let { last ->
             if (last.shown === now && last.sources == besides.sources && last.query == typed.query &&
+                last.saved == besides.saved &&
                 last.kind == typed.kind &&
                 last.onlyUnreachable == typed.onlyUnreachable &&
                 last.askedEverywhere == typed.everywhere &&
@@ -93,7 +95,7 @@ internal class LibraryLister(private val seed: Long) {
             val passes = inPlace &&
                 (!onlyUnreachable || title.sourceState != SourceState.Ready) &&
                 (only == null || title.status == only) &&
-                prefs.filters.all { passesFilter(it, title, prefs.favoritesEnabled) }
+                prefs.filters.all { passesFilter(it, title, prefs.favoritesEnabled, besides.saved) }
             if (search.isEmpty) {
                 if (passes) found += entry
                 continue
@@ -109,6 +111,7 @@ internal class LibraryLister(private val seed: Long) {
         return Listing(
             shown = now,
             sources = besides.sources,
+            saved = besides.saved,
             query = typed.query,
             kind = typed.kind,
             onlyUnreachable = typed.onlyUnreachable,

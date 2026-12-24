@@ -110,6 +110,8 @@ fun RowScope.DockAction(
     active: Boolean,
     onClick: () -> Unit,
     enabled: Boolean = true,
+    // A longer name may take two lines, where the dock lets its buttons differ in height.
+    lines: Int = 1,
 ) {
     val colors = MaterialTheme.colorScheme
     val pill by animateColorAsState(if (active) colors.secondaryContainer else Color.Transparent)
@@ -144,7 +146,7 @@ fun RowScope.DockAction(
                     label,
                     Modifier.padding(top = 2.dp),
                     style = style.copy(color = tint, textAlign = TextAlign.Center),
-                    maxLines = 1,
+                    maxLines = lines,
                     autoSize = TextAutoSize.StepBased(minFontSize = SmallestName, maxFontSize = style.fontSize),
                 )
             }

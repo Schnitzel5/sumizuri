@@ -16,6 +16,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.shareIn
@@ -71,6 +72,10 @@ class TrackerSync(
 
     fun linksOf(titleId: Long): Flow<List<TrackerLinkEntity>> = db.trackerLinks().observeOf(titleId)
 
+    // The seasons of a show and how far each is watched, or null for a title without them.
+    fun seasonsOf(titleId: Long): Flow<ShowSeasons?> =
+        db.trackerLinks().observeSeasonsOf(titleId).map { ShowSeasons.of(it) }.distinctUntilChanged()
+
     // The log of each tracker is read once and shared by the pages that show it, while one does.
     private var logs: Map<TrackerId, Flow<List<TrackerLogEntry>>> = emptyMap()
 
@@ -100,7 +105,8 @@ class TrackerSync(
     // Links titles of the library to the trackers, one by one or all by their names.
     val linker = TrackerLinker(db, accounts, settings, apis, use, scope) { syncSoon(AfterChangeMs) }
 
-    suspend fun link(tracker: TrackerId, titleId: Long, kind: Kind, media: TrackerMedia) = linker.link(tracker, titleId, kind, media)
+    suspend fun link(tracker: TrackerId, titleId: Long, kind: Kind, media: TrackerMedia, season: String) =
+        linker.link(tracker, titleId, kind, media, season)
 
     // Links an entry of the list on the tracker to a title of the library the person picked, keeping how the entry stands there.
     suspend fun linkEntry(tracker: TrackerId, titleId: Long, kind: Kind, item: OnTracker) =
@@ -119,8 +125,8 @@ class TrackerSync(
     }
 
     // A change the person made by hand, which is sent in a moment.
-    suspend fun change(titleId: Long, tracker: TrackerId, status: String, progress: Int, score: Int) {
-        val link = db.trackerLinks().get(titleId, tracker.id) ?: return
+    suspend fun change(changed: TrackerLinkEntity, status: String, progress: Int, score: Int) {
+        val link = db.trackerLinks().get(changed.titleId, changed.tracker, changed.season) ?: return
         db.trackerLinks().put(
             link.copy(
                 status = status,
@@ -136,33 +142,36 @@ class TrackerSync(
     suspend fun changeStatus(tracker: TrackerId, titleIds: Collection<Long>, status: String) {
         val now = nowMillis()
         for (titleId in titleIds) {
-            val link = db.trackerLinks().get(titleId, tracker.id) ?: continue
-            if (link.status != status) db.trackerLinks().put(link.copy(status = status, changedAt = now))
+            for (link in db.trackerLinks().on(titleId, tracker.id)) {
+                if (link.status != status) db.trackerLinks().put(link.copy(status = status, changedAt = now))
+            }
         }
         syncSoon(AfterChangeMs)
     }
 
     // Unlinks many titles one after another, and says how many could not be removed on the tracker. Those stay linked.
     suspend fun unlinkMany(tracker: TrackerId, titleIds: Collection<Long>, removeThere: Boolean): Int = titleIds.count { titleId ->
-        runCatching { unlink(titleId, tracker, removeThere) }
+        runCatching { for (link in db.trackerLinks().on(titleId, tracker.id)) unlink(link, removeThere) }
             .onFailure { if (it is CancellationException) throw it }
             .isFailure
     }
 
     // Unlinks a title, and removes its entry on the tracker too when asked.
-    suspend fun unlink(titleId: Long, tracker: TrackerId, removeThere: Boolean) {
-        val link = db.trackerLinks().get(titleId, tracker.id) ?: return
+    suspend fun unlink(removed: TrackerLinkEntity, removeThere: Boolean) {
+        val link = db.trackerLinks().get(removed.titleId, removed.tracker, removed.season) ?: return
+        val tracker = TrackerId.of(link.tracker) ?: return
         val entry = link.entryId
         if (removeThere && entry != null && !link.gone) {
             val account = accounts.signedIn(tracker)
             apis.of(tracker).delete(account, entry, link.remoteId)
         }
-        db.trackerLinks().delete(titleId, tracker.id)
+        db.trackerLinks().delete(link.titleId, link.tracker, link.season)
+        linker.leaveSeason(link)
     }
 
     // Puts an entry that was removed on the tracker back from what this device holds.
-    suspend fun addAgain(titleId: Long, tracker: TrackerId) {
-        val link = db.trackerLinks().get(titleId, tracker.id) ?: return
+    suspend fun addAgain(gone: TrackerLinkEntity) {
+        val link = db.trackerLinks().get(gone.titleId, gone.tracker, gone.season) ?: return
         db.trackerLinks().put(
             link.copy(
                 entryId = null,
@@ -187,7 +196,7 @@ class TrackerSync(
             if (linked.isEmpty()) return@launch
             // The rule can answer for the person, who is only asked when it says so.
             when (settings.trackerRules().onRemove) {
-                OnRemove.Ask -> asking.update { (it + linked).distinctBy { link -> link.titleId to link.tracker } }
+                OnRemove.Ask -> asking.update { (it + linked).distinctBy { link -> Triple(link.titleId, link.tracker, link.season) } }
                 OnRemove.Keep -> settle(linked, emptySet())
                 OnRemove.Remove -> settle(linked, TrackerId.entries.toSet())
             }
@@ -206,7 +215,7 @@ class TrackerSync(
     private suspend fun settle(links: List<TrackerLinkEntity>, removeOn: Set<TrackerId>) {
         for (link in links) {
             val tracker = TrackerId.of(link.tracker) ?: continue
-            runCatching { unlink(link.titleId, tracker, tracker in removeOn) }
+            runCatching { unlink(link, tracker in removeOn) }
                 .onFailure { AppLog.warn(Tag, "could not remove an entry on ${tracker.id}, ${it.message}") }
         }
     }
@@ -281,6 +290,7 @@ class TrackerSync(
     private suspend fun once(tracker: TrackerId, whole: Boolean): TrackerRun.Done {
         val account = accounts.signedIn(tracker)
         linker.matchListIfDue(tracker)
+        linker.linkSeasons(tracker)
         val rules = settings.trackerRules()
         val links = raiseFromReading(tracker, rules)
         val read = readRemote(apis.of(tracker), settings, tracker, account, links, whole)
@@ -306,7 +316,7 @@ class TrackerSync(
                 when (rules.gone) {
                     WhenGone.Ask -> writes += link.copy(gone = true)
 
-                    WhenGone.Unlink -> db.trackerLinks().delete(link.titleId, link.tracker)
+                    WhenGone.Unlink -> db.trackerLinks().delete(link.titleId, link.tracker, link.season)
 
                     WhenGone.AddBack ->
                         link =
@@ -363,8 +373,9 @@ class TrackerSync(
         // The chapter read last only matters to a title finished or read again.
         val again = links.any { TrackStatus.of(it.status).let { s -> s == TrackStatus.Completed || s == TrackStatus.Repeating } }
         val last = if (again) db.trackerLinks().lastReads().associateBy { it.titleId } else emptyMap()
+        val reads = LinkReads(links, highest, last, ShowSeasons.byTitle(db.trackerLinks().linkedSeasons()))
         var moved = 0
-        val now = links.map { link -> followReading(link, highest[link.titleId], last[link.titleId], rules)?.also { moved++ } ?: link }
+        val now = links.map { link -> followReading(link, reads.highestOf(link), reads.lastOf(link), rules)?.also { moved++ } ?: link }
         if (moved > 0) db.trackerLinks().putAll(now.filterIndexed { index, link -> link !== links[index] })
         return now
     }

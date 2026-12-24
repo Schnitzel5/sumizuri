@@ -9,15 +9,23 @@ import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.history_remove
 import com.sumizuri.app.shared.resources.selection_mark_read
 import com.sumizuri.app.ui.kit.swipe.SwipeBackdrop
 import com.sumizuri.app.ui.language.stringResource
+import com.sumizuri.app.ui.text.forKind
 
 // Lets a row be swiped to the left to do its action, which marks it read or takes it out of the list. The row leaves the page when that is done, so the swipe itself never moves it away.
 @Composable
-internal fun FeedSwipe(enabled: Boolean, action: FeedAction, onAction: () -> Unit, content: @Composable () -> Unit) {
+internal fun FeedSwipe(
+    enabled: Boolean,
+    action: FeedAction,
+    kind: Kind,
+    onAction: () -> Unit,
+    content: @Composable () -> Unit,
+) {
     if (!enabled) {
         content()
         return
@@ -40,7 +48,9 @@ internal fun FeedSwipe(enabled: Boolean, action: FeedAction, onAction: () -> Uni
                 SwipeBackdrop(
                     state,
                     if (remove) Icons.Outlined.DeleteOutline else Icons.Outlined.DoneAll,
-                    stringResource(if (remove) Res.string.history_remove else Res.string.selection_mark_read),
+                    stringResource(
+                        if (remove) Res.string.history_remove else Res.string.selection_mark_read.forKind(kind),
+                    ),
                     back,
                     front,
                 )

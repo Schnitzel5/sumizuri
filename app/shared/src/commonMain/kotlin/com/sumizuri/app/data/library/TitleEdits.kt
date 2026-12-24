@@ -55,6 +55,10 @@ class TitleEdits(private val db: AppDatabase) {
         .mapNotNull { name -> EditedPart.entries.firstOrNull { it.name == name } }
         .toSet()
 
+    // Whether the person set the status, which then stands over what the source says.
+    suspend fun hasOwnStatus(titleId: Long): Boolean =
+        EditedPart.Status in partsOf(db.settings().get(editedKey(titleId)))
+
     fun observeEdited(titleId: Long): Flow<Set<EditedPart>> = db.settings().observe(editedKey(titleId)).map(::partsOf)
 
     fun observeCustomCover(titleId: Long): Flow<Boolean> = db.settings().observe(customCoverKey(titleId)).map {

@@ -46,7 +46,7 @@ internal fun headOf(slice: Slice, state: DiscoverState): HeadText {
 
         SectionContent.Search -> stringResource(Res.string.browse_search_row, section.query.trim())
 
-        else -> stringResource(section.content.label())
+        else -> stringResource(section.content.label(state.kind))
     }
     val note = when {
         section.content == SectionContent.ForYou && state.genres.size >= 2 ->

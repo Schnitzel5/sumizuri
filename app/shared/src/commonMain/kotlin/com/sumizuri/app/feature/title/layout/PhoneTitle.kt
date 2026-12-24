@@ -176,6 +176,7 @@ internal fun PhoneTitle(
             SelectionBar(
                 state.selected.size,
                 model.shown.size,
+                title.kind,
                 calls.selection,
                 Modifier.align(Alignment.TopCenter),
                 calls.downloads,

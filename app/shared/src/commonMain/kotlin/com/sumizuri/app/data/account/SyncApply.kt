@@ -77,8 +77,8 @@ class SyncApply(
         }
         for (key in merged.settings.keys + local.settings.keys) {
             // A link to a tracker goes to the table of links, not the settings.
-            LinkSync.parts(key)?.let { (tracker, titleKey) ->
-                if (merged.settings[key] != local.settings[key]) applyLink(tracker, titleKey, merged.settings[key])
+            LinkSync.parts(key)?.let { link ->
+                if (merged.settings[key] != local.settings[key]) applyLink(link, merged.settings[key])
                 continue
             }
             // A setting of this device is never changed by a sync.
@@ -93,15 +93,24 @@ class SyncApply(
         return changed
     }
 
+    // Links of seasons an older version of the app kept as settings go to the table of links, once this version can read them.
+    suspend fun adoptSeasonLinks() {
+        for (kept in db.settings().withPrefix(LinkSync.SeasonPrefix)) {
+            LinkSync.parts(kept.name)?.let { applyLink(it, kept.value) }
+            db.settings().delete(kept.name)
+        }
+    }
+
     // Puts in or takes out the link of a title another device linked or unlinked. A link this device has to the same entry is left as it is.
-    private suspend fun applyLink(tracker: String, titleKey: String, value: String?) {
-        val titleId = db.titles().findId(titleKey.substringBefore('\n'), titleKey.substringAfter('\n')) ?: return
+    private suspend fun applyLink(link: LinkSync.LinkName, value: String?) {
+        val source = link.titleKey.substringBefore('\n')
+        val titleId = db.titles().findId(source, link.titleKey.substringAfter('\n')) ?: return
         if (value == null) {
-            db.trackerLinks().delete(titleId, tracker)
+            db.trackerLinks().delete(titleId, link.tracker, link.season)
             return
         }
-        val track = LinkSync.track(tracker, value) ?: return
-        if (db.trackerLinks().get(titleId, tracker)?.remoteId == track.remoteId) return
+        val track = LinkSync.track(link.tracker, value, link.season) ?: return
+        if (db.trackerLinks().get(titleId, link.tracker, link.season)?.remoteId == track.remoteId) return
         val kind = db.titles().get(titleId)?.kind ?: 0
         db.trackerLinks().put(track.linkOf(titleId, kind))
     }

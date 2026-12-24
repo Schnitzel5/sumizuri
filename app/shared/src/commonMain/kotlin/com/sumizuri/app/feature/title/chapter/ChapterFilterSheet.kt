@@ -70,6 +70,7 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.language.stringResource
+import com.sumizuri.app.ui.text.forKind
 import com.sumizuri.app.ui.text.languageName
 import org.jetbrains.compose.resources.StringResource
 
@@ -101,9 +102,16 @@ private fun FilterPart(state: TitleState, calls: TitleCallbacks) {
     val filter = state.filter
     SettingsSection(Res.string.chapter_filter_title) {
         padded {
-            ChoiceSetting(Res.string.chapter_filter_unread, TriFilter.entries, filter.unread, {
-                triLabel(it)
-            }) { calls.onFilter(filter.copy(unread = it)) }
+            ChoiceSetting(
+                Res.string.chapter_filter_unread.forKind(
+                    state.title?.kind,
+                ),
+                TriFilter.entries,
+                filter.unread,
+                {
+                    triLabel(it)
+                },
+            ) { calls.onFilter(filter.copy(unread = it)) }
         }
         if (state.canDownload) {
             padded {

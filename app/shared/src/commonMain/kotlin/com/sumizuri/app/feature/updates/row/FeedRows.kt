@@ -44,7 +44,7 @@ internal fun LazyGridScope.feed(
         val act = { onAction(listOf(item)) }
         val clear = onClear?.let { { it(listOf(item)) } }
         Readable(true, Modifier.animateItem().entrance()) {
-            FeedSwipe(rowSwipe, action, act) {
+            FeedSwipe(rowSwipe, action, item.title.kind, act) {
                 // A change of style fades each row from the old look to the new one.
                 Crossfade(rowStyle, animationSpec = tween(motionMs(AppMotion.Medium)), label = "rowStyle") { shown ->
                     when (shown) {

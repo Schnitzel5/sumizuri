@@ -1,5 +1,6 @@
 package com.sumizuri.app.feature.library
 
+import com.sumizuri.app.data.local.LocalSources
 import com.sumizuri.app.data.model.FeedItem
 import com.sumizuri.app.data.model.Status
 import com.sumizuri.app.data.model.Title
@@ -23,12 +24,19 @@ internal fun isOnShelf(shelf: Long?, entry: LibraryEntry, shelves: List<Category
         else -> shelves.firstOrNull { it.id == shelf }?.holds(entry, context) == true
     }
 
-internal fun passesFilter(filter: QuickFilter, title: Title, favorites: Boolean): Boolean = when (filter) {
-    QuickFilter.Unread -> title.unread > 0
-    QuickFilter.CaughtUp -> title.unread == 0
-    QuickFilter.Completed -> title.status == Status.Completed
-    QuickFilter.Favorite -> !favorites || title.favorite
-}
+internal fun passesFilter(filter: QuickFilter, title: Title, favorites: Boolean, saved: Set<Long>): Boolean =
+    when (filter) {
+        QuickFilter.Unread -> title.unread > 0
+
+        QuickFilter.CaughtUp -> title.unread == 0
+
+        QuickFilter.Completed -> title.status == Status.Completed
+
+        QuickFilter.Favorite -> !favorites || title.favorite
+
+        // Titles made from files on the device need no saving.
+        QuickFilter.Downloaded -> title.id in saved || LocalSources.isLocal(title.sourceId)
+    }
 
 internal fun searchTargetOf(entry: LibraryEntry, shelfNames: Map<Long, String>, sourceNames: Map<String, String>) =
     SearchTarget(

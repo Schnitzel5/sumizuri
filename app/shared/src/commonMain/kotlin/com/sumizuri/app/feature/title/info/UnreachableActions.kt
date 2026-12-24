@@ -25,6 +25,7 @@ import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.cover.sourceName
 import com.sumizuri.app.ui.language.stringResource
+import com.sumizuri.app.ui.text.forKind
 
 // What stands where the continue button would be on a title whose source cannot be reached: how many chapters are read, which is what the page can still tell, a line that says why the chapters do not open, and the way out. A source that is off is turned on, and one that is not installed is replaced by moving the title to another.
 @Composable
@@ -37,14 +38,16 @@ internal fun UnreachableActions(state: TitleState, title: Title, calls: TitleCal
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (state.chapters.isNotEmpty()) {
             Text(
-                stringResource(Res.string.title_read_progress, read, state.counted.size),
+                stringResource(Res.string.title_read_progress.forKind(state.title?.kind), read, state.counted.size),
                 style = MaterialTheme.typography.labelLarge,
                 color = quiet,
             )
         }
         Text(
             stringResource(
-                if (off) Res.string.source_off_notice else Res.string.source_missing_notice,
+                (if (off) Res.string.source_off_notice else Res.string.source_missing_notice).forKind(
+                    state.title?.kind,
+                ),
                 sourceName(state.title?.sourceId, state.sourceName.orEmpty()),
             ),
             style = MaterialTheme.typography.bodySmall,

@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sumizuri.app.data.download.Online
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.feature.library.LibraryPickCalls
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.download_unread
@@ -30,22 +31,26 @@ import com.sumizuri.app.shared.resources.title_action_move
 import com.sumizuri.app.ui.kit.dock.DockAction
 import com.sumizuri.app.ui.kit.dock.PickDock
 import com.sumizuri.app.ui.language.stringResource
+import com.sumizuri.app.ui.text.forKind
 
-// The dock of the picked titles: how many with the ways to pick all, flip and stop, and what can be done to them. Moving to another source is done for one title in a page of its own, and for several in the page for moving many. The favorite action is null when favorites are off, and otherwise says whether it adds or takes off.
+// The dock of the picked titles: how many with the ways to pick all, flip and stop, and what can be done to them. Moving to another source is done for one title in a page of its own, and for several in the page for moving many. The kind is the one all of them are of, if any. The favorite action is null when favorites are off, and otherwise says whether it adds or takes off.
 @Composable
 internal fun LibraryPickBottom(
     count: Int,
     total: Int,
+    kind: Kind?,
     favorite: Boolean?,
     calls: LibraryPickCalls,
     modifier: Modifier = Modifier,
 ) {
     val online by Online.state.collectAsStateWithLifecycle()
     PickDock(count, count == total, calls.onSelectAll, calls.onClose, modifier, onInvert = calls.onInvert, perRow = 4) {
-        DockAction(Icons.Outlined.DoneAll, stringResource(Res.string.pick_read), false, { calls.onMarkRead(true) })
+        DockAction(Icons.Outlined.DoneAll, stringResource(Res.string.pick_read.forKind(kind)), false, {
+            calls.onMarkRead(true)
+        })
         DockAction(
             Icons.Outlined.RemoveDone,
-            stringResource(Res.string.pick_unread),
+            stringResource(Res.string.pick_unread.forKind(kind)),
             false,
             { calls.onMarkRead(false) },
         )
@@ -59,9 +64,10 @@ internal fun LibraryPickBottom(
         }
         DockAction(
             Icons.Outlined.Download,
-            stringResource(Res.string.download_unread),
+            stringResource(Res.string.download_unread.forKind(kind)),
             false,
             calls.onDownloadUnread,
+            lines = 2,
         )
         DockAction(
             Icons.AutoMirrored.Outlined.Label,

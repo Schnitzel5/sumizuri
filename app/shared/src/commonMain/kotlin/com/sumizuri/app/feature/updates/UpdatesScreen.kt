@@ -40,8 +40,10 @@ import com.sumizuri.app.ui.kit.page.PageGrid
 import com.sumizuri.app.ui.kit.page.fullSpan
 import com.sumizuri.app.ui.kit.page.sideFits
 import com.sumizuri.app.ui.kit.scroll.PullRefresh
+import com.sumizuri.app.ui.language.getString
 import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
+import com.sumizuri.app.ui.text.forKind
 import kotlinx.coroutines.launch
 
 // The windows the page can open over itself.
@@ -54,7 +56,6 @@ internal fun UpdatesScreen(state: UpdatesState, calls: UpdatesCalls) {
     var window by remember { mutableStateOf(Window.None) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    val marked = stringResource(Res.string.updates_marked)
     val cleared = stringResource(Res.string.updates_cleared)
     val undo = stringResource(Res.string.undo)
     val prefs = state.prefs
@@ -70,6 +71,9 @@ internal fun UpdatesScreen(state: UpdatesState, calls: UpdatesCalls) {
         calls.onMarkRead(items, true)
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
+            // Named for watching when all of them are videos.
+            val kind = items.map { it.title.kind }.distinct().singleOrNull()
+            val marked = getString(Res.string.updates_marked.forKind(kind))
             if (snackbar.showSnackbar(marked, undo) == SnackbarResult.ActionPerformed) calls.onMarkRead(items, false)
         }
     }

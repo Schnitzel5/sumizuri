@@ -68,6 +68,10 @@ interface DownloadDao {
     )
     fun observeSavedByTitle(): Flow<List<SavedTitle>>
 
+    // The titles with at least one saved chapter, for the library.
+    @Query("SELECT DISTINCT titleId FROM download WHERE state = 2")
+    fun observeSavedTitles(): Flow<List<Long>>
+
     @Query("SELECT chapterId FROM download WHERE titleId = :titleId AND state = 2")
     suspend fun savedIdsOf(titleId: Long): List<Long>
 

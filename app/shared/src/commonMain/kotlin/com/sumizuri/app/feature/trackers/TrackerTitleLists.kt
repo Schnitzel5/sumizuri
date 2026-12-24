@@ -58,7 +58,7 @@ import kotlinx.coroutines.launch
 private val CellWidth = 120.dp
 
 // A title the sheet is open for.
-private class Opened(val titleId: Long, val name: String, val kind: Kind)
+private class Opened(val titleId: Long, val name: String, val kind: Kind, val link: TrackerLinkEntity? = null)
 
 // One title of a grid: its cover, its name, a short line under it, what a tap and a long press do, whether it is picked, and a button under it when it has one.
 internal class GridItem(
@@ -179,7 +179,7 @@ internal fun LinkedTitles(
     }
     TitleGrid(links, key) { link ->
         val kind = Kind.fromCode(link.kind)
-        val pick = pickable(link.titleId, picking) { open = Opened(link.titleId, link.remoteName, kind) }
+        val pick = pickable(link.titleId, picking) { open = Opened(link.titleId, link.remoteName, kind, link) }
         GridItem(
             link.titleId,
             link.remoteName,
@@ -192,7 +192,7 @@ internal fun LinkedTitles(
             picked = pick.picked,
         )
     }
-    open?.let { TrackSheet(tracker, it.titleId, it.name, it.kind) { open = null } }
+    open?.let { TrackSheet(tracker, it.titleId, it.name, it.kind, it.link) { open = null } }
 }
 
 // Titles of the library with no link yet, a tap opening the search for one. Those a search found nothing for say so in red.

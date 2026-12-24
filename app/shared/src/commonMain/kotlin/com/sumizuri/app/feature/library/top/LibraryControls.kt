@@ -14,6 +14,7 @@ import com.sumizuri.app.ui.kit.chips.SortChip
 import com.sumizuri.app.ui.kit.chips.ToggleChip
 import com.sumizuri.app.ui.kit.chips.hasKindChoice
 import com.sumizuri.app.ui.language.stringResource
+import com.sumizuri.app.ui.text.forKind
 
 // One row of chips under the shelves: the order, the kinds when the library has more than one, and the quick filters, each one tap away.
 @Composable
@@ -38,7 +39,7 @@ internal fun LibraryControls(
         ChipSeparator()
         for (filter in QuickFilter.entries.filter { prefs.favoritesEnabled || it != QuickFilter.Favorite }) {
             val on = filter in prefs.filters
-            ToggleChip(stringResource(filter.label), on, {
+            ToggleChip(stringResource(filter.label.forKind(state.kind)), on, {
                 calls.onPrefs {
                     it.copy(
                         filters = if (on) {

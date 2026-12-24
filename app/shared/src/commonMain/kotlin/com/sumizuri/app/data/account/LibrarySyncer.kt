@@ -265,6 +265,7 @@ class LibrarySyncer(
             val server = legacy?.let(::stateOf) ?: rowsServer
             val insertFrom = legacy ?: SyncRowCodec.backupOf(pulled.rows.values)
             val serverExtras = pulled.rows[RowKind.Extras]?.extras ?: saved?.extras
+            applier.adoptSeasonLinks()
             val localText = packLibrary(writer, withSources, withSettings)
             // Nothing came from the server and the library is as it was at the last sync, so reading it all to merge would change nothing.
             if (pulled.rows.isEmpty() && saved?.print == printOf(localText)) {

@@ -68,6 +68,7 @@ import com.sumizuri.app.ui.kit.cover.rememberMarkColors
 import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
+import com.sumizuri.app.ui.text.forKind
 import com.sumizuri.app.ui.text.numberedUnit
 
 // The room the buttons at the end of a row keep under a mouse, so the row does not shift when they show.
@@ -166,7 +167,7 @@ internal fun ChapterWideRow(
             }
             ChapterSubtitle(if (art != null && !tall) chapter.copy(name = numbered) else chapter, marks, bar = false)
         }
-        if (!preview) RowActions(chapter, hovered, calls, download, marks)
+        if (!preview) RowActions(chapter, kind, hovered, calls, download, marks)
     }
 }
 
@@ -174,6 +175,7 @@ internal fun ChapterWideRow(
 @Composable
 private fun RowActions(
     chapter: ChapterItem,
+    kind: Kind,
     hovered: Boolean,
     calls: ChapterCallbacks,
     download: RowDownload?,
@@ -201,7 +203,9 @@ private fun RowActions(
             IconButton({ calls.onToggleRead(chapter.id, !chapter.read) }, Modifier.size(RowButton)) {
                 Icon(
                     if (chapter.read) Icons.Outlined.RemoveDone else Icons.Outlined.DoneAll,
-                    stringResource(if (chapter.read) Res.string.title_mark_unread else Res.string.title_mark_read),
+                    stringResource(
+                        (if (chapter.read) Res.string.title_mark_unread else Res.string.title_mark_read).forKind(kind),
+                    ),
                     Modifier.size(18.dp),
                     tint = colors.onSurfaceVariant,
                 )

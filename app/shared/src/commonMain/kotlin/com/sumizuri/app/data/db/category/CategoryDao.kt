@@ -62,6 +62,9 @@ interface CategoryDao {
     @Query("DELETE FROM category WHERE id = :id")
     suspend fun delete(id: Long)
 
+    @Query("SELECT titleId FROM title_category WHERE categoryId = :categoryId")
+    suspend fun titlesOn(categoryId: Long): List<Long>
+
     @Query("SELECT categoryId FROM title_category WHERE titleId = :titleId")
     suspend fun categoriesOf(titleId: Long): List<Long>
 

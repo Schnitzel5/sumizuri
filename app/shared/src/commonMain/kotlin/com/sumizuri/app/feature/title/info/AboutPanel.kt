@@ -60,6 +60,7 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
+import com.sumizuri.app.ui.text.forKind
 import com.sumizuri.app.ui.text.unitCount
 import org.jetbrains.compose.resources.StringResource
 
@@ -162,7 +163,7 @@ private fun aboutFacts(state: TitleState, title: Title): List<Fact> {
         rows +=
             Triple(
                 Icons.Outlined.AutoStories,
-                Res.string.title_info_progress,
+                Res.string.title_info_progress.forKind(title.kind),
                 it.name ?: spotText(title.kind, it.number, tagOf(it)),
             )
     }

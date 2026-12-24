@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.feature.title.DownloadCalls
 import com.sumizuri.app.feature.title.SelectionCallbacks
 import com.sumizuri.app.shared.resources.Res
@@ -52,12 +53,14 @@ import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.language.pluralStringResource
 import com.sumizuri.app.ui.language.stringResource
+import com.sumizuri.app.ui.text.forKind
 
 // The bar that takes the place of the top bar while chapters are picked, with what can be done to them.
 @Composable
 internal fun SelectionBar(
     count: Int,
     total: Int,
+    kind: Kind,
     calls: SelectionCallbacks,
     modifier: Modifier = Modifier,
     downloads: DownloadCalls? = null,
@@ -93,10 +96,10 @@ internal fun SelectionBar(
             IconButton(calls.onInvert) { Icon(Icons.Outlined.FlipToBack, stringResource(Res.string.selection_invert)) }
             IconButton(
                 { calls.onMarkRead(true) },
-            ) { Icon(Icons.Outlined.DoneAll, stringResource(Res.string.selection_mark_read)) }
+            ) { Icon(Icons.Outlined.DoneAll, stringResource(Res.string.selection_mark_read.forKind(kind))) }
             IconButton({
                 calls.onMarkRead(false)
-            }) { Icon(Icons.Outlined.RemoveDone, stringResource(Res.string.selection_mark_unread)) }
+            }) { Icon(Icons.Outlined.RemoveDone, stringResource(Res.string.selection_mark_unread.forKind(kind))) }
             // The menu opens under the button, so the two are together in one box.
             Box {
                 IconButton(
@@ -111,7 +114,7 @@ internal fun SelectionBar(
                         open = false
                         calls.onBookmark(false)
                     })
-                    AppMenuItem({ Text(stringResource(Res.string.selection_mark_below)) }, {
+                    AppMenuItem({ Text(stringResource(Res.string.selection_mark_below.forKind(kind))) }, {
                         open = false
                         calls.onMarkBelowRead()
                     })

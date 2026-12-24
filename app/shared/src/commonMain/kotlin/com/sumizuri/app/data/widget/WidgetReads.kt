@@ -5,6 +5,7 @@ import com.sumizuri.app.data.library.youngestAge
 import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.data.model.Title
 import com.sumizuri.app.data.model.library.LibraryEntry
+import com.sumizuri.app.data.model.library.continueLabel
 import com.sumizuri.app.data.model.stats.ReadingStats
 import com.sumizuri.app.data.settings.SettingKey
 import com.sumizuri.app.data.text.numberText
@@ -13,6 +14,7 @@ import com.sumizuri.app.shared.resources.chapter_number
 import com.sumizuri.app.shared.resources.episode_number
 import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.flow.first
+import org.jetbrains.compose.resources.StringResource
 
 // A title the person was reading and the short line under it, such as its chapter.
 internal data class ReadingTitle(val title: Title, val line: String)
@@ -37,6 +39,9 @@ internal object WidgetReads {
                 ReadingTitle(title, if (row.number >= 0) numbered(title.kind, row.number) else row.name.orEmpty())
             }
     }
+
+    // What the widget of these titles is headed with.
+    fun heading(reading: List<ReadingTitle>): StringResource = continueLabel(reading.map { it.title.kind })
 
     suspend fun stats(container: AppContainer): ReadingStats = container.statistics.reading
         .first()

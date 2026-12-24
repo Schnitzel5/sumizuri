@@ -761,6 +761,20 @@
     <string name="library_random">Abrir un título al azar</string>
     <string name="library_cancel_update">Detener la actualización</string>
     <string name="library_continue">Seguir leyendo</string>
+    <string name="library_continue_watching">Seguir viendo</string>
+    <string name="library_none_downloaded">Aquí todavía no hay nada descargado. Guarda un capítulo o un episodio y su título aparecerá aquí.</string>
+    <string name="library_dropped">Agregado a %1$s</string>
+    <string name="library_dropped_before">Ya está en %1$s</string>
+    <string name="pick_unwatched">No visto</string>
+    <string name="filter_unwatched">Sin ver</string>
+    <string name="mark_watched">Marcar como visto</string>
+    <string name="mark_unwatched">Marcar como no visto</string>
+    <string name="mark_all_watched">Marcar todo como visto</string>
+    <string name="mark_all_unwatched">Marcar todo como no visto</string>
+    <string name="mark_below_watched">Marcar anteriores como vistos</string>
+    <string name="download_unwatched">Descargar no vistos</string>
+    <string name="title_info_progress_watched">Lo más lejos visto</string>
+    <string name="updates_marked_watched">Marcado como visto</string>
     <string name="library_search_help">Cómo buscar</string>
     <string name="library_search_help_text">Busca por título o autor. Pon un signo de menos antes de una palabra para excluirla y usa comillas para una frase exacta. Empieza con status, kind, source, shelf, genre, author o unread y dos puntos para buscar solo en ese campo, por ejemplo status:ongoing o unread:&gt;5.</string>
     <string name="library_part_hidden">%1$s (oculto)</string>
@@ -1169,7 +1183,7 @@
     <string name="update_every_days">Cada %1$d días</string>
     <string name="update_every_week">Semanal</string>
     <string name="update_skip_completed">Saltar títulos completados</string>
-    <string name="update_skip_completed_hint">No se revisan los títulos marcados como Completado.</string>
+    <string name="update_skip_completed_hint">No se revisan los títulos marcados como Completado. Los videos cuya fuente reúne varias temporadas sí se revisan.</string>
     <string name="update_skip_not_started">Saltar títulos sin leer</string>
     <string name="update_skip_not_started_hint">No se revisan los títulos sin ningún capítulo leído.</string>
     <string name="update_background">Buscar con la app cerrada</string>
@@ -1189,6 +1203,8 @@
     <string name="update_smart_hint">Se salta los títulos cuyo siguiente capítulo todavía no toca, según cuándo salieron los anteriores.</string>
     <string name="source_missing_notice">La fuente %1$s no está instalada, así que este título no se puede actualizar ni leer. Vuelve a instalarla o migra el título a otra fuente.</string>
     <string name="source_off_notice">La fuente %1$s está desactivada, así que este título no se puede actualizar ni leer.</string>
+    <string name="source_missing_notice_video">La fuente %1$s no está instalada, así que este título no se puede actualizar ni ver. Vuelve a instalarla o migra el título a otra fuente.</string>
+    <string name="source_off_notice_video">La fuente %1$s está desactivada, así que este título no se puede actualizar ni ver.</string>
     <string name="title_offline_notice">No tienes conexión. Los capítulos que descargaste se abren igual.</string>
     <string name="source_broken_notice">¿No funciona? Puede que el sitio haya cambiado sus enlaces. Migra este título a la misma fuente o a otra.</string>
     <string name="source_turn_on">Activar</string>
@@ -1803,6 +1819,7 @@
     <string name="display_updates_row">Novedades</string>
     <string name="display_history_row">Historial</string>
     <string name="filter_favorite">Favoritos</string>
+    <string name="filter_downloaded">Descargados</string>
     <string name="failures_show">Mostrar</string>
     <string name="failures_dismiss">Descartar</string>
     <string name="connection_check_again">Revisar otra vez</string>
@@ -3026,6 +3043,7 @@
     <string name="tracker_every_hint">Cada cuánto se sincronizan los títulos vinculados con la app abierta.</string>
     <string name="tracker_details_hint">Qué envió y qué recibió cada sincronización</string>
     <string name="tracker_titles_empty">Todavía no hay nada vinculado. Usa «Agregar todos» o abre un título y vincúlalo desde su fila de %1$s.</string>
+    <string name="tracker_whole_show">Toda la serie</string>
     <string name="tracker_track_hint">Toca para buscarlo en %1$s</string>
     <string name="tracker_gone">Quitado en %1$s</string>
     <string name="tracker_gone_hint">Se quitó de tu lista en %1$s. Vuelve a agregarlo con lo que tiene este dispositivo o desvincúlalo.</string>
@@ -3841,6 +3859,7 @@
     <string name="browse_content_reading">Seguir leyendo</string>
     <string name="browse_content_added">Agregados hace poco</string>
     <string name="browse_content_unread">Sin leer</string>
+    <string name="browse_content_unwatched">Sin ver</string>
     <string name="browse_content_favorites">Favoritos</string>
     <string name="browse_content_strip_hint">Tus fuentes como íconos redondos, para elegir cuál muestran las listas</string>
     <string name="browse_content_popular_hint">Lo popular en tus fuentes</string>
@@ -3848,8 +3867,10 @@
     <string name="browse_content_for_you_hint">Elegidos según los géneros que más lees</string>
     <string name="browse_content_search_hint">Títulos que tus fuentes encuentran para una palabra o un género</string>
     <string name="browse_content_reading_hint">Títulos de tu biblioteca que leíste hace poco</string>
+    <string name="browse_content_watching_hint">Títulos de tu biblioteca que viste hace poco</string>
     <string name="browse_content_added_hint">Títulos que guardaste hace poco</string>
     <string name="browse_content_unread_hint">Títulos con capítulos que no has leído</string>
+    <string name="browse_content_unwatched_hint">Títulos con episodios que no has visto</string>
     <string name="browse_content_favorites_hint">Tus títulos favoritos</string>
     <string name="browse_style_strip">Tira</string>
     <string name="browse_style_spotlight">Destacado</string>

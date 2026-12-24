@@ -5,6 +5,7 @@ import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.data.model.Title
 import com.sumizuri.app.data.model.library.Category
 import com.sumizuri.app.data.model.library.LibraryPrefs
+import com.sumizuri.app.data.model.library.QuickFilter
 import com.sumizuri.app.data.model.library.SortRule
 import com.sumizuri.app.data.model.library.SourceBrief
 import com.sumizuri.app.data.sync.UpdateFailure
@@ -58,6 +59,9 @@ data class LibraryState(
     val sources: Map<String, SourceBrief> = emptyMap(),
 ) {
     val selecting: Boolean get() = selected.isNotEmpty()
+
+    // Whether the chip of the saved titles is all that narrows the page down, so an empty page can say why.
+    val onlyDownloaded: Boolean get() = query.isBlank() && prefs.filters == setOf(QuickFilter.Downloaded)
 
     // The shelf that is open, or null when all the titles or the titles on no shelf are shown.
     val shelf: Category? get() = categories.firstOrNull { it.id == prefs.category }

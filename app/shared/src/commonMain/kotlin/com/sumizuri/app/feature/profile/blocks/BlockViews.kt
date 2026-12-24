@@ -41,6 +41,7 @@ import com.sumizuri.app.data.blocks.ClassicSection
 import com.sumizuri.app.data.blocks.ItemRow
 import com.sumizuri.app.data.blocks.WordStyle
 import com.sumizuri.app.data.model.FeedItem
+import com.sumizuri.app.data.model.library.continueLabel
 import com.sumizuri.app.data.model.stats.ReadingStats
 import com.sumizuri.app.feature.library.part.TitleStrip
 import com.sumizuri.app.feature.profile.ProfileFigures
@@ -48,7 +49,6 @@ import com.sumizuri.app.feature.profile.ProfileStatistics
 import com.sumizuri.app.feature.profile.YearStrip
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.blocks_empty
-import com.sumizuri.app.shared.resources.library_continue
 import com.sumizuri.app.shared.resources.profile_stats
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.cover.CoverArt
@@ -319,7 +319,8 @@ private fun ClassicView(section: ClassicSection, env: BlockEnv, modifier: Modifi
 
             ClassicSection.Year -> YearStrip(env.stats)
 
-            ClassicSection.Continue -> TitleStrip(Res.string.library_continue, env.recent, env.onOpenTitle)
+            ClassicSection.Continue ->
+                TitleStrip(continueLabel(env.recent.map { it.title.kind }), env.recent, env.onOpenTitle)
 
             ClassicSection.Statistics -> Column {
                 AppSectionLabel(stringResource(Res.string.profile_stats))

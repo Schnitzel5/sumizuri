@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.history_remove
 import com.sumizuri.app.shared.resources.selection_mark_read
@@ -28,10 +29,11 @@ import com.sumizuri.app.shared.resources.updates_clear
 import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
+import com.sumizuri.app.ui.text.forKind
 
 // The button at the end of a feed row, which is there as well as the swipe since a mouse cannot swipe easily. Taking a row out of the history is drawn quieter than marking read, since it is not what the page is for and a row should not look like it asks to be closed. Under the mouse the icon takes its color and pops a little.
 @Composable
-internal fun FeedActionButton(action: FeedAction, onClick: () -> Unit) {
+internal fun FeedActionButton(action: FeedAction, kind: Kind, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
@@ -57,7 +59,7 @@ internal fun FeedActionButton(action: FeedAction, onClick: () -> Unit) {
             if (remove) Icons.Outlined.Close else Icons.Outlined.DoneAll,
             stringResource(
                 when (action) {
-                    FeedAction.MarkRead -> Res.string.selection_mark_read
+                    FeedAction.MarkRead -> Res.string.selection_mark_read.forKind(kind)
                     FeedAction.Remove -> Res.string.history_remove
                     FeedAction.Clear -> Res.string.updates_clear
                 },

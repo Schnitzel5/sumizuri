@@ -73,7 +73,34 @@ internal fun linkToEntry(
         Keep.Tracker -> there.progress
         else -> max(there.progress, readHere)
     }
-    return taken.copy(progress = progress, changedAt = if (progress != there.progress) nowMillis() else 0)
+    val status = if (progress >
+        there.progress
+    ) {
+        startStatus(TrackStatus.of(taken.status), progress, base, rules)
+    } else {
+        null
+    }
+    return taken.copy(
+        progress = progress,
+        status = status?.code ?: taken.status,
+        changedAt = if (progress != there.progress) nowMillis() else 0,
+    )
+}
+
+// Where a title that was read before it was linked stands: finished once all of it is read, and else being read. One the person paused or dropped stays so, and gives null like all that do not move.
+internal fun startStatus(
+    status: TrackStatus?,
+    progress: Int,
+    link: TrackerLinkEntity,
+    rules: TrackerRules,
+): TrackStatus? {
+    val total = link.remoteTotal?.takeIf { it > 0 }
+    return when {
+        progress <= 0 || !rules.statusFollows -> null
+        status != TrackStatus.Planning && status != TrackStatus.Current -> null
+        total != null && progress >= total -> TrackStatus.Completed
+        else -> TrackStatus.Current
+    }
 }
 
 // How a link moves with reading here, or null when it stays as it is. Progress follows the highest chapter read, and the status follows when the rules say so. A finished title read again becomes reread when the rules ask for it, and its progress then follows the chapter read last.

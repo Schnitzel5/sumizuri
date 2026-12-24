@@ -61,6 +61,7 @@ import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.kit.menu.AppMenuLabel
 import com.sumizuri.app.ui.kit.web.LocalOpenSite
 import com.sumizuri.app.ui.language.stringResource
+import com.sumizuri.app.ui.text.forKind
 
 // The buttons at the right of the bar of a title page, the same on a phone and a computer: ask the source again, the options of the chapter list, and one menu with the things to do with all the chapters and then with the title itself. Each sits on the same round shade as the back arrow, so it reads over the cover.
 @Composable
@@ -104,18 +105,18 @@ internal fun RowScope.TitleBarActions(
                 }, danger = danger)
             // A preview has nothing to mark, pick or save.
             if (!state.preview) {
-                AppMenuLabel(stringResource(Res.string.title_view_chapters))
+                AppMenuLabel(stringResource(Res.string.title_view_chapters.forKind(title.kind)))
                 item(
                     stringResource(Res.string.chapter_menu_select_all),
                     Icons.Outlined.Checklist,
                     action = calls.selection.onSelectAll,
                 )
                 item(
-                    stringResource(Res.string.chapter_menu_mark_all_read),
+                    stringResource(Res.string.chapter_menu_mark_all_read.forKind(title.kind)),
                     Icons.Outlined.DoneAll,
                 ) { calls.onMarkAll(true) }
                 item(
-                    stringResource(Res.string.chapter_menu_mark_all_unread),
+                    stringResource(Res.string.chapter_menu_mark_all_unread.forKind(title.kind)),
                     Icons.Outlined.RemoveDone,
                 ) { calls.onMarkAll(false) }
                 calls.downloads?.let { downloads ->
@@ -125,7 +126,10 @@ internal fun RowScope.TitleBarActions(
                         AppMenuLabel(stringResource(Res.string.download_title))
                     }
                     start?.let {
-                        item(stringResource(Res.string.download_unread), Icons.Outlined.Download) { it(true) }
+                        item(
+                            stringResource(Res.string.download_unread.forKind(title.kind)),
+                            Icons.Outlined.Download,
+                        ) { it(true) }
                         item(stringResource(Res.string.download_all), Icons.Outlined.DownloadForOffline) { it(false) }
                     }
                     if (state.downloads.isNotEmpty()) {

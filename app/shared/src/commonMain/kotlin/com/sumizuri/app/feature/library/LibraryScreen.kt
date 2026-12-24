@@ -11,9 +11,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -53,16 +51,13 @@ import com.sumizuri.app.feature.library.top.swipeShelves
 import com.sumizuri.app.feature.lists.AddToListDialog
 import com.sumizuri.app.navigation.LocalTabShown
 import com.sumizuri.app.shared.resources.Res
-import com.sumizuri.app.shared.resources.download_added
-import com.sumizuri.app.shared.resources.download_added_none
 import com.sumizuri.app.shared.resources.library_empty
+import com.sumizuri.app.shared.resources.library_none_downloaded
 import com.sumizuri.app.shared.resources.library_nothing_matches
-import com.sumizuri.app.shared.resources.library_part_hidden
 import com.sumizuri.app.shared.resources.library_remove
 import com.sumizuri.app.shared.resources.library_remove_message
 import com.sumizuri.app.shared.resources.library_search_adult_hidden
 import com.sumizuri.app.shared.resources.library_title
-import com.sumizuri.app.shared.resources.undo
 import com.sumizuri.app.ui.controls.LocalAppGestures
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.card.SoftGap
@@ -82,7 +77,6 @@ import com.sumizuri.app.ui.kit.page.PageGrid
 import com.sumizuri.app.ui.kit.page.fullSpan
 import com.sumizuri.app.ui.kit.page.keptNavigationBars
 import com.sumizuri.app.ui.kit.scroll.PullRefresh
-import com.sumizuri.app.ui.language.getString
 import com.sumizuri.app.ui.language.pluralStringResource
 import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.Rise
@@ -122,7 +116,9 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
     // The bar of actions on picked titles takes the place of the tabs at the bottom while titles are picked.
     val hideBottomBar = LocalHideBottomBar.current
     val inSight = LocalTabShown.current
-    LaunchedEffect(state.selecting, inSight) { hideBottomBar(state.selecting && inSight) }
+    LaunchedEffect(state.selecting, drag.active, inSight) {
+        hideBottomBar((state.selecting || drag.active) && inSight)
+    }
     // Back while titles are picked ends the picking instead of leaving the tab.
     NavigationBackHandler(
         rememberNavigationEventState(NavigationEventInfo.None),
@@ -136,34 +132,9 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
     LaunchedEffect(state.loaded) { if (state.loaded) Perf.mark(StartMark.LibraryShown) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    // Hiding a part says so, with Undo to bring it back.
-    val hidePart: (LibrarySection) -> Unit = { section ->
-        val count = prefs.countOf(section)
-        calls.onPrefs { it.withCount(section, 0) }
-        scope.launch {
-            snackbar.currentSnackbarData?.dismiss()
-            val text = getString(Res.string.library_part_hidden, getString(section.label))
-            if (snackbar.showSnackbar(text, getString(Res.string.undo)) ==
-                SnackbarResult.ActionPerformed
-            ) {
-                calls.onPrefs { it.withCount(section, count) }
-            }
-        }
-    }
-    // Saving the unread chapters says how many were added, with Undo to take them out again.
-    val downloadUnread: () -> Unit = {
-        scope.launch {
-            val added = calls.onDownloadUnread()
-            snackbar.currentSnackbarData?.dismiss()
-            if (added.isEmpty()) {
-                snackbar.showSnackbar(getString(Res.string.download_added_none))
-                return@launch
-            }
-            val text = getString(Res.string.download_added, added.size)
-            val answer = snackbar.showSnackbar(text, getString(Res.string.undo), duration = SnackbarDuration.Long)
-            if (answer == SnackbarResult.ActionPerformed) calls.onUndoDownload(added)
-        }
-    }
+    val notices = LibraryNotices(snackbar, scope, calls)
+    // The bar of actions comes up where the notices are, so an older notice leaves when the picking starts.
+    LaunchedEffect(state.selecting) { if (state.selecting) snackbar.currentSnackbarData?.dismiss() }
     val context =
         remember(prefs, state.sources) {
             TileContext(
@@ -192,7 +163,7 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
         onInvert = calls.onInvert,
         onMarkRead = calls.onMarkRead,
         onFavorite = calls.onFavorite,
-        onDownloadUnread = downloadUnread,
+        onDownloadUnread = notices::downloadUnread,
         onShelves = { window = Window.Shelves },
         onLists = { window = Window.Lists },
         onMove = { state.selected.singleOrNull()?.let(calls.onMove) },
@@ -246,18 +217,25 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
                             partItems(
                                 state,
                                 section,
-                            )?.let { items -> fullSpan { LibraryPartOf(state, calls, section, items, hidePart) } }
+                            )?.let { items ->
+                                fullSpan {
+                                    LibraryPartOf(
+                                        state,
+                                        calls,
+                                        section,
+                                        items,
+                                    ) { notices.hide(it, prefs.countOf(it)) }
+                                }
+                            }
                             continue
                         }
                         if (partsAbove) fullSpan { AppSectionLabel(stringResource(Res.string.library_title)) }
                         if (state.loaded && state.titles.isEmpty()) {
                             fullSpan {
-                                val text = if (state.total ==
-                                    0
-                                ) {
-                                    Res.string.library_empty
-                                } else {
-                                    Res.string.library_nothing_matches
+                                val text = when {
+                                    state.total == 0 -> Res.string.library_empty
+                                    state.onlyDownloaded -> Res.string.library_none_downloaded
+                                    else -> Res.string.library_nothing_matches
                                 }
                                 Text(
                                     stringResource(text),
@@ -286,12 +264,21 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
                                 prefs.style,
                                 context,
                                 CoverPick(state.selecting, title.id in state.selected),
-                                modifier = Modifier.animateItem().coverDrag(drag, title, {
-                                    state.titles.filter {
-                                        it.id in
-                                            state.selected
-                                    }
-                                }, calls.onDropOnShelf),
+                                modifier = Modifier.animateItem().coverDrag(
+                                    drag,
+                                    title,
+                                    state.categories,
+                                    onLift = {
+                                        // A cover that was picked already is let go by the long press, so it is picked again.
+                                        if (gestures.libraryLongPress ==
+                                            LibraryCoverAction.Select
+                                        ) {
+                                            calls.onPick(title.id)
+                                        }
+                                        state.titles.filter { it.id in state.selected }
+                                    },
+                                    onDrop = notices::drop,
+                                ),
                                 calls = TileCalls(
                                     onClick = {
                                         if (state.selecting) {
@@ -320,17 +307,17 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
                     snackbar,
                     Modifier.align(Alignment.BottomCenter).padding(bottom = LocalBottomClearance.current),
                 )
-                // The bar of actions rises from the bottom when titles are picked.
+                // The bar of actions rises from the bottom when titles are picked, and makes room for the shelves while a cover is dragged.
                 Rise(
-                    state.selecting,
+                    state.selecting && !drag.active,
                     Modifier.align(Alignment.BottomCenter).windowInsetsPadding(keptNavigationBars()),
                 ) {
                     CompositionLocalProvider(LocalGlass provides glass) {
-                        LibraryPickBottom(state.selected.size, state.titles.size, favorite, pick)
+                        LibraryPickBottom(state.selected.size, state.titles.size, state.pickKind, favorite, pick)
                     }
                 }
                 // A cover dragged from the grid floats under the pointer over the shelves it can go on.
-                CoverDragLayer(drag, state.categories.filter { it.id >= 0 }, Modifier.fillMaxSize())
+                CoverDragLayer(drag, state.categories, Modifier.fillMaxSize())
             }
         }
     }

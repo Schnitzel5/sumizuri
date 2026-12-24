@@ -150,7 +150,14 @@ internal fun SplitTitle(
                 }
             }
             if (state.selecting) {
-                SelectionBar(state.selected.size, model.shown.size, calls.selection, Modifier, calls.downloads)
+                SelectionBar(
+                    state.selected.size,
+                    model.shown.size,
+                    title.kind,
+                    calls.selection,
+                    Modifier,
+                    calls.downloads,
+                )
             } else {
                 val after = with(density) { NamedAfter.roundToPx() }
                 val named by remember(after) { derivedStateOf { scrolled > after } }
