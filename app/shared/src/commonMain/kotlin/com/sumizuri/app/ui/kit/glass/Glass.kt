@@ -52,11 +52,8 @@ import com.sumizuri.app.ui.tv.LocalTv
 import kotlinx.coroutines.flow.combine
 import kotlin.math.ceil
 
-// Whether this device can blur what lies behind a piece. Where it cannot, glass is only a little see through.
+// Whether this device can blur what lies behind a piece. Where it cannot, glass stays off.
 internal expect val canBlurBehind: Boolean
-
-// How solid glass is where nothing can be blurred, so words stay easy to read.
-private const val PlainSolid = 0.9f
 
 // How much stronger the colors behind glass are, since a blur washes them out.
 private const val Vivid = 1.5f
@@ -117,7 +114,8 @@ fun rememberGlassSource(): GlassSource? {
 fun GlassWindow(content: @Composable BoxScope.() -> Unit) {
     val settings = LocalAppContainer.current.settings
     val saved by remember(settings) { settings.glassLook }.collectAsStateWithLifecycle(GlassLook())
-    val look = if (LocalTv.current) saved.copy(on = false) else saved
+    // A backup from another device may have glass on, so it is held off here too.
+    val look = if (LocalTv.current || !canBlurBehind) saved.copy(on = false) else saved
     CompositionLocalProvider(LocalGlassLook provides look) {
         val source = rememberGlassSource()
         CompositionLocalProvider(LocalWindowGlass provides source) {
@@ -207,11 +205,7 @@ fun Modifier.glass(
             val behind = source.picture
             val from = source.place
             val here = spot.place
-            val seen = canBlurBehind && behind != null && from?.isAttached == true && here?.isAttached == true
-            if (!canBlurBehind) {
-                drawRect(veil.copy(alpha = maxOf(solid, PlainSolid)))
-                return@drawBehind
-            }
+            val seen = behind != null && from?.isAttached == true && here?.isAttached == true
             drawRect(page)
             if (seen && solid < 1f) {
                 val at = here.positionOnScreen() - from.positionOnScreen()

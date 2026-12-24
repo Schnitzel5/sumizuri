@@ -1293,7 +1293,7 @@
     <string name="editor_switch_icons">Check mark in switches</string>
     <string name="settings_glass">Glass</string>
     <string name="settings_glass_hint">Draws the whole app like frosted glass: bars, menus, sheets, cards and reader controls. Can use a little more battery.</string>
-    <string name="settings_glass_plain">This version of Android cannot blur, so these parts only turn a little see-through.</string>
+    <string name="settings_glass_plain">Needs Android 12L or newer.</string>
     <string name="settings_glass_level">Level</string>
     <string name="settings_glass_light">Light</string>
     <string name="settings_glass_medium">Medium</string>

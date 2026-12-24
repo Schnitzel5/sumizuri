@@ -80,9 +80,10 @@ internal fun GlassSection(settings: SettingsRepository) {
                 saved.on,
                 { on -> scope.launch { settings.setFlag(SettingKey.Glass, on) } },
                 hint = if (canBlurBehind) Res.string.settings_glass_hint else Res.string.settings_glass_plain,
+                enabled = canBlurBehind,
             )
         }
-        if (saved.on && canBlurBehind) {
+        if (saved.on) {
             padded { CompositionLocalProvider(LocalGlassLook provides look) { GlassSample() } }
             padded {
                 ChoiceSetting(Res.string.settings_glass_level, Levels, level, { stringResource(it.label) }) { picked ->
@@ -100,15 +101,13 @@ internal fun GlassSection(settings: SettingsRepository) {
                     }
                 }
             }
-        }
-        if (saved.on) {
             padded {
                 SliderSetting(Res.string.settings_glass_glow, look.glow, 0f..2f, { percentText(it) }, onMove = {
                     look = look.copy(glow = it)
                 }) { scope.launch { settings.setNumber(SettingKey.GlassGlow, (it * 100).roundToInt()) } }
             }
         }
-        if (saved.on && canBlurBehind && level == null) {
+        if (saved.on && level == null) {
             padded {
                 SliderSetting(Res.string.settings_glass_blur, look.blur, 4f..40f, {
                     it.roundToInt().toString()
