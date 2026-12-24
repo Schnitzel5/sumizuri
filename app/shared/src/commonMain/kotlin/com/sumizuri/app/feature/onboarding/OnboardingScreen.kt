@@ -24,8 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -64,6 +62,7 @@ import com.sumizuri.app.ui.kit.art.MainButton
 import com.sumizuri.app.ui.kit.art.QuietButton
 import com.sumizuri.app.ui.kit.art.StretchDot
 import com.sumizuri.app.ui.kit.art.rise
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.theme.background.HideBackdropBehind
 import com.sumizuri.app.ui.theme.background.ambientBackground
 import kotlinx.coroutines.flow.first
@@ -146,7 +145,7 @@ internal fun OnboardingScreen(
                         label = "step",
                     ) { shown ->
                         Column(
-                            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 16.dp),
+                            Modifier.fillMaxSize().panelScroll().padding(vertical = 16.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp),
                         ) {
                             when (shown.step) {

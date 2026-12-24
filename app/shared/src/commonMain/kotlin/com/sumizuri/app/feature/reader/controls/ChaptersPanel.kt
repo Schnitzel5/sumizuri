@@ -48,6 +48,7 @@ import com.sumizuri.app.ui.kit.card.CardPlace
 import com.sumizuri.app.ui.kit.card.cardRow
 import com.sumizuri.app.ui.kit.card.cardRowShape
 import com.sumizuri.app.ui.kit.dock.PanelHead
+import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
 import com.sumizuri.app.ui.kit.setting.PartTabs
 import com.sumizuri.app.ui.text.agoText
 import com.sumizuri.app.ui.text.numberedUnit
@@ -103,7 +104,7 @@ fun ChaptersPanel(chapters: List<Chapter>, kind: Kind, currentId: Long, onPick: 
             ) { show = it }
         }
         LazyColumn(
-            Modifier.weight(1f, fill = false),
+            Modifier.weight(1f, fill = false).mouseDragScroll(list, panel = true),
             state = list,
             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
         ) {

@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,13 +22,14 @@ import com.sumizuri.app.shared.resources.lookup_missing
 import com.sumizuri.app.shared.resources.lookup_search_web
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 import com.sumizuri.app.ui.kit.dock.PanelHead
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import org.jetbrains.compose.resources.stringResource
 
 // The meaning of a word as a panel the dock grows to hold. The result is null while the dictionary is being asked.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordLookupPanel(word: String, result: LookupResult?, onSearchWeb: () -> Unit, onDismiss: () -> Unit) {
-    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.panelScroll(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         PanelHead(word, onDismiss)
         when (result) {
             null -> InkCircularProgressIndicator(Modifier.padding(vertical = 8.dp))

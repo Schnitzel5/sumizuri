@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,6 +42,7 @@ import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.page.AppSheet
 import com.sumizuri.app.ui.kit.page.LocalBottomClearance
 import com.sumizuri.app.ui.kit.page.hidingBarRoom
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.kit.setting.PartTabs
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.feedbackScale
@@ -70,7 +69,7 @@ internal fun UpcomingPanel(
 ) {
     Column(
         modifier
-            .verticalScroll(rememberScrollState())
+            .panelScroll()
             .padding(top = 8.dp + hidingBarRoom(), bottom = 8.dp + LocalBottomClearance.current),
     ) {
         // The card starts level with the first row of the list, and names itself like the headings of the days.

@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,6 +54,7 @@ import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.input.CheckRow
 import com.sumizuri.app.ui.kit.input.rememberFileSaver
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import org.jetbrains.compose.resources.stringResource
 
 // The window where a backup is set up: what goes in, how much it is squeezed, and an optional password typed twice.
@@ -70,7 +69,7 @@ internal fun MakeBackupDialog(choices: MakeChoices, onMake: (MakeChoices, String
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.backup_create_title)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.panelScroll(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 AppSectionLabel(Res.string.backup_create_parts)
                 CheckRow(stringResource(Res.string.backup_part_library), checked = true, onChange = {}, enabled = false)
                 for ((part, label) in listOf(

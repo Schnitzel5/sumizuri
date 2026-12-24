@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Close
@@ -62,6 +60,7 @@ import com.sumizuri.app.ui.kit.input.canShareFiles
 import com.sumizuri.app.ui.kit.input.rememberCopyText
 import com.sumizuri.app.ui.kit.input.rememberFileSaver
 import com.sumizuri.app.ui.kit.input.rememberFileSharer
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import okio.FileSystem
@@ -165,7 +164,7 @@ fun PageMenuPanel(
         }
     }
     val title = stringResource(Res.string.reader_page_menu_title, number)
-    Column(Modifier.verticalScroll(rememberScrollState())) {
+    Column(Modifier.panelScroll()) {
         // The page heads the panel as a wide picture with its number and the close button on it, and the actions sit under it. A shuffled page has the plain head, since its picture would show shuffled.
         if (descramble == null) PageBanner(address, headers, title, onDismiss) else PanelHead(title, onDismiss)
         // The actions in one row, drawn as the buttons of the dock with their names, so the panel stays low over the page.

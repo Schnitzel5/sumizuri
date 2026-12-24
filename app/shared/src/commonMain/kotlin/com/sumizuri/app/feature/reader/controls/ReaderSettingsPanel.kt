@@ -1,11 +1,10 @@
 package com.sumizuri.app.feature.reader.controls
 
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.kit.dock.PanelHead
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -111,7 +110,7 @@ fun ReaderSettingsPanel(
             part = it
             lastPart = it
         }
-        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.weight(1f, fill = false).panelScroll(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (settings.override && part == SheetPart.Layout) {
             Text(
                 stringResource(Res.string.reader_only_title_hint),

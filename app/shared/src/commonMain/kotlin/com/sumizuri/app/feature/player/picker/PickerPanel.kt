@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.ui.kit.dock.PanelHead
+import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
 
 // A choice of the player as a panel the island grows to hold, the same as the panels of the reader: a head with the title and a cross, and the lines of the choice under it, scrolling within the room the island gives.
 @Composable
@@ -28,7 +29,7 @@ internal fun PickerPanel(
         PanelHead(title, onClose)
         top?.let { Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) { it() } }
         LazyColumn(
-            Modifier.fillMaxWidth().weight(1f, fill = false),
+            Modifier.fillMaxWidth().weight(1f, fill = false).mouseDragScroll(state, panel = true),
             state = state,
             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
             content = content,

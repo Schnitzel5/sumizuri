@@ -3,9 +3,12 @@ package com.sumizuri.app.ui.kit.scroll
 import androidx.compose.animation.core.AnimationState
 import androidx.compose.animation.core.animateDecay
 import androidx.compose.animation.rememberSplineBasedDecay
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -27,8 +30,14 @@ private const val FlingFrom = 50f
 
 // Lets a list be moved by pressing the mouse on it and dragging, the way a finger does, and glide on when it is let go while moving. A mouse does not scroll a list that way by itself. The drag is watched before the rows see it, and once it goes more along the list than across it is the list's and the rows that were pressed are let go. A plain click is left to the rows, and a press stops a glide. A drag the page around took first is left to it. Pulling down at the top of the list is told to the page, for the refresh.
 @Composable
-fun Modifier.mouseDragScroll(state: ScrollableState, horizontal: Boolean = false, onDrag: () -> Unit = {}): Modifier {
-    val pull = LocalDragPull.current
+fun Modifier.mouseDragScroll(
+    state: ScrollableState,
+    horizontal: Boolean = false,
+    // A panel over the page never pulls the page to refresh, and leaves a drag it has no room for to what is around it, such as a sheet that is dragged shut.
+    panel: Boolean = false,
+    onDrag: () -> Unit = {},
+): Modifier {
+    val pull = if (panel) null else LocalDragPull.current
     val dragged by rememberUpdatedState(onDrag)
     val scope = rememberCoroutineScope()
     val decay = rememberSplineBasedDecay<Float>()
@@ -57,6 +66,8 @@ fun Modifier.mouseDragScroll(state: ScrollableState, horizontal: Boolean = false
                 val main = if (horizontal) moved.x else moved.y
                 val cross = if (horizontal) moved.y else moved.x
                 if (!dragging && abs(main) > viewConfiguration.touchSlop && abs(main) > abs(cross)) {
+                    val room = if (main > 0f) state.canScrollBackward else state.canScrollForward
+                    if (panel && !room) return@awaitEachGesture
                     dragging = true
                     dragged()
                 }
@@ -98,3 +109,8 @@ fun Modifier.mouseDragScroll(state: ScrollableState, horizontal: Boolean = false
         }
     }
 }
+
+// The column of a panel, a sheet or a dialog, which scrolls with the wheel and with a drag of the mouse. A touchscreen on Linux also counts as a mouse, so without the drag it could not scroll there.
+@Composable
+fun Modifier.panelScroll(state: ScrollState = rememberScrollState()): Modifier =
+    mouseDragScroll(state, panel = true).verticalScroll(state)

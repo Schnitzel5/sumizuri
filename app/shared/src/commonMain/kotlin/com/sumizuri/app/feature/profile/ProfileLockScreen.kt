@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -46,6 +44,7 @@ import com.sumizuri.app.shared.resources.profile_pin_recover_hint
 import com.sumizuri.app.shared.resources.profile_pin_recovery
 import com.sumizuri.app.shared.resources.profile_pin_recovery_wrong
 import com.sumizuri.app.ui.kit.art.InkTextButton
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.security.PinEntry
 import com.sumizuri.app.ui.tv.LocalTv
 import com.sumizuri.app.ui.tv.TvButton
@@ -70,7 +69,7 @@ internal fun ProfileLockScreen(lock: ProfileLock) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Column(
-                Modifier.verticalScroll(rememberScrollState()).padding(24.dp).widthIn(max = 420.dp),
+                Modifier.panelScroll().padding(24.dp).widthIn(max = 420.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {

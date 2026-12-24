@@ -20,9 +20,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.SystemUpdate
@@ -59,6 +57,7 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.glass.FloatSurface
+import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.kit.text.MarkdownText
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -174,7 +173,7 @@ private fun WhatsNewDialog(release: AppRelease, onDismiss: () -> Unit, onAll: ()
         icon = { Icon(Icons.Outlined.SystemUpdate, null) },
         title = { Text(stringResource(Res.string.appupdate_whats_new, release.version)) },
         text = {
-            Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
+            Column(Modifier.heightIn(max = 420.dp).panelScroll()) {
                 MarkdownText(release.notes)
             }
         },
