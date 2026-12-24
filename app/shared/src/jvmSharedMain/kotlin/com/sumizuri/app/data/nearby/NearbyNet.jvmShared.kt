@@ -44,7 +44,7 @@ private const val TickMs = 1_000
 // The largest beacon read.
 private const val BeaconBytes = 2048
 
-// Off since 0.5.8 while sync is worked on. Nothing listens, shows or pairs while it is, and the devices paired before stay on file.
+// Off since 0.6.0 while sync is worked on. Nothing listens, shows or pairs while it is, and the devices paired before stay on file.
 actual val nearbySupported: Boolean = false
 
 // Listens for devices on a free port, and for beacons on the shared port when no other app holds it.
