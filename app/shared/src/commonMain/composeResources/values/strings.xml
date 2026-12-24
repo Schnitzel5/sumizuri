@@ -1068,7 +1068,7 @@
     <string name="update_every_days">Every %1$d days</string>
     <string name="update_every_week">Weekly</string>
     <string name="update_skip_completed">Skip completed titles</string>
-    <string name="update_skip_completed_hint">Titles marked Completed are not checked.</string>
+    <string name="update_skip_completed_hint">Titles marked Completed are not checked. A video whose source lists several seasons together still is.</string>
     <string name="update_skip_not_started">Skip unread titles</string>
     <string name="update_skip_not_started_hint">Titles with no chapters read are not checked.</string>
     <string name="update_background">Check while the app is closed</string>
@@ -3086,6 +3086,7 @@
     <string name="tracker_every_hint">How often linked titles sync while the app is open.</string>
     <string name="tracker_details_hint">What each sync sent and received</string>
     <string name="tracker_titles_empty">Nothing linked yet. Use Add all, or open a title and link it from its %1$s row.</string>
+    <string name="tracker_whole_show">Whole show</string>
     <string name="tracker_track_hint">Tap to find it on %1$s</string>
     <string name="tracker_gone">Removed on %1$s</string>
     <string name="tracker_gone_hint">This entry was removed on %1$s. Add it again from what this device has, or unlink it.</string>

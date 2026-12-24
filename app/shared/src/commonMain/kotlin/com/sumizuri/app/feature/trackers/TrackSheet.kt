@@ -20,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -34,10 +35,12 @@ import com.sumizuri.app.core.quietly
 import com.sumizuri.app.data.LocalAppContainer
 import com.sumizuri.app.data.db.tracker.TrackerLinkEntity
 import com.sumizuri.app.data.model.Kind
+import com.sumizuri.app.data.tracker.ShowSeasons
 import com.sumizuri.app.data.tracker.TrackStatus
 import com.sumizuri.app.data.tracker.TrackerId
 import com.sumizuri.app.data.tracker.TrackerMedia
 import com.sumizuri.app.data.tracker.TrackerProblem
+import com.sumizuri.app.data.tracker.seasonSearchName
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.tracker_add_again
 import com.sumizuri.app.shared.resources.tracker_delete
@@ -60,6 +63,7 @@ import com.sumizuri.app.shared.resources.tracker_unlink_title
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.art.Notice
+import com.sumizuri.app.ui.kit.chips.ChipRow
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
@@ -74,23 +78,69 @@ import com.sumizuri.app.ui.kit.sync.CoverRow
 import com.sumizuri.app.ui.kit.text.WorkingRow
 import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-// A title of the library on one tracker: finding it there and linking it, or once linked, its status, progress and score, which sync both ways.
+// A title of the library on one tracker: finding it there and linking it, or once linked, its status, progress and score, which sync both ways. A show with seasons has a chip for each, as every season is an entry of its own there. It opens on the season of the link given, or on the one watched last.
 @Composable
-internal fun TrackSheet(tracker: TrackerId, titleId: Long, name: String, kind: Kind, onDismiss: () -> Unit) {
+internal fun TrackSheet(
+    tracker: TrackerId,
+    titleId: Long,
+    name: String,
+    kind: Kind,
+    opened: TrackerLinkEntity? = null,
+    onDismiss: () -> Unit,
+) {
     val sync = LocalAppContainer.current.trackerSync
     val links by remember(titleId) { sync.linksOf(titleId) }.collectAsStateWithLifecycle(null)
+    val seasons by remember(titleId) { sync.seasonsOf(titleId).map { Loaded(it) } }.collectAsStateWithLifecycle(null)
+    var picked by remember(titleId) { mutableStateOf<String?>(null) }
     AppSheet(onDismiss, title = tracker.label) {
-        val known = links ?: return@AppSheet
-        val link = known.firstOrNull { it.tracker == tracker.id }
-        if (link == null) LinkSearch(tracker, titleId, name, kind, onDismiss) else LinkEditor(tracker, link, onDismiss)
+        val known = links?.filter { it.tracker == tracker.id } ?: return@AppSheet
+        val show = (seasons ?: return@AppSheet).show
+        if (show == null) {
+            val link = known.firstOrNull()
+            if (link == null) {
+                LinkSearch(tracker, titleId, name, "", kind, canLeaveOut = true, onDismiss)
+            } else {
+                LinkEditor(tracker, link, onDismiss)
+            }
+            return@AppSheet
+        }
+        val places = remember(show, known) { seasonPlaces(show, known) }
+        // The season it opens on stays open while the links change under it.
+        val first = remember(titleId) { openPlace(show, places, opened) }
+        val open = places.firstOrNull { it.season == (picked ?: first.season) } ?: places.first()
+        ChipRow {
+            for (place in places) ToggleSeason(place, place == open) { picked = place.season }
+        }
+        val link = open.link
+        key(open.season) {
+            if (link == null) {
+                val query = show.find(open.season)?.let { seasonSearchName(name, it) } ?: name
+                LinkSearch(tracker, titleId, query, open.season, kind, canLeaveOut = known.isEmpty(), onDismiss)
+            } else {
+                LinkEditor(tracker, link, onDismiss)
+            }
+        }
     }
 }
 
+// The seasons once they are read, so a title without them is told from one still being read.
+private class Loaded(val show: ShowSeasons?)
+
 // Finds the title on the tracker by its name, which the person can change, and links the one tapped.
 @Composable
-private fun LinkSearch(tracker: TrackerId, titleId: Long, name: String, kind: Kind, onDismiss: () -> Unit) {
+private fun LinkSearch(
+    tracker: TrackerId,
+    titleId: Long,
+    name: String,
+    season: String,
+    kind: Kind,
+    canLeaveOut: Boolean,
+    onDismiss: () -> Unit,
+) {
     val sync = LocalAppContainer.current.trackerSync
     val scope = rememberCoroutineScope()
     var query by remember { mutableStateOf(name) }
@@ -115,12 +165,14 @@ private fun LinkSearch(tracker: TrackerId, titleId: Long, name: String, kind: Ki
     }
     val search = { if (query.isNotBlank()) work { found = sync.search(tracker, query.trim(), kind) } }
     // A title the tracker does not have, such as a show that is not anime, is left out of it here.
-    InkTextButton({
-        scope.launch {
-            sync.use.leaveOut(tracker, titleId)
-            onDismiss()
-        }
-    }) { Text(stringResource(Res.string.tracker_leave_out, tracker.label)) }
+    if (canLeaveOut) {
+        InkTextButton({
+            scope.launch {
+                sync.use.leaveOut(tracker, titleId)
+                onDismiss()
+            }
+        }) { Text(stringResource(Res.string.tracker_leave_out, tracker.label)) }
+    }
     LaunchedEffect(Unit) { search() }
     AppTextField(
         query,
@@ -160,7 +212,7 @@ private fun LinkSearch(tracker: TrackerId, titleId: Long, name: String, kind: Ki
                     media.total?.toString(),
                 ).joinToString(" · ")
                 CoverRow(media.name, kind, media.cover, line, onClick = {
-                    if (!busy) work { sync.link(tracker, titleId, kind, media) }
+                    if (!busy) work { sync.link(tracker, titleId, kind, media, season) }
                 })
             }
         }
@@ -183,7 +235,7 @@ private fun LinkEditor(tracker: TrackerId, link: TrackerLinkEntity, onDismiss: (
     var setting by remember { mutableStateOf(false) }
     val change: (String, Int, Int) -> Unit = { status, progress, score ->
         scope.launch {
-            sync.change(link.titleId, tracker, status, progress, score)
+            sync.change(link, status, progress, score)
         }
     }
     SettingsSection {
@@ -193,7 +245,7 @@ private fun LinkEditor(tracker: TrackerId, link: TrackerLinkEntity, onDismiss: (
         Notice(stringResource(Res.string.tracker_gone_hint, tracker.label))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             InkButton({
-                scope.launch { sync.addAgain(link.titleId, tracker) }
+                scope.launch { sync.addAgain(link) }
             }) { Text(stringResource(Res.string.tracker_add_again)) }
             InkTextButton({ unlinking = true }) { Text(stringResource(Res.string.tracker_unlink)) }
         }
@@ -268,8 +320,9 @@ private fun LinkEditor(tracker: TrackerId, link: TrackerLinkEntity, onDismiss: (
                 removeProblem = null
                 scope.launch {
                     try {
-                        sync.unlink(link.titleId, tracker, removeThere = true)
-                        sync.use.leaveOut(tracker, link.titleId)
+                        val others = sync.linksOf(link.titleId).first().any { it.tracker == link.tracker && it != link }
+                        sync.unlink(link, removeThere = true)
+                        if (!others) sync.use.leaveOut(tracker, link.titleId)
                         onDismiss()
                     } catch (error: CancellationException) {
                         throw error
@@ -295,7 +348,7 @@ private fun LinkEditor(tracker: TrackerId, link: TrackerLinkEntity, onDismiss: (
                 InkButton({
                     unlinking = false
                     scope.launch {
-                        quietly { sync.unlink(link.titleId, tracker, removeThere) }
+                        quietly { sync.unlink(link, removeThere) }
                         onDismiss()
                     }
                 }) { Text(stringResource(Res.string.tracker_unlink)) }

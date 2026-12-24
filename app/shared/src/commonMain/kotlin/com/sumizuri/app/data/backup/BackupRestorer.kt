@@ -174,7 +174,7 @@ class BackupRestorer(
         if (on.isNotEmpty()) shelves.change(listOf(id), on, emptySet())
         // The trackers of the title, where it has no link to them yet.
         for (track in title.trackers) {
-            if (db.trackerLinks().get(id, track.tracker) == null) db.trackerLinks().put(track.linkOf(id, title.kind.code))
+            if (db.trackerLinks().get(id, track.tracker, track.season) == null) db.trackerLinks().put(track.linkOf(id, title.kind.code))
         }
     }
 

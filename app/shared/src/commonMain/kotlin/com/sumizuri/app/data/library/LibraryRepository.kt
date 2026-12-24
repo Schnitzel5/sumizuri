@@ -117,9 +117,17 @@ class LibraryRepository(private val db: AppDatabase, private val scope: Coroutin
         combine(db.titles().observeLibraryOfSources(groups.map { it.sourceId }), look) { rows, on -> rows.map { toTitle(it, null, on) } }
     }
 
+    // A show whose source lists all its seasons as one title has the status of only one of them, so a finished first season says nothing of the season that is airing. Such a show is still asked, unless the person marked it completed.
+    private suspend fun completedTitles(): List<Long> {
+        val completed = db.titles().libraryIdsWithStatus(Status.Completed.code)
+        if (completed.isEmpty()) return completed
+        val shows = db.titles().libraryShowsWithSeasons().toSet()
+        return completed.filter { it !in shows || edits.hasOwnStatus(it) }
+    }
+
     // The titles the person asked to leave out of the check for new chapters: the finished ones, the ones not started, and the ones with chapters still to read.
     suspend fun leftOutOfUpdate(completed: Boolean, notStarted: Boolean, unread: Boolean = false): Set<Long> = buildSet {
-        if (completed) addAll(db.titles().libraryIdsWithStatus(Status.Completed.code))
+        if (completed) addAll(completedTitles())
         if (notStarted) addAll(db.titles().libraryIdsNeverRead())
         if (unread) addAll(counts.withUnread())
     }

@@ -127,7 +127,9 @@ class TitleMigration(
         library.edits.carryOver(titleId, newId, forget = !keepOld)
         // The links to the trackers go along, so the title stays in step with them.
         for (link in db.trackerLinks().ofTitles(listOf(titleId))) {
-            if (db.trackerLinks().get(newId, link.tracker) == null) db.trackerLinks().put(link.copy(titleId = newId))
+            if (db.trackerLinks().get(newId, link.tracker, link.season) == null) {
+                db.trackerLinks().put(link.copy(titleId = newId))
+            }
         }
         // A removed title takes its choices with it, so none are left behind under its id.
         reading.carryOver(titleId, newId, forget = !keepOld)

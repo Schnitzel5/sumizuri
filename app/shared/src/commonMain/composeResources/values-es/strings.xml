@@ -1183,7 +1183,7 @@
     <string name="update_every_days">Cada %1$d días</string>
     <string name="update_every_week">Semanal</string>
     <string name="update_skip_completed">Saltar títulos completados</string>
-    <string name="update_skip_completed_hint">No se revisan los títulos marcados como Completado.</string>
+    <string name="update_skip_completed_hint">No se revisan los títulos marcados como Completado. Los videos cuya fuente reúne varias temporadas sí se revisan.</string>
     <string name="update_skip_not_started">Saltar títulos sin leer</string>
     <string name="update_skip_not_started_hint">No se revisan los títulos sin ningún capítulo leído.</string>
     <string name="update_background">Buscar con la app cerrada</string>
@@ -3043,6 +3043,7 @@
     <string name="tracker_every_hint">Cada cuánto se sincronizan los títulos vinculados con la app abierta.</string>
     <string name="tracker_details_hint">Qué envió y qué recibió cada sincronización</string>
     <string name="tracker_titles_empty">Todavía no hay nada vinculado. Usa «Agregar todos» o abre un título y vincúlalo desde su fila de %1$s.</string>
+    <string name="tracker_whole_show">Toda la serie</string>
     <string name="tracker_track_hint">Toca para buscarlo en %1$s</string>
     <string name="tracker_gone">Quitado en %1$s</string>
     <string name="tracker_gone_hint">Se quitó de tu lista en %1$s. Vuelve a agregarlo con lo que tiene este dispositivo o desvincúlalo.</string>

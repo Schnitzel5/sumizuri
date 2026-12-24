@@ -17,10 +17,12 @@ data class ImportedTrack(
     val status: String = TrackStatus.Planning.code,
     val progress: Int = 0,
     val score: Int = 0,
+    // The season of the show the entry is for, or empty for the title as a whole.
+    val season: String = "",
 )
 
 fun TrackerLinkEntity.carried() =
-    ImportedTrack(tracker, remoteId, remoteName, remoteCover, remoteUrl, remoteTotal, status, progress, score)
+    ImportedTrack(tracker, remoteId, remoteName, remoteCover, remoteUrl, remoteTotal, status, progress, score, season)
 
 // A link put in from a backup or another device. It has agreed on nothing yet, so its first sync joins it to the entry on the tracker by the rules.
 fun ImportedTrack.linkOf(titleId: Long, kind: Int) = TrackerLinkEntity(
@@ -35,11 +37,18 @@ fun ImportedTrack.linkOf(titleId: Long, kind: Int) = TrackerLinkEntity(
     status = status,
     progress = progress,
     score = score,
+    season = season,
 )
 
 // Device sync carries each link as a value under its own name beside the settings, made from the link table and written back to it, so the other devices of the account know which entry a title is without linking it again. The value names only the entry, as the tracker holds the rest.
 object LinkSync {
-    const val Prefix = "trackerlink."
+    private const val Prefix = "trackerlink."
+
+    // The links of single seasons have a name of their own. An older version of the app takes it for a setting and leaves it alone.
+    const val SeasonPrefix = "trackerseason."
+
+    // The tracker, the season and the key of the title a name is for.
+    class LinkName(val tracker: String, val season: String, val titleKey: String)
 
     @Serializable
     private data class Entry(
@@ -52,24 +61,28 @@ object LinkSync {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun key(tracker: String, titleKey: String) = "$Prefix$tracker.$titleKey"
+    fun key(tracker: String, season: String, titleKey: String) =
+        if (season.isEmpty()) "$Prefix$tracker.$titleKey" else "$SeasonPrefix$tracker.$season\n$titleKey"
 
     fun value(track: ImportedTrack): String = json.encodeToString(
         Entry.serializer(),
         Entry(track.remoteId, track.remoteName, track.remoteCover, track.remoteUrl, track.remoteTotal),
     )
 
-    // The tracker and the key of the title a name is for, or null when it is not a link.
-    fun parts(key: String): Pair<String, String>? {
-        if (!key.startsWith(Prefix)) return null
-        val rest = key.removePrefix(Prefix)
+    // What a name is for, or null when it is not a link.
+    fun parts(key: String): LinkName? {
+        val ofSeason = key.startsWith(SeasonPrefix)
+        if (!ofSeason && !key.startsWith(Prefix)) return null
+        val rest = key.removePrefix(if (ofSeason) SeasonPrefix else Prefix)
         val tracker = rest.substringBefore('.', "").takeIf { it.isNotEmpty() } ?: return null
-        return tracker to rest.substringAfter('.')
+        val named = rest.substringAfter('.')
+        if (!ofSeason) return LinkName(tracker, "", named)
+        return LinkName(tracker, named.substringBefore('\n'), named.substringAfter('\n'))
     }
 
     // The link a value stands for, as a new link that has agreed on nothing.
-    fun track(tracker: String, value: String): ImportedTrack? =
+    fun track(tracker: String, value: String, season: String): ImportedTrack? =
         runCatching { json.decodeFromString(Entry.serializer(), value) }.getOrNull()?.let {
-            ImportedTrack(tracker, it.remoteId, it.name, it.cover, it.url, it.total)
+            ImportedTrack(tracker, it.remoteId, it.name, it.cover, it.url, it.total, season = season)
         }
 }

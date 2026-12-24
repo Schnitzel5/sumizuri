@@ -24,7 +24,6 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlin.math.floor
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val Tag = "tracker"
@@ -70,6 +69,8 @@ class TrackerLinker(
     private val onLinked: () -> Unit,
 ) {
     private val lock = Mutex()
+    private val writer = LinkWriter(db)
+    private val seasons = SeasonLinker(db, accounts, settings, apis, writer)
     private val mutable = MutableStateFlow<Map<TrackerId, LinkProgress>>(emptyMap())
     val progress: StateFlow<Map<TrackerId, LinkProgress>> = mutable
 
@@ -122,14 +123,20 @@ class TrackerLinker(
     }
 
     // Links one title to a title of the tracker. An entry the person already has there is taken as the rules say, and a new one starts from how far the title is read here. A title from a search already says whether it is on the list, so the tracker is only asked when it does not.
-    suspend fun link(tracker: TrackerId, titleId: Long, kind: Kind, media: TrackerMedia) {
+    suspend fun link(tracker: TrackerId, titleId: Long, kind: Kind, media: TrackerMedia, season: String = "") {
         val there = if (media.listKnown) {
             media.onList
         } else {
             val account = accounts.signedIn(tracker)
             apis.of(tracker).entries(account, listOf(media.id))[media.id]
         }
-        put(tracker, titleId, kind, media, there, settings.trackerRules())
+        // The same entry picked for another season moves there, so it is never counted for two.
+        for (other in db.trackerLinks().on(titleId, tracker.id)) {
+            if (other.remoteId == media.id && other.season != season) {
+                db.trackerLinks().delete(titleId, tracker.id, other.season)
+            }
+        }
+        writer.put(tracker, titleId, kind, media, there, settings.trackerRules(), season)
         AppLog.info(Tag, "linked a title to ${tracker.id} ${media.id}")
         onLinked()
     }
@@ -142,6 +149,17 @@ class TrackerLinker(
         if (!settings.trackerRules().matchList) return
         if (settings.textNow(MatchedPrefix + tracker.id) != null) return
         runCatching { matchList(tracker) }.onFailure { if (it is CancellationException) throw it }
+    }
+
+    suspend fun leaveSeason(link: TrackerLinkEntity) = seasons.leave(link)
+
+    // Links the other seasons of linked shows once they are watched, when the rules let the app link by itself.
+    suspend fun linkSeasons(tracker: TrackerId) {
+        if (!settings.trackerRules().addNew) return
+        runCatching { lock.withLock { seasons.link(tracker) } }.onFailure {
+            if (it is CancellationException) throw it
+            AppLog.warn(Tag, "could not look for the seasons of shows on ${tracker.id}, ${it.message}")
+        }
     }
 
     // Links the whole library: first to the entries on the list, then each title left by a search on the tracker. A title with no sure match is left for the person.
@@ -166,10 +184,12 @@ class TrackerLinker(
         }
         for (found in cross) {
             if (!taken.add(found.media.id)) continue
-            put(tracker, found.title.id, Kind.fromCode(found.title.kind), found.media, found.entry, rules)
+            val kind = Kind.fromCode(found.title.kind)
+            writer.put(tracker, found.title.id, kind, found.media, found.entry, rules, found.season)
             linked++
         }
         if (cross.isNotEmpty()) left = unlinkedOf(tracker)
+        if (again) seasons.searchAgain(tracker)
         if (!again) {
             val missed = use.missedNow(tracker)
             left = left.filter { it.id !in missed }
@@ -197,7 +217,7 @@ class TrackerLinker(
             for (title in part) {
                 val media = found[title.id] ?: continue
                 if (!taken.add(media.id)) continue
-                put(tracker, title.id, Kind.fromCode(title.kind), media, media.onList, rules)
+                writer.put(tracker, title.id, Kind.fromCode(title.kind), media, media.onList, rules)
                 linked++
             }
         }
@@ -288,7 +308,7 @@ class TrackerLinker(
             val (entry, media) = keys.firstNotNullOfOrNull { byName[kind to it] } ?: continue
             if (!taken.add(media.id)) continue
             done += title.id
-            put(tracker, title.id, Kind.fromCode(title.kind), media, entry, rules)
+            writer.put(tracker, title.id, Kind.fromCode(title.kind), media, entry, rules)
             linked++
         }
         return linked
@@ -335,42 +355,16 @@ class TrackerLinker(
                     ?.let { title.id to it }
             }.toMap()
     }
-
-    private suspend fun put(
-        tracker: TrackerId,
-        titleId: Long,
-        kind: Kind,
-        media: TrackerMedia,
-        there: RemoteEntry?,
-        rules: TrackerRules,
-    ) {
-        val read = db.trackerLinks().readMarkOf(titleId)?.let { floor(it).toInt() } ?: 0
-        val capped = media.total?.takeIf { it > 0 }?.let { read.coerceAtMost(it) } ?: read
-        val base = TrackerLinkEntity(
-            titleId = titleId,
-            tracker = tracker.id,
-            remoteId = media.id,
-            remoteName = media.name,
-            remoteCover = media.cover,
-            remoteUrl = media.url,
-            remoteTotal = media.total,
-            kind = kind.code,
-            status = if (capped > 0) TrackStatus.Current.code else TrackStatus.Planning.code,
-            progress = capped,
-            changedAt = nowMillis(),
-        )
-        db.trackerLinks().put(if (there == null) base else linkToEntry(base, there, capped, rules))
-    }
 }
 
 // The other names of a title as they are compared. Short ones are left out, as many titles share them.
-private fun LibraryTitle.otherKeys(): List<String> =
+internal fun LibraryTitle.otherKeys(): List<String> =
     AltNames.namesIn(altNames).map(::plainName).filter { it.length >= ShortestOther }
 
 private const val ShortestOther = 6
 
 // Curly quotes keep a search of the tracker from finding the title, so they are made straight.
-private fun searchWords(name: String): String = name
+internal fun searchWords(name: String): String = name
     .map { letter ->
         when (letter.code) {
             0x2018, 0x2019 -> Char(0x27)
