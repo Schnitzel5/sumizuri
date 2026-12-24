@@ -1388,10 +1388,10 @@
     <string name="storage_usage">%1$s of %2$s used</string>
     <string name="storage_image_disk_limit">Disk cache limit</string>
     <string name="storage_image_memory_limit">Memory cache limit</string>
-    <string name="storage_keep_covers">Library covers offline</string>
-    <string name="storage_keep_covers_hint">Keeps the covers of your library on the device, so they show without a connection and stay when the image cache is emptied. Covers you have not seen yet are fetched on Wi-Fi.</string>
+    <string name="storage_keep_covers">Library pictures offline</string>
+    <string name="storage_keep_covers_hint">Keeps the covers of your library on the device, and the cast, season and episode pictures of titles you opened. They show without a connection and stay when the image cache is emptied. Covers you have not seen yet are fetched on Wi-Fi.</string>
     <string name="storage_anilist_season_covers">Season posters</string>
-    <string name="storage_anilist_season_covers_hint">Video seasons show their poster from AniList, or from TVmaze for shows AniList does not have, such as live action. Only the names of the show and its seasons are sent. Posters of titles in your library are kept until you clear the image cache.</string>
+    <string name="storage_anilist_season_covers_hint">Video seasons show their poster from AniList, or from TVmaze for shows AniList does not have, such as live action. Only the names of the show and its seasons are sent. Posters of titles in your library are kept on the device.</string>
     <string name="storage_episode_pictures">Episode pictures</string>
     <string name="storage_episode_pictures_hint">Video episodes show a picture from AniList, or from TVmaze, when one is found. Only the names of the show and its seasons are sent.</string>
     <string name="storage_page_memory_limit">Memory limit</string>
@@ -1411,7 +1411,7 @@
     <string name="storage_free">%1$s free on this drive</string>
     <string name="storage_part_downloads">Downloads</string>
     <string name="storage_part_images">Image cache</string>
-    <string name="storage_part_covers">Library covers</string>
+    <string name="storage_part_covers">Library pictures</string>
     <string name="storage_part_reader">Reader memory</string>
     <plurals name="storage_downloads_summary">
         <item quantity="one">%1$s in %2$d title</item>

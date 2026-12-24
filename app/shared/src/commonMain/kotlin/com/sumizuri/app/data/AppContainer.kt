@@ -29,8 +29,10 @@ import com.sumizuri.app.data.library.KeptCovers
 import com.sumizuri.app.data.library.LibraryRepository
 import com.sumizuri.app.data.library.SeasonCovers
 import com.sumizuri.app.data.library.StatisticsRepository
+import com.sumizuri.app.data.library.TitlePictures
 import com.sumizuri.app.data.library.coverFolder
 import com.sumizuri.app.data.library.keptCoverFolder
+import com.sumizuri.app.data.library.titlePictureFolder
 import com.sumizuri.app.data.lists.ListRepository
 import com.sumizuri.app.data.migration.MigrationPrefsRepository
 import com.sumizuri.app.data.migration.MigrationSession
@@ -89,6 +91,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import okio.FileSystem
 import okio.Path.Companion.toPath
@@ -119,6 +122,10 @@ class AppContainer(
     // The covers of the library, kept so they show with no connection.
     val keptCovers = KeptCovers(keptCoverFolder(databasePath))
     val settings = SettingsRepository(database, shared)
+
+    // The other pictures of the title pages, such as of the cast and the episodes, kept for the same reason.
+    val titlePictures =
+        TitlePictures(titlePictureFolder(databasePath)) { settings.flag(SettingKey.KeepCovers, true).first() }
 
     // The covers of the seasons of anime from AniList, kept beside the cache of pictures.
     val episodeStills = EpisodeStills()

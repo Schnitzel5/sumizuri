@@ -23,7 +23,7 @@ fun coverImageLoader(
     images: ImageHost,
     diskMegabytes: Int = 256,
     memoryPercent: Int = 15,
-    kept: KeptCovers? = null,
+    kept: List<KeptCovers> = emptyList(),
 ): ImageLoader = ImageLoader
     .Builder(context)
     .components {

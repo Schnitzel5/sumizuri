@@ -16,6 +16,7 @@ import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -36,7 +37,8 @@ private const val Alike = 0.75
 private val EpisodeNumber = Regex("(?i)\\bep(?:isode)?\\.?\\s*(\\d+(?:\\.\\d+)?)")
 
 // A picture of one episode, with its number and its name as the site gives them, so it can be matched to an episode by name where the numbers of the site run on across seasons. Own season is for a number counted inside its season, as TVmaze counts them.
-class EpisodeStill(val number: Double?, val name: String?, val url: String, val ownSeason: Boolean = false)
+@Serializable
+data class EpisodeStill(val number: Double?, val name: String?, val url: String, val ownSeason: Boolean = false)
 
 // The pictures of the episodes of an anime or a show, for cards that look different from one another. AniList is asked by the name of each season, as it lists the thumbnail of every episode of many anime, and TVmaze by the number of each season still without them, as it has stills of shows of every kind. Nothing here comes from the sources.
 class EpisodeStills {

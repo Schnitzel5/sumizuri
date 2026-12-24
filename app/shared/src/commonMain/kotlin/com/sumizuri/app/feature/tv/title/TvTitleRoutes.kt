@@ -35,6 +35,7 @@ internal fun TvTitleRoute(titleId: Long, onPlay: (Long) -> Unit) {
             container.seasonCovers,
             container.settings,
             container.altNames,
+            container.titlePictures,
         )
     }
     val state by model.state.collectAsStateWithLifecycle()

@@ -58,12 +58,14 @@ class GuardedImageFetcher(
     private val loader: ImageLoader,
     // The usual way again, past the disk cache, for a picture that came cut short.
     private val fresh: () -> Fetcher?,
-    private val kept: KeptCovers?,
+    private val kept: List<KeptCovers>,
 ) : Fetcher {
     override suspend fun fetch(): FetchResult? {
-        // A cover of the library is on the device already, and asks for no connection.
+        // A picture of the library is on the device already, and asks for no connection.
         if (options.diskCachePolicy.readEnabled) {
-            kept?.find(url)?.let { return SourceFetchResult(ImageSource(it, FileSystem.SYSTEM), null, DataSource.DISK) }
+            kept.firstNotNullOfOrNull { it.find(url) }?.let {
+                return SourceFetchResult(ImageSource(it, FileSystem.SYSTEM), null, DataSource.DISK)
+            }
         }
         if (FailedPictures.recently(url)) throw ImageException("failed a moment ago, ${url.substringBefore('?')}")
         try {
@@ -153,7 +155,7 @@ class GuardedImageFetcher(
     class Factory(
         private val images: ImageHost,
         private val plain: Fetcher.Factory<Uri>,
-        private val kept: KeptCovers? = null,
+        private val kept: List<KeptCovers> = emptyList(),
     ) : Fetcher.Factory<Uri> {
         override fun create(data: Uri, options: Options, imageLoader: ImageLoader): Fetcher? {
             if (data.scheme != "http" && data.scheme != "https") return null

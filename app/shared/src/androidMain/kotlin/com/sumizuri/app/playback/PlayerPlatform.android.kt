@@ -8,6 +8,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import com.sumizuri.app.HoldsScreen
 import com.sumizuri.app.activity
 import com.sumizuri.app.ui.kit.page.FullScreenBars
 
@@ -27,22 +28,19 @@ actual fun PlayerWindow() {
     val view = LocalView.current
     FullScreenBars(hide = true)
     DisposableEffect(view) {
-        val activity = view.context.activity()
-        val window = activity?.window
-        val before = activity?.requestedOrientation
+        val window = view.context.activity()?.window
         val turnBefore = window?.attributes?.rotationAnimation
         // The screen fades into its new side instead of spinning.
         window?.let { it.attributes = it.attributes.apply { rotationAnimation = ROTATION_ANIMATION_CROSSFADE } }
-        // The video fills a screen turned sideways.
-        activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         onDispose {
-            before?.let { activity.requestedOrientation = it }
             if (window != null && turnBefore != null) {
                 val back = Runnable { window.attributes = window.attributes.apply { rotationAnimation = turnBefore } }
                 window.decorView.postDelayed(back, TurnBackMs)
             }
         }
     }
+    // The video fills a screen turned sideways.
+    HoldsScreen(view, ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
 }
 
 @Composable

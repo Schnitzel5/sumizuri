@@ -41,6 +41,8 @@ internal fun rememberStorageCounts(round: Int, diskMb: Int): StorageCounts {
         round,
         database,
     ) { value = withContext(Dispatchers.IO) { freeBytes(database) } }
-    val covers by produceState(0L, round) { value = withContext(Dispatchers.IO) { container.keptCovers.bytes() } }
+    val covers by produceState(0L, round) {
+        value = withContext(Dispatchers.IO) { container.keptCovers.bytes() + container.titlePictures.kept.bytes() }
+    }
     return StorageCounts(images, data, saved, downloads, pages, free, covers)
 }

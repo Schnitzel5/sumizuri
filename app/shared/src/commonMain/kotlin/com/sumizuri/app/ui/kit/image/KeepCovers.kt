@@ -10,6 +10,7 @@ import com.sumizuri.app.data.db.title.CoverRow
 import com.sumizuri.app.data.download.hasConnection
 import com.sumizuri.app.data.download.onUnmeteredNetwork
 import com.sumizuri.app.data.library.KeptCovers
+import com.sumizuri.app.data.library.TitleNote
 import com.sumizuri.app.data.net.SiteKinds
 import com.sumizuri.app.data.settings.SettingKey
 import kotlinx.coroutines.CancellationException
@@ -33,7 +34,7 @@ private const val BackLookMs = 5_000L
 private const val FetchMost = 300
 private const val FetchGapMs = 250L
 
-// Keeps the covers of the library beside it while the app is open. A cover that was seen is copied from the cache, and on a connection that is not metered the ones never seen are fetched too.
+// Keeps the covers of the library and the pictures of its title pages beside it while the app is open. A cover that was seen is copied from the cache, and on a connection that is not metered the ones never seen are fetched too.
 internal suspend fun keepLibraryCovers(container: AppContainer, context: PlatformContext, loader: ImageLoader) {
     val covers = container.database.titles().observeLibraryCovers()
     combine(covers, container.settings.flag(SettingKey.KeepCovers, true), ::Pair)
@@ -43,7 +44,12 @@ internal suspend fun keepLibraryCovers(container: AppContainer, context: Platfor
             withContext(Dispatchers.IO) {
                 while (true) {
                     try {
-                        if (on) keepRound(container, context, loader, rows) else container.keptCovers.clear()
+                        if (on) {
+                            keepRound(container, context, loader, rows)
+                        } else {
+                            container.keptCovers.clear()
+                            container.titlePictures.clear()
+                        }
                     } catch (error: CancellationException) {
                         throw error
                     } catch (error: Exception) {
@@ -60,23 +66,48 @@ internal suspend fun keepLibraryCovers(container: AppContainer, context: Platfor
         }
 }
 
+// A picture to keep, and whether it is worth asking for when it was never seen.
+private class Wanted(val url: String, val sourceId: String?, val ask: Boolean = true)
+
 private suspend fun keepRound(
     container: AppContainer,
     context: PlatformContext,
     loader: ImageLoader,
     rows: List<CoverRow>,
 ) {
-    val kept = container.keptCovers
-    kept.trimTo(rows.map { it.coverUrl })
+    val covers = rows.map { Wanted(it.coverUrl, it.sourceId) }
+    val asked = keepAll(container, context, loader, container.keptCovers, covers, FetchMost)
+    val notes = container.titlePictures.ofLibrary(container.database.titles().libraryIds())
+    val pictures = notes.flatMap(::picturesOf)
+    keepAll(container, context, loader, container.titlePictures.kept, pictures, FetchMost - asked)
+}
+
+// The people and the seasons are few, so those not seen yet are asked for too. A show may have hundreds of episodes, and of those only the ones that were on the screen are kept.
+private fun picturesOf(note: TitleNote): List<Wanted> {
+    val few = note.people + note.seasons.values
+    val many = note.episodes.values.map { it.url } + note.others
+    return few.map { Wanted(it, note.sourceId) } + many.map { Wanted(it, note.sourceId, ask = false) }
+}
+
+// Keeps what is wanted and lets go of the rest. Gives how many had to be asked for.
+private suspend fun keepAll(
+    container: AppContainer,
+    context: PlatformContext,
+    loader: ImageLoader,
+    kept: KeptCovers,
+    wanted: List<Wanted>,
+    most: Int,
+): Int {
+    kept.trimTo(wanted.map { it.url })
     var fetched = 0
     var added = 0
-    for (row in rows.distinctBy { it.coverUrl }) {
-        val url = row.coverUrl
+    for (row in wanted.distinctBy { it.url }) {
+        val url = row.url
         if (kept.find(url) != null) continue
         if (added % 50 == 0 && kept.isFull()) break
         if (!loader.copyTo(kept, url)) {
             // A site behind a bot check is left alone here, since each cover would open the hidden browser.
-            val may = fetched < FetchMost && hasConnection() && onUnmeteredNetwork()
+            val may = row.ask && fetched < most && hasConnection() && onUnmeteredNetwork()
             if (!may || container.manager.images.isGuarded(url)) continue
             fetched++
             delay(FetchGapMs.milliseconds)
@@ -92,7 +123,8 @@ private suspend fun keepRound(
         }
         added++
     }
-    if (added > 0) AppLog.info("covers", "kept $added covers of the library, $fetched of them asked for")
+    if (added > 0) AppLog.info("covers", "kept $added pictures of the library, $fetched of them asked for")
+    return fetched
 }
 
 private fun ImageLoader.copyTo(kept: KeptCovers, url: String): Boolean =

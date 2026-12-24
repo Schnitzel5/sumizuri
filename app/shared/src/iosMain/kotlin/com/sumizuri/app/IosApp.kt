@@ -78,7 +78,7 @@ object IosApp {
             UIInterfaceOrientationMaskAllButUpsideDown
         }
 
-    // The sides the screen may take now, which the delegate of the app answers iOS with. A video that holds the screen on its side narrows them.
+    // The sides the screen may take now, which the delegate of the app answers iOS with. ScreenTurn narrows them for the reader and the player.
     var screenSides: ULong = freeSides
 
     val profiles: ProfileHost by lazy {

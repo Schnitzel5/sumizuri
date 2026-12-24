@@ -8,6 +8,7 @@ import com.sumizuri.app.data.download.Downloader
 import com.sumizuri.app.data.library.AltNameLookup
 import com.sumizuri.app.data.library.LibraryRepository
 import com.sumizuri.app.data.library.SeasonCovers
+import com.sumizuri.app.data.library.TitlePictures
 import com.sumizuri.app.data.model.ChapterFilter
 import com.sumizuri.app.data.model.ChapterSort
 import com.sumizuri.app.data.model.Facet
@@ -69,6 +70,7 @@ class TitleViewModel(
     private val covers: SeasonCovers,
     private val settings: SettingsRepository,
     private val altNames: AltNameLookup,
+    private val pictures: TitlePictures,
 ) : ViewModel() {
     private val loading = MutableStateFlow(true)
     private val error = MutableStateFlow<SourceError?>(null)
@@ -181,8 +183,21 @@ class TitleViewModel(
                     seasonArt.value = emptyMap()
                     return@collectLatest
                 }
-                seasonArt.value = covers.posters(wanted.show, wanted.names, wanted.numbers, keep = wanted.keep)
+                // What was found before shows at once, and stays when there is no connection to look again.
+                val before = if (wanted.keep) pictures.of(titleId).seasons else emptyMap()
+                seasonArt.value = before
+                val found = covers.posters(wanted.show, wanted.names, wanted.numbers, keep = wanted.keep)
+                seasonArt.value = before + found
+                if (wanted.keep && found.isNotEmpty()) pictures.note(titleId) { it.copy(seasons = before + found) }
             }
+        }
+        viewModelScope.launch {
+            pictures.follow(
+                titleId,
+                library.title(titleId),
+                listId.flatMapLatest(library::chapters),
+                library.edits.observeCast(titleId),
+            )
         }
         viewModelScope.launch { look.update { it.copy(focus = focus.get(titleId)) } }
         // A title opened for the first time looks for its other names on AniList, when the person allows it.

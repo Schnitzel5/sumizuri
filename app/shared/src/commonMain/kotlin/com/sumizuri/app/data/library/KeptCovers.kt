@@ -10,7 +10,11 @@ import okio.use
 private const val MostBytes = 512L * 1024 * 1024
 
 // The covers of the library, kept beside the library itself. The cache of pictures may be emptied by the system or by a cleaner at any time, and these stay, so the library has its covers with no connection.
-class KeptCovers(private val folder: Path, private val fs: FileSystem = FileSystem.SYSTEM) {
+class KeptCovers(
+    private val folder: Path,
+    private val fs: FileSystem = FileSystem.SYSTEM,
+    private val most: Long = MostBytes,
+) {
     // The file of the cover at this address, or null when it is not kept.
     fun find(url: String): Path? = fileOf(url).takeIf { fs.exists(it) }
 
@@ -33,7 +37,7 @@ class KeptCovers(private val folder: Path, private val fs: FileSystem = FileSyst
 
     fun bytes(): Long = fs.listOrNull(folder).orEmpty().sumOf { fs.metadataOrNull(it)?.size ?: 0L }
 
-    fun isFull(): Boolean = bytes() >= MostBytes
+    fun isFull(): Boolean = bytes() >= most
 
     fun clear() = trimTo(emptyList())
 

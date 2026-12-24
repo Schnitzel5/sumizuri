@@ -1,6 +1,7 @@
 package com.sumizuri.app.feature.title.chapter
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -32,7 +33,18 @@ internal fun rememberEpisodeArt(state: TitleState): Map<String, EpisodeStill> {
     val found by produceState(emptyMap<String, List<EpisodeStill>>(), name, seasons) {
         value = name?.let { lookUpStills(container.episodeStills, it, seasons) }.orEmpty()
     }
-    return remember(state.chapters, found) { episodeArtOf(state.chapters, found) }
+    val art = remember(state.chapters, found) { episodeArtOf(state.chapters, found) }
+    // A title in the library shows what was found for it before at once, also with no connection.
+    val savedId = title?.takeIf { name != null && it.inLibrary && !state.preview }?.id
+    val before by produceState(emptyMap<String, EpisodeStill>(), savedId) {
+        value = savedId?.let { container.titlePictures.of(it).episodes }.orEmpty()
+    }
+    LaunchedEffect(savedId, art) {
+        if (savedId != null && art.isNotEmpty()) {
+            container.titlePictures.note(savedId) { it.copy(episodes = it.episodes + art) }
+        }
+    }
+    return remember(before, art) { if (before.isEmpty()) art else before + art }
 }
 
 // With seasons, the show is named without a season of its own at the end, so each season is looked up by its own name.
