@@ -9,6 +9,8 @@ import com.sumizuri.app.data.language.Phrase
 import com.sumizuri.app.data.language.PluralForm
 import com.sumizuri.app.data.language.fillPlaces
 import com.sumizuri.app.data.language.pluralFormOf
+import com.sumizuri.app.navigation.LocalTabShown
+import com.sumizuri.app.navigation.LocalTabsCovered
 import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getPluralString as builtInPlural
@@ -17,8 +19,15 @@ import org.jetbrains.compose.resources.pluralStringResource as builtInPluralReso
 import org.jetbrains.compose.resources.stringResource as builtInResource
 
 // The words that lie over the ones the app was built with: those of a downloaded language, and the ones a translator is trying out.
-class WordLayer(val code: String, private val words: Map<String, Phrase>) {
+class WordLayer(
+    val code: String,
+    private val words: Map<String, Phrase>,
+    // Takes the key of every text in sight that is read, while somebody looks for the lines of a page.
+    internal val seen: MutableSet<String>? = null,
+) {
     fun text(key: String): String? = (words[key] as? Phrase.Plain)?.text
+
+    internal fun heard(seen: MutableSet<String>): WordLayer = WordLayer(code, words, seen)
 
     fun counted(key: String, count: Int): String? {
         val forms = (words[key] as? Phrase.Counted)?.forms ?: return null
@@ -32,18 +41,27 @@ object Words {
         internal set
 }
 
+// The words for a text on screen. Tabs that are kept out of sight and what lies under a page are not told as seen.
+@Composable
+private fun layerFor(key: String): WordLayer? {
+    val layer = Words.layer
+    if (layer?.seen != null && LocalTabShown.current && !LocalTabsCovered.current) layer.seen += key
+    return layer
+}
+
 // The texts of the app are read through these and never straight from the library, so a downloaded language reaches every screen.
 
 @Composable
-fun stringResource(resource: StringResource): String = Words.layer?.text(resource.key) ?: builtInResource(resource)
+fun stringResource(resource: StringResource): String =
+    layerFor(resource.key)?.text(resource.key) ?: builtInResource(resource)
 
 @Composable
 fun stringResource(resource: StringResource, vararg values: Any): String =
-    Words.layer?.text(resource.key)?.let { fillPlaces(it, values) } ?: builtInResource(resource, *values)
+    layerFor(resource.key)?.text(resource.key)?.let { fillPlaces(it, values) } ?: builtInResource(resource, *values)
 
 @Composable
 fun pluralStringResource(resource: PluralStringResource, count: Int, vararg values: Any): String =
-    Words.layer?.counted(resource.key, count)?.let { fillPlaces(it, values) }
+    layerFor(resource.key)?.counted(resource.key, count)?.let { fillPlaces(it, values) }
         ?: builtInPluralResource(resource, count, *values)
 
 suspend fun getString(resource: StringResource): String {

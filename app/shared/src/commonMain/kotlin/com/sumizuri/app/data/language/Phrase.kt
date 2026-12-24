@@ -60,6 +60,11 @@ fun faultOf(english: Phrase, translated: Phrase): PhraseFault? {
     return null
 }
 
+// Whether a line from a file can take the place of a translation: it counts the way the English does, says something and has nothing wrong.
+fun fits(english: Phrase, translated: Phrase): Boolean =
+    (english is Phrase.Counted) == (translated is Phrase.Counted) && !translated.blank &&
+        faultOf(english, translated) == null
+
 // A short mark of an English line, kept with its translation, so a line whose English changed later can be found.
 fun fingerprint(phrase: Phrase): String {
     val whole = when (phrase) {

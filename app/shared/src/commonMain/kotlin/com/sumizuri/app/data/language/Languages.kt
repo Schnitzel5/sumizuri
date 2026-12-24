@@ -8,7 +8,6 @@ import com.sumizuri.app.ui.language.TranslatedLanguages
 import com.sumizuri.app.ui.language.WordLayer
 import com.sumizuri.app.ui.language.Words
 import com.sumizuri.app.ui.language.applyAppLanguage
-import dev.whyoleg.cryptography.random.CryptographyRandom
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -65,14 +64,13 @@ data class LanguageBook(
     val auto: Boolean = true,
     // Whether the lines a person translated show in the app before they are part of it.
     val tryOut: Boolean = false,
+    // The language the button on every page opens the lines of that page in, or null while there is no such button.
+    val pick: String? = null,
     // The languages a person has lines of their own in, by code and name.
     val drafts: Map<String, String> = emptyMap(),
     // How many of those lines somebody else changed as well, by language, and what an update does with them.
     val clashes: Map<String, Int> = emptyMap(),
     val onClash: ClashChoice = ClashChoice.Ask,
-    // A made up name of this device for the translation service, so sending again changes the same lines, and the name the person signs with.
-    val sender: String = "",
-    val by: String = "",
 ) {
     fun savedIn(code: String): SavedLanguage? = saved.firstOrNull { it.code == code }
 
@@ -223,20 +221,11 @@ object Languages {
     // The language the translate page opens with next, when another page asked for one.
     var openNext: String? = null
 
+    suspend fun setPick(code: String?) = change { it.copy(pick = code) }
+
     suspend fun setTryOut(on: Boolean) {
         change { it.copy(tryOut = on) }
         reload()
-    }
-
-    // The name of this device for the service, made the first time lines are sent.
-    suspend fun sender(by: String): String {
-        change {
-            it.copy(
-                sender = it.sender.ifEmpty { CryptographyRandom.nextBytes(16).toHexString() },
-                by = by.trim(),
-            )
-        }
-        return mutable.value.sender
     }
 
     // Reads the list of the languages again. False when it could not be reached.

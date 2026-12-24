@@ -1,5 +1,6 @@
 package com.sumizuri.app.data.language
 
+import com.sumizuri.app.data.json.flag
 import com.sumizuri.app.data.json.int
 import com.sumizuri.app.data.json.list
 import com.sumizuri.app.data.json.long
@@ -18,6 +19,8 @@ data class LanguageFile(
     val name: String,
     val words: Map<String, Phrase>,
     val from: Map<String, String> = emptyMap(),
+    // Set for a file of missing lines, whose lines are in English until somebody writes over them.
+    val unwritten: Boolean = false,
 )
 
 // A language as the list of the translations names it: how many lines it has and the hash that changes with its file.
@@ -79,6 +82,7 @@ fun readLanguageFile(text: String): LanguageFile? = runCatching {
         whole.textOrNull("name")?.ifBlank { null } ?: code,
         phrasesOf(whole["words"]),
         marksOf(whole["from"]),
+        unwritten = whole.flag("unwritten"),
     )
 }.getOrNull()
 

@@ -4133,12 +4133,10 @@
     <string name="words_not_yet">Not translated yet</string>
     <string name="words_mark_mine">Yours</string>
     <string name="words_mark_changed">English changed</string>
-    <string name="words_mark_waiting">Waiting for review</string>
     <string name="words_line">Translate a line</string>
     <string name="words_english">English</string>
     <string name="words_changed_note">The English changed after this line was translated. Check that it still says the same.</string>
     <string name="words_clash_note">Somebody else changed this line since you wrote yours. It now says: %1$s</string>
-    <string name="words_waiting_note">Somebody already sent this line, and it waits for review: %1$s</string>
     <string name="words_form_count">For a count like %1$s</string>
     <string name="words_form_other">For every other count</string>
     <string name="words_places">Tap to add a value the app fills in</string>
@@ -4151,18 +4149,18 @@
     <string name="words_drop">Remove mine</string>
     <string name="words_send">Send</string>
     <string name="words_send_title">Send your lines</string>
-    <string name="words_send_about">Your lines are looked at before they become part of the app. They are public once you send them.</string>
-    <string name="words_send_name">Your name</string>
-    <string name="words_send_name_hint">Leave it empty to stay unnamed</string>
-    <string name="words_send_note">Note</string>
-    <string name="words_send_note_hint">Anything the reviewer should know</string>
-    <string name="words_send_busy">Sending</string>
+    <string name="words_send_about">GitHub opens with your lines filled in, and they become a pull request. They are public, and reach the app once they are accepted.</string>
+    <string name="words_send_account">You need a GitHub account. Without one, save your lines as a file and share it on our Discord.</string>
+    <string name="words_send_github">Continue on GitHub</string>
+    <string name="words_send_submit">Press the button at the bottom of the page that opened to hand them in.</string>
+    <string name="words_send_paste">There are too many lines for a link, so they go by paste. The button copies them and opens GitHub. Paste them into the first box, then press the button at the bottom of the page.</string>
+    <string name="words_send_pastes">There are too many lines for one page, so they go in %1$d parts. Each button copies a part and opens GitHub. Paste it into the first box, press the button at the bottom of the page, then come back for the next. All parts end up together.</string>
+    <string name="words_send_copy">Copy and open GitHub</string>
+    <string name="words_send_part">Copy part %1$d, %2$d lines</string>
+    <string name="words_send_part_again">Part %1$d again</string>
+    <string name="words_send_after">Your lines stay here until they are part of the language.</string>
+    <string name="words_send_again">Open it again</string>
     <string name="words_send_stale">Get the newest words first. There is no connection to them now.</string>
-    <string name="words_send_failed">The lines could not be sent. They are still here, so you can try again later.</string>
-    <string name="words_send_many">Too many lines were sent just now. Try again in a while.</string>
-    <string name="words_send_refused">The lines were not taken: %1$s</string>
-    <string name="words_sent">Thank you. Your lines wait for review.</string>
-    <string name="words_sent_open">See them</string>
     <string name="words_filter_clash">To decide %1$d</string>
     <string name="words_side_new">In the update</string>
     <string name="words_keep">Keep mine</string>
@@ -4176,7 +4174,50 @@
     <string name="words_clash_mine">Keep mine</string>
     <string name="words_clash_new">Use the new one</string>
     <string name="words_file">Save as a file</string>
-    <string name="words_file_about">This version of the app can not send lines yet. Save them as a file and share it on our Discord or GitHub.</string>
+    <string name="words_filter_page">That page %1$d</string>
+    <string name="words_filter_look">Worth a look %1$d</string>
+    <string name="words_hint_same">Still the same as the English.</string>
+    <string name="words_hint_uneven">The same English is translated differently in another place.</string>
+    <string name="words_hint_ending">The mark at the end is not like the English.</string>
+    <string name="words_hint_spaces">Has a space too many.</string>
+    <string name="words_hint_long">Much longer than the English, so it may be cut off.</string>
+    <string name="words_order_parts">By part</string>
+    <string name="words_order_letters">A to Z</string>
+    <string name="words_order_short">Short first</string>
+    <string name="words_order_long">Long first</string>
+    <string name="words_part">Part of the app</string>
+    <string name="words_part_titles">Titles and chapters</string>
+    <string name="words_part_moving">Backups and moving</string>
+    <string name="words_part_keys">Keys and gestures</string>
+    <string name="words_part_extensions">Extensions and their editor</string>
+    <string name="words_part_tv">TV</string>
+    <string name="words_part_setup">First steps</string>
+    <string name="words_part_system">Settings and the app itself</string>
+    <string name="words_part_shared">Short words used everywhere</string>
+    <string name="words_find_title">Find and replace</string>
+    <string name="words_find">Word to find</string>
+    <string name="words_replace_with">Replace it with</string>
+    <string name="words_find_whole">Whole words</string>
+    <string name="words_find_case">Same capital letters</string>
+    <string name="words_replace_all">Replace all</string>
+    <string name="words_import">Import a file</string>
+    <string name="words_export">Export as a file</string>
+    <string name="words_export_mine">My lines</string>
+    <string name="words_export_missing">Missing lines, in English</string>
+    <string name="words_export_all">Everything translated</string>
+    <string name="words_opened_not">This is not a file with translated lines.</string>
+    <string name="words_pick">Translate this page</string>
+    <string name="words_pick_switch">Translate from any page</string>
+    <string name="words_pick_hint">A button over the app opens the lines of the page you are on</string>
+    <string name="words_place">Line %1$d of %2$d</string>
+    <string name="words_copy_english">Start from the English</string>
+    <string name="words_ask_google">Ask Google Translate</string>
+    <string name="words_ask_note">From Google Translate. Read it before you use it.</string>
+    <string name="words_ask_failed">Google Translate did not answer.</string>
+    <string name="words_help_terms">How the app says it</string>
+    <string name="words_help_similar">Lines like this one</string>
+    <string name="words_help_other">In other languages</string>
+    <string name="words_looks_like">Looks like: %1$s</string>
     <plurals name="words_mine_count">
         <item quantity="one">%1$d line of yours</item>
         <item quantity="other">%1$d lines of yours</item>
@@ -4192,5 +4233,29 @@
     <plurals name="words_replaced">
         <item quantity="one">%1$d line of yours was replaced</item>
         <item quantity="other">%1$d lines of yours were replaced</item>
+    </plurals>
+    <plurals name="words_changed_many">
+        <item quantity="one">%1$d line was changed</item>
+        <item quantity="other">%1$d lines were changed</item>
+    </plurals>
+    <plurals name="words_found">
+        <item quantity="one">%1$d line would change</item>
+        <item quantity="other">%1$d lines would change</item>
+    </plurals>
+    <plurals name="words_replace_skipped">
+        <item quantity="one">%1$d line stays as it is, as the change would break it.</item>
+        <item quantity="other">%1$d lines stay as they are, as the change would break them.</item>
+    </plurals>
+    <plurals name="words_opened">
+        <item quantity="one">%1$d line was added to yours.</item>
+        <item quantity="other">%1$d lines were added to yours.</item>
+    </plurals>
+    <plurals name="words_opened_kept">
+        <item quantity="one">%1$d line you had already stays as you wrote it.</item>
+        <item quantity="other">%1$d lines you had already stay as you wrote them.</item>
+    </plurals>
+    <plurals name="words_opened_wrong">
+        <item quantity="one">%1$d line was left out, as it does not fit the app.</item>
+        <item quantity="other">%1$d lines were left out, as they do not fit the app.</item>
     </plurals>
 </resources>

@@ -6,7 +6,7 @@ Thank you for wanting to help. This page says how to report a bug, translate the
 
 - **Report a bug.** Open an [issue](https://github.com/Sumizuri/sumizuri/issues). Say what you did, what you expected, and what happened. Add your app version, your device or system, and a screenshot if it helps. The logs in Settings, Diagnostics also help a lot.
 - **Ask for a feature.** Open an issue and say what you want to do and why. A small idea is fine.
-- **Translate the app.** Open Settings, Layout, Language in the app, then **Translate the app**. Your lines go to [Sumizuri/translations](https://github.com/Sumizuri/translations) for review. You do not need git or an account for this. Please do not change the translated `values-*` files by hand, since they are filled from there.
+- **Translate the app.** Open Settings, Layout, Language in the app, then **Translate the app**. Your lines go to [Sumizuri/translations](https://github.com/Sumizuri/translations) for review. You do not need git for this. Please do not change the translated `values-*` files by hand, since they are filled from there.
 - **Send code.** Read the rest of this page first.
 - **Ask a question.** Join the [Discord](https://discord.gg/JZaqv5VFj7).
 
