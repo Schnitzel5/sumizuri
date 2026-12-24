@@ -72,13 +72,14 @@ import com.sumizuri.app.shared.resources.network_traffic_other_hint
 import com.sumizuri.app.shared.resources.settings_network
 import com.sumizuri.app.shared.resources.settings_network_hint
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
-import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.input.MenuButton
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
+import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.kit.setting.settingPlate
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import kotlin.random.Random
@@ -128,7 +129,7 @@ private fun StatusCard(setting: NetworkSetting) {
         ways.size == 1 -> stringResource(Res.string.network_status_through, ways.first().orEmpty())
         else -> stringResource(Res.string.network_status_mixed)
     }
-    AppCard(Modifier.fillMaxWidth()) {
+    Box(Modifier.fillMaxWidth().settingPlate()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SettingIcon(Icons.Outlined.Lan)
@@ -196,29 +197,24 @@ private fun RoutesSection(setting: NetworkSetting) {
     val label: @Composable (String) -> String = { id -> setting.connection(id)?.name ?: straight }
     SettingsSection(Res.string.network_routes_title, Res.string.network_routes_hint) {
         for (traffic in Traffic.entries) {
-            row {
-                SettingRow(
+            padded {
+                val hint = if (traffic == Traffic.Other) stringResource(Res.string.network_traffic_other_hint) else null
+                ChoiceSetting(
                     trafficName(traffic),
-                    subtitle = if (traffic ==
-                        Traffic.Other
-                    ) {
-                        stringResource(Res.string.network_traffic_other_hint)
+                    options,
+                    setting.routes[traffic].orEmpty(),
+                    label,
+                    hint = hint,
+                    icon = trafficIcon(traffic),
+                ) { picked ->
+                    val routes = if (picked.isEmpty()) {
+                        setting.routes - traffic
                     } else {
-                        null
-                    },
-                    leading = { SettingIcon(trafficIcon(traffic)) },
-                    trailing = {
-                        MenuButton(options, setting.routes[traffic].orEmpty(), label) { picked ->
-                            val routes = if (picked.isEmpty()) {
-                                setting.routes - traffic
-                            } else {
-                                setting.routes +
-                                    (traffic to picked)
-                            }
-                            Network.save(setting.copy(routes = routes))
-                        }
-                    },
-                )
+                        setting.routes +
+                            (traffic to picked)
+                    }
+                    Network.save(setting.copy(routes = routes))
+                }
             }
         }
         for ((sourceId, way) in setting.sourceRoutes) {

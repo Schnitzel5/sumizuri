@@ -46,7 +46,7 @@ internal fun TapZonesPage(
     val sizes = controls.geometryOf(layout)
     val enabled = controls.tapZonesOn(layout)
     ControlsFrame(ControlsPage.TapZones, onBack) {
-        PartTabs(TapLayout.entries, layout, { stringResource(it.label) }, accent = true) { layout = it }
+        PartTabs(TapLayout.entries, layout, { stringResource(it.label) }) { layout = it }
         SettingsSection {
             padded {
                 SwitchSetting(

@@ -1,11 +1,16 @@
 package com.sumizuri.app.ui.kit.setting
+
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,6 +18,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
@@ -20,9 +27,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
-import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.card.Hairline
 import com.sumizuri.app.ui.kit.card.ListChevron
+import com.sumizuri.app.ui.kit.card.darkPage
+import com.sumizuri.app.ui.kit.card.softCard
+import com.sumizuri.app.ui.kit.glass.glassOn
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.theme.LocalCompactLists
 import org.jetbrains.compose.resources.StringResource
@@ -44,15 +53,9 @@ fun SettingRow(
     Row(
         modifier
             .fillMaxWidth()
-            .then(
-                if (onClick !=
-                    null
-                ) {
-                    Modifier.clickable(onClick = onClick)
-                } else {
-                    Modifier
-                },
-            ).padding(horizontal = 14.dp, vertical = if (tight) 6.dp else 10.dp),
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .heightIn(min = if (tight) 44.dp else 54.dp)
+            .padding(horizontal = 14.dp, vertical = if (tight) 6.dp else 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -65,17 +68,7 @@ fun SettingRow(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (subtitle !=
-                null
-            ) {
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.outline,
-                    maxLines = subtitleLines,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            if (subtitle != null) SettingHint(subtitle, lines = subtitleLines)
         }
         trailing?.invoke()
     }
@@ -123,7 +116,7 @@ private fun PaddedRow(content: @Composable () -> Unit) {
     }
 }
 
-// A group of settings of a page: a heading, the rows together in one card with a thin line between them, and under it an optional line that explains the group.
+// A group of settings of a page: a heading, its rows close together, and under them an optional line that explains the group.
 @Composable
 fun SettingsSection(title: StringResource?, hint: StringResource? = null, build: SettingsRows.() -> Unit) {
     SettingsSection(title?.let { stringResource(it) }, hint?.let { stringResource(it) }, build)
@@ -141,29 +134,51 @@ fun SettingsSection(title: String?, hint: String? = null, build: SettingsRows.()
     val rows = SettingsRows().apply(build)
     Column(Modifier.entrance()) {
         if (title != null) SettingsHeading(title)
-        AppCard {
-            CompositionLocalProvider(LocalSettingRoom provides true) {
-                Column {
-                    rows.items.forEachIndexed { index, row ->
-                        if (index >
-                            0
-                        ) {
-                            Hairline(Modifier.padding(horizontal = 14.dp))
-                        }
-                        row()
-                    }
-                }
+        SettingsGroup(rows)
+        if (hint != null) SettingHint(hint, Modifier.padding(start = 14.dp, top = 8.dp, end = 14.dp))
+    }
+}
+
+// The gap between the rows of a group and the small corners they have toward each other.
+private val RowGap = 2.dp
+private val InnerCorner = CornerSize(4.dp)
+
+// The fill of the plates: a light wash without a color of its own, so a plate stays as clear over the waves of the page as over its plain part.
+@Composable
+private fun plateFill(): Color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (darkPage()) 0.075f else 0.05f)
+
+// A plate for something of a settings page that is not a row, such as a sum at its top, so it looks like the rows under it.
+@Composable
+internal fun Modifier.settingPlate(): Modifier {
+    val shape = MaterialTheme.shapes.medium
+    return if (glassOn) softCard(shape = shape) else clip(shape).background(plateFill())
+}
+
+// The rows of a group, each on a plate of its own with round corners only at the ends of the group, so a long group stays easy to follow. With glass on the group is one pane with thin lines, as many panes would cost more to draw.
+@Composable
+private fun SettingsGroup(rows: SettingsRows) {
+    val shape = MaterialTheme.shapes.medium
+    if (glassOn) {
+        Column(Modifier.softCard(shape = shape)) {
+            rows.items.forEachIndexed { index, row ->
+                if (index > 0) Hairline(Modifier.padding(horizontal = 14.dp))
+                row()
             }
         }
-        if (hint !=
-            null
-        ) {
-            Text(
-                hint,
-                Modifier.padding(start = 14.dp, top = 6.dp, end = 14.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.outline,
+        return
+    }
+    val fill = plateFill()
+    Column(verticalArrangement = Arrangement.spacedBy(RowGap)) {
+        rows.items.forEachIndexed { index, row ->
+            val first = index == 0
+            val last = index == rows.items.lastIndex
+            val plate = shape.copy(
+                topStart = if (first) shape.topStart else InnerCorner,
+                topEnd = if (first) shape.topEnd else InnerCorner,
+                bottomStart = if (last) shape.bottomStart else InnerCorner,
+                bottomEnd = if (last) shape.bottomEnd else InnerCorner,
             )
+            Box(Modifier.fillMaxWidth().clip(plate).background(fill)) { row() }
         }
     }
 }
@@ -173,7 +188,7 @@ fun SettingsSection(title: String?, hint: String? = null, build: SettingsRows.()
 fun SettingsHeading(text: String) {
     Text(
         text,
-        Modifier.padding(start = 4.dp, top = 18.dp, bottom = 8.dp),
+        Modifier.padding(start = 14.dp, top = 12.dp, bottom = 8.dp),
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.onSurfaceVariant,

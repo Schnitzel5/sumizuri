@@ -6,18 +6,26 @@ import androidx.compose.material.icons.automirrored.outlined.CompareArrows
 import androidx.compose.material.icons.automirrored.outlined.MergeType
 import androidx.compose.material.icons.automirrored.outlined.ViewSidebar
 import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.Animation
 import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Badge
+import androidx.compose.material.icons.outlined.BatteryChargingFull
 import androidx.compose.material.icons.outlined.Bedtime
+import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.Brightness4
 import androidx.compose.material.icons.outlined.CallToAction
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.CloudSync
+import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material.icons.outlined.Compress
 import androidx.compose.material.icons.outlined.Contrast
 import androidx.compose.material.icons.outlined.Crop
+import androidx.compose.material.icons.outlined.CropLandscape
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -27,19 +35,24 @@ import androidx.compose.material.icons.outlined.FilterVintage
 import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.outlined.Gradient
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.InvertColors
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.outlined.NoAdultContent
 import androidx.compose.material.icons.outlined.OpenWith
+import androidx.compose.material.icons.outlined.Panorama
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PhonelinkErase
 import androidx.compose.material.icons.outlined.Replay
+import androidx.compose.material.icons.outlined.RocketLaunch
 import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.ScreenRotation
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Speaker
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Sync
@@ -47,14 +60,19 @@ import androidx.compose.material.icons.outlined.SyncAlt
 import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.TimerOff
+import androidx.compose.material.icons.outlined.Title
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.VerticalSplit
+import androidx.compose.material.icons.outlined.ViewColumn
+import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.outlined.WbTwilight
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material.icons.outlined.ZoomIn
 import androidx.compose.material.icons.outlined.ZoomOutMap
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.experimental_show
+import com.sumizuri.app.shared.resources.hide_age_rated
 import com.sumizuri.app.shared.resources.long_tap_menu
 import com.sumizuri.app.shared.resources.mig_rule_allow_merge
 import com.sumizuri.app.shared.resources.mig_rule_auto_accept
@@ -74,15 +92,23 @@ import com.sumizuri.app.shared.resources.mig_rule_require_author
 import com.sumizuri.app.shared.resources.mig_rule_shorter
 import com.sumizuri.app.shared.resources.mig_rule_strictness
 import com.sumizuri.app.shared.resources.mig_rule_try_address
+import com.sumizuri.app.shared.resources.nav_tabs_split
+import com.sumizuri.app.shared.resources.nav_tabs_start
+import com.sumizuri.app.shared.resources.nearby_auto
 import com.sumizuri.app.shared.resources.network_source_route
 import com.sumizuri.app.shared.resources.network_source_source
+import com.sumizuri.app.shared.resources.perf_overlay_level
 import com.sumizuri.app.shared.resources.player_set_ambient
 import com.sumizuri.app.shared.resources.reader_bedtime
 import com.sumizuri.app.shared.resources.reader_bedtime_dim
+import com.sumizuri.app.shared.resources.reader_bedtime_from
+import com.sumizuri.app.shared.resources.reader_bedtime_to
+import com.sumizuri.app.shared.resources.reader_bedtime_warmth
 import com.sumizuri.app.shared.resources.reader_contrast
 import com.sumizuri.app.shared.resources.reader_control_shade
 import com.sumizuri.app.shared.resources.reader_controls
 import com.sumizuri.app.shared.resources.reader_crop_borders
+import com.sumizuri.app.shared.resources.reader_dual_wide
 import com.sumizuri.app.shared.resources.reader_grayscale
 import com.sumizuri.app.shared.resources.reader_invert_colors
 import com.sumizuri.app.shared.resources.reader_orientation
@@ -90,14 +116,29 @@ import com.sumizuri.app.shared.resources.reader_page_number
 import com.sumizuri.app.shared.resources.reader_page_turn
 import com.sumizuri.app.shared.resources.reader_panel_zoom
 import com.sumizuri.app.shared.resources.reader_sepia
+import com.sumizuri.app.shared.resources.reader_wide
 import com.sumizuri.app.shared.resources.reader_zoom_start
 import com.sumizuri.app.shared.resources.reader_zoom_steps
 import com.sumizuri.app.shared.resources.search_history
+import com.sumizuri.app.shared.resources.settings_anilist_names
 import com.sumizuri.app.shared.resources.settings_title_beside
+import com.sumizuri.app.shared.resources.settings_title_names
 import com.sumizuri.app.shared.resources.settings_title_split
 import com.sumizuri.app.shared.resources.shelves_kind
+import com.sumizuri.app.shared.resources.sync_after_reading
+import com.sumizuri.app.shared.resources.sync_background
+import com.sumizuri.app.shared.resources.sync_charging
 import com.sumizuri.app.shared.resources.sync_every
+import com.sumizuri.app.shared.resources.sync_on_open
 import com.sumizuri.app.shared.resources.sync_password_sign_out_others
+import com.sumizuri.app.shared.resources.sync_person_admin
+import com.sumizuri.app.shared.resources.sync_person_disabled
+import com.sumizuri.app.shared.resources.sync_what_lists
+import com.sumizuri.app.shared.resources.sync_what_progress
+import com.sumizuri.app.shared.resources.sync_what_settings
+import com.sumizuri.app.shared.resources.sync_what_shelves
+import com.sumizuri.app.shared.resources.sync_what_sources
+import com.sumizuri.app.shared.resources.sync_wifi_only
 import com.sumizuri.app.shared.resources.tracker_rule_add_new
 import com.sumizuri.app.shared.resources.tracker_rule_background
 import com.sumizuri.app.shared.resources.tracker_rule_both_other
@@ -170,5 +211,29 @@ internal fun rowSettingIconOf(title: StringResource): ImageVector? = when (title
     Res.string.update_smart -> Icons.Outlined.AutoAwesome
     Res.string.updates_side -> Icons.AutoMirrored.Outlined.ViewSidebar
     Res.string.experimental_show -> Icons.Outlined.Science
+    Res.string.reader_wide -> Icons.Outlined.Panorama
+    Res.string.reader_dual_wide -> Icons.Outlined.CropLandscape
+    Res.string.settings_title_names -> Icons.Outlined.Title
+    Res.string.settings_anilist_names -> Icons.Outlined.Badge
+    Res.string.nav_tabs_split -> Icons.Outlined.ViewColumn
+    Res.string.nav_tabs_start -> Icons.Outlined.Home
+    Res.string.reader_bedtime_warmth -> Icons.Outlined.WbTwilight
+    Res.string.reader_bedtime_from -> Icons.Outlined.Bedtime
+    Res.string.reader_bedtime_to -> Icons.Outlined.WbSunny
+    Res.string.perf_overlay_level -> Icons.Outlined.Tune
+    Res.string.hide_age_rated -> Icons.Outlined.NoAdultContent
+    Res.string.sync_background -> Icons.Outlined.CloudSync
+    Res.string.sync_on_open -> Icons.Outlined.RocketLaunch
+    Res.string.sync_after_reading -> Icons.Outlined.AutoStories
+    Res.string.sync_wifi_only -> Icons.Outlined.Wifi
+    Res.string.sync_charging -> Icons.Outlined.BatteryChargingFull
+    Res.string.sync_what_progress -> Icons.Outlined.History
+    Res.string.sync_what_shelves -> Icons.Outlined.CollectionsBookmark
+    Res.string.sync_what_lists -> Icons.Outlined.Checklist
+    Res.string.sync_what_sources -> Icons.Outlined.Extension
+    Res.string.sync_what_settings -> Icons.Outlined.Settings
+    Res.string.sync_person_disabled -> Icons.Outlined.Block
+    Res.string.sync_person_admin -> Icons.Outlined.AdminPanelSettings
+    Res.string.nearby_auto -> Icons.Outlined.Sync
     else -> null
 }

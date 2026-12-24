@@ -1,6 +1,7 @@
 package com.sumizuri.app.feature.settings.data
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -56,10 +57,10 @@ import com.sumizuri.app.shared.resources.title_action_move
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkLinearProgressIndicator
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
-import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.kit.setting.settingPlate
 import com.sumizuri.app.ui.text.displayName
 import com.sumizuri.app.ui.text.progressTimeText
 import org.jetbrains.compose.resources.pluralStringResource
@@ -128,7 +129,7 @@ private fun Summary(
     onMigrateAll: () -> Unit,
 ) {
     val checking = run.checking
-    AppCard {
+    Box(Modifier.fillMaxWidth().settingPlate()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (count > 0) {
                 Text(

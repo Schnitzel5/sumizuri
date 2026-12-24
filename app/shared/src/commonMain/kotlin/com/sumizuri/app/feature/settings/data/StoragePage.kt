@@ -1,7 +1,5 @@
 package com.sumizuri.app.feature.settings.data
 
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.DeleteSweep
@@ -16,7 +14,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -40,14 +37,11 @@ import com.sumizuri.app.shared.resources.storage_part_images
 import com.sumizuri.app.shared.resources.storage_part_reader
 import com.sumizuri.app.shared.resources.storage_paths_hint
 import com.sumizuri.app.shared.resources.storage_usage
-import com.sumizuri.app.ui.kit.card.PageTile
-import com.sumizuri.app.ui.kit.card.TileGrid
 import com.sumizuri.app.ui.kit.image.PageCache
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingLinkRow
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
-import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.text.byteSizeText
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
@@ -92,50 +86,38 @@ fun StorageRoute(onBack: () -> Unit, onOpen: (SettingsTarget) -> Unit) {
             stringResource(Res.string.storage_usage, byteSizeText(pages), byteSizeText(pageMb * 1024L * 1024L))
         val dataLine = byteSizeText(data.databaseBytes) + ", " +
             stringResource(Res.string.storage_library_data_hint, data.titles, data.chapters)
-        BoxWithConstraints(Modifier.fillMaxWidth().entrance()) {
-            TileGrid(
-                if (this.maxWidth >= 440.dp) 2 else 1,
-                listOf(
-                    {
-                        PageTile(
-                            Icons.Outlined.Download,
-                            downloadsLabel,
-                            downloadsLine,
-                            { onOpen(SettingsTarget.StorageDownloads) },
-                            it,
-                        )
-                    },
-                    {
-                        PageTile(
-                            Icons.Outlined.Image,
-                            imagesLabel,
-                            imagesLine,
-                            { onOpen(SettingsTarget.StorageImages) },
-                            it,
-                        )
-                    },
-                    {
-                        PageTile(
-                            Icons.AutoMirrored.Outlined.MenuBook,
-                            stringResource(Res.string.storage_part_reader),
-                            readerLine,
-                            { onOpen(SettingsTarget.StorageReader) },
-                            it,
-                        )
-                    },
-                    {
-                        PageTile(
-                            Icons.Outlined.Storage,
-                            dataLabel,
-                            dataLine,
-                            { onOpen(SettingsTarget.StorageData) },
-                            it,
-                        )
-                    },
-                ),
-            )
+        SettingsSection {
+            row {
+                SettingLinkRow(
+                    Icons.Outlined.Download,
+                    downloadsLabel,
+                    downloadsLine,
+                ) { onOpen(SettingsTarget.StorageDownloads) }
+            }
+            row {
+                SettingLinkRow(
+                    Icons.Outlined.Image,
+                    imagesLabel,
+                    imagesLine,
+                ) { onOpen(SettingsTarget.StorageImages) }
+            }
+            row {
+                SettingLinkRow(
+                    Icons.AutoMirrored.Outlined.MenuBook,
+                    stringResource(Res.string.storage_part_reader),
+                    readerLine,
+                ) { onOpen(SettingsTarget.StorageReader) }
+            }
+            row { SettingLinkRow(Icons.Outlined.Storage, dataLabel, dataLine) { onOpen(SettingsTarget.StorageData) } }
         }
         SettingsSection {
+            row {
+                SettingLinkRow(
+                    Icons.Outlined.FolderOpen,
+                    stringResource(Res.string.storage_group_paths),
+                    stringResource(Res.string.storage_paths_hint),
+                ) { onOpen(SettingsTarget.Locations) }
+            }
             row {
                 SettingRow(
                     stringResource(Res.string.storage_clear_all),
@@ -147,15 +129,6 @@ fun StorageRoute(onBack: () -> Unit, onOpen: (SettingsTarget) -> Unit) {
                         round++
                     },
                 )
-            }
-        }
-        SettingsSection {
-            row {
-                SettingLinkRow(
-                    Icons.Outlined.FolderOpen,
-                    stringResource(Res.string.storage_group_paths),
-                    stringResource(Res.string.storage_paths_hint),
-                ) { onOpen(SettingsTarget.Locations) }
             }
         }
     }

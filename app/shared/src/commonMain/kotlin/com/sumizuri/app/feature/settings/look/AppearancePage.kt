@@ -24,12 +24,11 @@ import com.sumizuri.app.shared.resources.settings_oled
 import com.sumizuri.app.shared.resources.settings_oled_glow
 import com.sumizuri.app.shared.resources.settings_oled_glow_hint
 import com.sumizuri.app.shared.resources.settings_oled_hint
-import com.sumizuri.app.shared.resources.settings_theme
-import com.sumizuri.app.ui.kit.setting.SettingsHeading
 import com.sumizuri.app.ui.kit.setting.ChoiceTabsHeight
 import com.sumizuri.app.ui.kit.setting.PartTabs
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.kit.setting.choiceTrack
 import com.sumizuri.app.ui.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 
@@ -45,13 +44,12 @@ fun AppearanceRoute(onBack: () -> Unit, onEditTheme: (String) -> Unit) {
         SettingsSection(Res.string.settings_mode) {
             // Light, dark or as the system is, each with its own icon.
             padded {
-                PartTabs(ThemeMode.entries, themeMode, { stringResource(it.label) }, Modifier.padding(vertical = 6.dp), height = ChoiceTabsHeight, icon = { modeIcon(it) }, accent = true) { settings.onThemeMode(it) }
+                PartTabs(ThemeMode.entries, themeMode, { stringResource(it.label) }, Modifier.padding(vertical = 6.dp), height = ChoiceTabsHeight, icon = { modeIcon(it) }, track = choiceTrack()) { settings.onThemeMode(it) }
             }
             padded { SwitchSetting(Res.string.settings_oled, oled, settings::onOled, Res.string.settings_oled_hint) }
             if (oled) padded { SwitchSetting(Res.string.settings_oled_glow, oledGlow, settings::onOledGlow, Res.string.settings_oled_glow_hint) }
         }
         GlassSection(container.settings)
-        SettingsHeading(stringResource(Res.string.settings_theme))
         ThemeGallery(onEditTheme)
     }
 }
