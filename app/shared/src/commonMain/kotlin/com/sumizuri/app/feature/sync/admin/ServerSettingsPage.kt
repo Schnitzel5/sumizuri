@@ -46,7 +46,7 @@ import com.sumizuri.sync.core.ServerSettingEntry
 import com.sumizuri.sync.core.ServerSettings
 import com.sumizuri.sync.core.SettingKind
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.kit.input.AppTextField
 
 // The live settings of the server, each in its own section with its name, what it does, and a typed value or a choice. A setting the server's .env sets is shown locked.

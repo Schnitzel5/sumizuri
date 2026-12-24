@@ -54,10 +54,10 @@ import com.sumizuri.app.shared.resources.tv_profile_phone_value
 import com.sumizuri.app.shared.resources.tv_profile_sync
 import com.sumizuri.app.shared.resources.tv_profile_trackers_value
 import com.sumizuri.app.shared.resources.tv_profile_watching
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.tvCard
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // A tile of the row: its icon, its name, what it is set to now, and what OK does.

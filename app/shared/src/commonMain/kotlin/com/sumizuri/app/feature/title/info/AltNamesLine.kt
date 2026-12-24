@@ -45,10 +45,10 @@ import com.sumizuri.app.shared.resources.alt_names_title
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.scroll.panelScroll
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The other names of a title in one quiet line under its name, with a globe in front. A tap opens them all, and picking one shows it as the name of this title.
 @Composable

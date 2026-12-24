@@ -38,10 +38,10 @@ import com.sumizuri.app.shared.resources.editor_color_hex
 import com.sumizuri.app.shared.resources.editor_color_reset
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.hsvOf
 import com.sumizuri.app.ui.theme.spec.toColor
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 private const val HexDigits = "0123456789abcdefABCDEF"
 

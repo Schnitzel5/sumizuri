@@ -40,9 +40,9 @@ import com.sumizuri.app.ui.kit.page.pageScroll
 import com.sumizuri.app.ui.kit.scroll.LocalScrollTarget
 import com.sumizuri.app.ui.kit.scroll.PullRefresh
 import com.sumizuri.app.ui.kit.scroll.scrollFrom
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The frame every page of the settings has: the bar with the back arrow, the name of the page and a line about it, and the rows in a scrolling column. A page that can take its choices back gives onReset, and the bar shows a button for it that asks first.
 @Composable

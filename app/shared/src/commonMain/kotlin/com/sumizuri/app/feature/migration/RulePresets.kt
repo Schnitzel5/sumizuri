@@ -17,8 +17,8 @@ import com.sumizuri.app.shared.resources.mig_strict_balanced
 import com.sumizuri.app.ui.kit.chips.ChipRow
 import com.sumizuri.app.ui.kit.chips.SoftChip
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Ready mixes of the rules for matching and pace. The rules for moving are left as they are.
 internal enum class RulePreset(val label: StringResource, val hint: StringResource) {

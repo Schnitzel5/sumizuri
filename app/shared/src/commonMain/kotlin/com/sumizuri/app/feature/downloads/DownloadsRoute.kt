@@ -76,10 +76,10 @@ import com.sumizuri.app.ui.kit.page.LocalBottomClearance
 import com.sumizuri.app.ui.kit.page.PageList
 import com.sumizuri.app.ui.kit.page.PageTopBar
 import com.sumizuri.app.ui.kit.page.ReadableColumn
+import com.sumizuri.app.ui.language.getString
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.stringResource
 
 // The chapters on their way to the device and those that are there: what is being saved now, the queue, what failed with why, and what is saved with how much room it takes, each by title. The queue can be paused, put in another order and cleared, and what is taken out of it can be brought back for a moment.
 @Composable

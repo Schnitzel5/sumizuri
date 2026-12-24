@@ -51,11 +51,11 @@ import com.sumizuri.app.shared.resources.tv_profile_numbered
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.cover.focus.focusAlignment
 import com.sumizuri.app.ui.kit.cover.focus.rememberCoverFocus
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.hiddenUnder
 import com.sumizuri.app.ui.tv.tvCard
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // How big the picture of the open profile is, and the pictures of the others.
 private val FaceSize = 72.dp

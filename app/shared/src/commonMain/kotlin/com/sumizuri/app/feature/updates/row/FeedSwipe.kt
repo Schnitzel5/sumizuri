@@ -13,7 +13,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.history_remove
 import com.sumizuri.app.shared.resources.selection_mark_read
 import com.sumizuri.app.ui.kit.swipe.SwipeBackdrop
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Lets a row be swiped to the left to do its action, which marks it read or takes it out of the list. The row leaves the page when that is done, so the swipe itself never moves it away.
 @Composable

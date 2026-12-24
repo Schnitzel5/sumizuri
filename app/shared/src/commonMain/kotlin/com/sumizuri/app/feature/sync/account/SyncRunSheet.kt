@@ -72,9 +72,9 @@ import com.sumizuri.app.ui.kit.art.Notice
 import com.sumizuri.app.ui.kit.page.AppSheet
 import com.sumizuri.app.ui.kit.text.Figure
 import com.sumizuri.app.ui.kit.text.FigureSize
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What started a sync, in words.
 @Composable

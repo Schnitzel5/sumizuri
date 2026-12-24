@@ -68,8 +68,8 @@ import com.sumizuri.app.ui.kit.openFolder
 import com.sumizuri.app.ui.kit.page.PageTopBar
 import com.sumizuri.app.ui.kit.page.ReadableWidth
 import com.sumizuri.app.ui.kit.web.LocalOpenSite
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
-import org.jetbrains.compose.resources.stringResource
 
 // The bar of a source page: the back arrow, the icon, the name and language, the buttons for keeping a search and the filters, and a menu with the settings of the source, its code and a way to remove it.
 @Composable

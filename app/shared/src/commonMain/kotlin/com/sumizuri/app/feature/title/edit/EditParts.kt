@@ -55,10 +55,10 @@ import com.sumizuri.app.ui.kit.card.CardButton
 import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.input.SoftField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // One part of the title to edit: its name in small capitals, and once it differs from the source a mark that says so with a way to give the source its say again.
 @Composable

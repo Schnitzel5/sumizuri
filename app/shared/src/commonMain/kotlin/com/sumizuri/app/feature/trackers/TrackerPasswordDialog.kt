@@ -37,7 +37,7 @@ import com.sumizuri.app.shared.resources.tracker_token_note
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.kit.input.AppTextField
 
 // Asks for the email and password of a tracker that has no sign in on its site, or for a token the person made on the site of the tracker. They go to the tracker once, and only the token is kept, sealed.

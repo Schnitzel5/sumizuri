@@ -46,7 +46,7 @@ import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.roundToInt
 
 // How the search picks and accepts matches, how fast it goes, and how a move is done. Each choice is kept for the next time.

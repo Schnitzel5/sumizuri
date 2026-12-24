@@ -63,11 +63,11 @@ import com.sumizuri.app.ui.kit.art.QuietButton
 import com.sumizuri.app.ui.kit.art.StretchDot
 import com.sumizuri.app.ui.kit.art.rise
 import com.sumizuri.app.ui.kit.scroll.panelScroll
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.background.HideBackdropBehind
 import com.sumizuri.app.ui.theme.background.ambientBackground
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The steps are never wider than this, so they read well on a wide window too.
 private val ContentWidth = 640.dp

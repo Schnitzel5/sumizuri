@@ -17,8 +17,8 @@ import com.sumizuri.app.shared.resources.reading_group_bedtime
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.percentText
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // The colors of the pages: how much of an old paper brown they take and how strong their contrast is.

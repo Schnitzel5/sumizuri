@@ -44,10 +44,10 @@ import com.sumizuri.app.ui.kit.page.LocalBottomClearance
 import com.sumizuri.app.ui.kit.page.hidingBarRoom
 import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.kit.setting.PartTabs
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.feedbackScale
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.stringResource
 
 // What comes next as a sheet, for a window too narrow for the panel beside the updates.
 @Composable

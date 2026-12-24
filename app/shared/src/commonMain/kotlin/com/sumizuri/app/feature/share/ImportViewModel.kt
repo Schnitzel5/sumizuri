@@ -26,6 +26,7 @@ import com.sumizuri.app.data.sources.RepoRepository
 import com.sumizuri.app.feature.theme.newThemeId
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.list_shared_name
+import com.sumizuri.app.ui.language.getString
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
@@ -37,7 +38,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.jsonObject
 import okio.Path
-import org.jetbrains.compose.resources.getString
 
 // Where the import page is: nothing chosen yet, reading, a thing to look at before it is taken, done, or a file it cannot read.
 sealed interface ImportState {

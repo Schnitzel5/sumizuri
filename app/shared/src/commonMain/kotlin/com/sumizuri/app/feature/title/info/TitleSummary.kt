@@ -17,7 +17,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.less
 import com.sumizuri.app.shared.resources.more
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 private const val ShortLines = 3
 

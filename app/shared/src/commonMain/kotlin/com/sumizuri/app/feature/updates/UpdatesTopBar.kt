@@ -19,9 +19,9 @@ import com.sumizuri.app.shared.resources.updates_new_count
 import com.sumizuri.app.shared.resources.updates_title
 import com.sumizuri.app.shared.resources.updates_upcoming
 import com.sumizuri.app.ui.kit.page.PageTopBar
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.progressTimeText
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The bar over the updates: the name with how many new chapters wait, or how far the check has got with a line along the bottom. On the right the buttons to check the library or stop the check, to clear every update without reading and to set how the page looks.
 @Composable

@@ -45,9 +45,9 @@ import com.sumizuri.app.ui.kit.cover.TilePlace
 import com.sumizuri.app.ui.kit.cover.rememberPlaceGlow
 import com.sumizuri.app.ui.kit.page.EdgeRow
 import com.sumizuri.app.ui.kit.page.PageGutter
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
 import kotlinx.coroutines.flow.distinctUntilChanged
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.ceil
 
 // How wide a cover is in a row unless the page says, and how close to the end of a row the next page is asked for.

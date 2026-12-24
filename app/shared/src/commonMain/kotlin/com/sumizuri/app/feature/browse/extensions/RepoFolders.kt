@@ -54,10 +54,10 @@ import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.source.repo.categoryOf
 import com.sumizuri.app.source.repo.repoPlaceOf
 import com.sumizuri.app.ui.kit.card.SectionHead
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The repos page shows the sources by folder once there are folders, unless the person asks for them by repo. Folders of the person can be made, renamed and deleted here, and a source moves to a folder from its menu.
 

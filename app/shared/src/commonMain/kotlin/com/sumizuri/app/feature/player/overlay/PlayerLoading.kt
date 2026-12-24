@@ -29,8 +29,8 @@ import com.sumizuri.app.shared.resources.player_loading_finding
 import com.sumizuri.app.shared.resources.player_loading_opening
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 import com.sumizuri.app.ui.kit.dock.DockSurface
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalReduceMotion
-import org.jetbrains.compose.resources.stringResource
 
 // How long a stall lasts before the card shows, so a short wait does not flash it.
 private const val ShowAfterMs = 350

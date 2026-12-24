@@ -53,13 +53,13 @@ import com.sumizuri.app.shared.resources.try_again
 import com.sumizuri.app.ui.kit.art.InkLinearProgressIndicator
 import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.cover.CoverArt
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.text.byteSizeText
 import com.sumizuri.app.ui.text.numberedUnit
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
 
 // The buttons of one chapter: ahead of the queue for one that waits, again for one that failed, and out for each. Holding the retry of an episode chooses its quality first.

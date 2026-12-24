@@ -54,8 +54,8 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.art.Notice
 import com.sumizuri.app.ui.kit.input.rememberFilePicker
 import com.sumizuri.app.ui.tv.LocalTv
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.shared.resources.import_done_browse
 
 // The one place files come into the app and things go out of it. A file is shown before anything is taken, and a backup goes on to the backup page, which asks how to restore it. The backup page opens on top of this one to make a backup, and in its place to restore one.

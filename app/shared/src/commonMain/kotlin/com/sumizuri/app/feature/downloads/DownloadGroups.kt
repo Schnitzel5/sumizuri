@@ -48,11 +48,11 @@ import com.sumizuri.app.ui.kit.card.cardRow
 import com.sumizuri.app.ui.kit.card.cardRowShape
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.text.byteSizeText
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The downloads of one title that are in the same state, in the order they stand.
 internal class DownloadGroup(val titleId: Long, val rows: List<DownloadRow>) {

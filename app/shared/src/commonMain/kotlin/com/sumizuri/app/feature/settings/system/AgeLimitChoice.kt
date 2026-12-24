@@ -30,8 +30,8 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.hide_age_rated
 import com.sumizuri.app.shared.resources.hide_age_rated_hint
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // Hides the titles and sources for adults everywhere they show. It is one setting, offered in Security, in the display of the library and in the bars of Browse.
 @Composable

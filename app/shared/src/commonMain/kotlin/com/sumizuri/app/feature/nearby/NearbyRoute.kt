@@ -67,8 +67,8 @@ import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.kit.sync.SyncHeadCard
 import com.sumizuri.app.ui.kit.sync.SyncMark
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The page of nearby devices: how this device shows on the network, the devices it paired with and how each sync went, the devices with this page open that it can pair with, a code for when they do not find each other, and whether paired devices sync by themselves. New devices can pair only while this page is open.
 @Composable

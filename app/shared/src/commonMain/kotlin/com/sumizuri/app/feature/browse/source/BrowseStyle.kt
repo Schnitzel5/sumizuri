@@ -49,9 +49,9 @@ import com.sumizuri.app.ui.kit.cover.badge.SavedBadge
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuDivider
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.displayName
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // How the entries of a source are laid out: a grid of covers, thin rows, or cards that also show the start of the description. No cell is wider than its width, so a wide window puts rows and cards side by side.
 enum class BrowseStyle(val label: StringResource, val icon: ImageVector, val cell: Dp) {

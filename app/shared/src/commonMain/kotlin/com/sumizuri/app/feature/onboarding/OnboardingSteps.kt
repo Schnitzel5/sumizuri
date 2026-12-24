@@ -72,6 +72,7 @@ import com.sumizuri.app.ui.kit.input.squareAvatar
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.language.AppLanguage
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -79,7 +80,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.FileSystem
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // A picture for a profile is kept this many pixels wide and high, as the profile page keeps it.

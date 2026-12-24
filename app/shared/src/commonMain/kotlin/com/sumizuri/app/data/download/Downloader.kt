@@ -28,6 +28,7 @@ import com.sumizuri.app.shared.resources.download_saved_sound
 import com.sumizuri.app.source.SourceManager
 import com.sumizuri.app.source.model.SourcePage
 import com.sumizuri.app.source.model.SourceVideo
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -46,7 +47,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import org.jetbrains.compose.resources.getString
 import kotlin.time.Duration.Companion.milliseconds
 
 // How often the queue looks again whether what holds it is over, such as no connection.

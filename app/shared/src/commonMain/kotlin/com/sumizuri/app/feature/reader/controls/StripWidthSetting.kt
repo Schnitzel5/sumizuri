@@ -9,7 +9,7 @@ import com.sumizuri.app.shared.resources.reader_width_dp
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsRows
 import com.sumizuri.app.ui.kit.setting.SliderSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The slider moves the own width by this many dp at a time.
 private const val WidthStep = 50

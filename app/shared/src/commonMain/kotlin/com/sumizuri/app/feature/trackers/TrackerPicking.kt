@@ -41,9 +41,9 @@ import com.sumizuri.app.ui.kit.dock.DockAction
 import com.sumizuri.app.ui.kit.dock.PickDock
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The titles picked on a tracker page with a long press. While some are picked a tap picks or lets go too.
 internal class Picking {

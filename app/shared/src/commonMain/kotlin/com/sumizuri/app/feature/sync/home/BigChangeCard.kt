@@ -27,8 +27,8 @@ import com.sumizuri.app.shared.resources.sync_big_unread
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.card.softCard
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
-import org.jetbrains.compose.resources.stringResource
 
 // A sync that would take a lot from this device and waits: what it would take, the first titles, and the two ways on. Keep mine puts this device first for those titles, and Allow makes a backup and then lets the change through.
 @Composable

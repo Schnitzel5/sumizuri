@@ -38,9 +38,9 @@ import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.sync.ListStep
 import com.sumizuri.app.ui.kit.sync.MoreRows
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What the server holds of this profile's library and when it came, with the buttons to send it again or fetch it again.
 @Composable

@@ -21,7 +21,7 @@ import com.sumizuri.app.ui.controls.words
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.scroll.panelScroll
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The list of keys of the app and what each does, which opens with a key too.
 @Composable

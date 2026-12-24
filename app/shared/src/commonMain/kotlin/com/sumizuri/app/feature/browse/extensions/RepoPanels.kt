@@ -49,8 +49,8 @@ import com.sumizuri.app.ui.kit.cover.SourceRing
 import com.sumizuri.app.ui.kit.cover.shownName
 import com.sumizuri.app.ui.kit.glass.glassOn
 import com.sumizuri.app.ui.kit.glass.glassPane
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
-import org.jetbrains.compose.resources.stringResource
 
 // The narrowest a tile gets in a panel, and the space between tiles.
 private val TileMin = 260.dp

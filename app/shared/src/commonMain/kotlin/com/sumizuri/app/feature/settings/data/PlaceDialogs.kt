@@ -36,9 +36,9 @@ import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.canOpenFolders
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The questions of changing a place: which one, and then whether to go on with what the app found out about it.
 @Composable

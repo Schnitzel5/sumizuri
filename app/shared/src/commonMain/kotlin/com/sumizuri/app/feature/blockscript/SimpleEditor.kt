@@ -63,8 +63,8 @@ import com.sumizuri.app.shared.resources.simple_weeks_n
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.chips.SoftChip
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The simple editor: a block made by tapping. First what it shows, then where its data comes from, then how it looks. Every tap writes the script again, which the preview shows at once. Only what the chosen view uses is asked.
 @Composable

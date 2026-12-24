@@ -21,9 +21,9 @@ import com.sumizuri.app.shared.resources.list_full
 import com.sumizuri.app.shared.resources.list_left_out
 import com.sumizuri.app.shared.resources.lists_full
 import com.sumizuri.app.shared.resources.lists_taken
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalReduceMotion
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Something a change to the lists could not do, said in a line under where it was asked.
 internal sealed interface ListNotice {

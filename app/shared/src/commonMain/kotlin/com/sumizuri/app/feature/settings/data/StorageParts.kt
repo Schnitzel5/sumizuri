@@ -55,6 +55,7 @@ import com.sumizuri.app.ui.kit.openFolder
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.settingPlate
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.motion.motionMs
@@ -62,7 +63,6 @@ import com.sumizuri.app.ui.text.byteSizeText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.stringResource
 
 // One kind of file in the usage bar, with its color.
 internal class UsePart(val label: String, val bytes: Long, val color: Color)

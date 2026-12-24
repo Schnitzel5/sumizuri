@@ -13,7 +13,7 @@ import com.sumizuri.app.shared.resources.bind_value_percent
 import com.sumizuri.app.shared.resources.bind_value_seconds
 import com.sumizuri.app.shared.resources.bind_value_setting
 import com.sumizuri.app.shared.resources.bind_value_times
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.roundToInt
 
 // What a binding does in words: the name the person gave it, or else each step with its value, one after the other.

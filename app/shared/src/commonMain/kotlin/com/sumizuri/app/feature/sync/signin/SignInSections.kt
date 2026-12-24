@@ -78,6 +78,7 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.sync.core.ServerInfo
 import com.sumizuri.sync.core.SignupMode
 import kotlinx.coroutines.Dispatchers
@@ -86,7 +87,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.FileSystem
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The name a saved recovery key file is offered under.
 private const val RecoveryFileName = "Sumizuri recovery key.txt"

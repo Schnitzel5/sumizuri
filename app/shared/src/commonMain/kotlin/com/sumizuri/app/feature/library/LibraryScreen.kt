@@ -82,13 +82,13 @@ import com.sumizuri.app.ui.kit.page.PageGrid
 import com.sumizuri.app.ui.kit.page.fullSpan
 import com.sumizuri.app.ui.kit.page.keptNavigationBars
 import com.sumizuri.app.ui.kit.scroll.PullRefresh
+import com.sumizuri.app.ui.language.getString
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.Rise
 import com.sumizuri.app.ui.motion.entrance
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // The windows the page can open over itself.

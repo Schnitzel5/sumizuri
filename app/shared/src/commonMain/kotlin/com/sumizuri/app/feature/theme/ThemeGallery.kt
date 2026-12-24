@@ -45,10 +45,10 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsHeading
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import com.sumizuri.app.ui.theme.spec.ThemePresets
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The gallery of themes: the ones that come with the app and the ones a person made, each drawn in its own colors. Tapping one uses it. A menu on each customizes, duplicates, shares or removes it, and a row makes a new theme from the one in use or reads one from a file.
 @Composable

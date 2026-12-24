@@ -9,7 +9,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.all
 import com.sumizuri.app.shared.resources.shelf_none
 import com.sumizuri.app.ui.kit.chips.FilterTabs
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The shelves in the order of the tabs, which is all the titles, the titles on no shelf, and then each shelf, less the two tabs the person hid. A swipe goes through them in the same order.
 internal fun shelfTabs(prefs: LibraryPrefs, categories: List<Category>, hasUncategorized: Boolean): List<Long?> =

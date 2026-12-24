@@ -21,8 +21,8 @@ import com.sumizuri.app.shared.resources.failures_title
 import com.sumizuri.app.ui.kit.card.AppListRow
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.page.AppSheet
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A note that some titles could not be asked at the last check, with a way to see which and to dismiss it.
 @Composable

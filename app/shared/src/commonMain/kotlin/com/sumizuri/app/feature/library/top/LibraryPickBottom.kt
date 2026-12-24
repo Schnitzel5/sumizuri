@@ -29,7 +29,7 @@ import com.sumizuri.app.shared.resources.remove
 import com.sumizuri.app.shared.resources.title_action_move
 import com.sumizuri.app.ui.kit.dock.DockAction
 import com.sumizuri.app.ui.kit.dock.PickDock
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The dock of the picked titles: how many with the ways to pick all, flip and stop, and what can be done to them. Moving to another source is done for one title in a page of its own, and for several in the page for moving many. The favorite action is null when favorites are off, and otherwise says whether it adds or takes off.
 @Composable

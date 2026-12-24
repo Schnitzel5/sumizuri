@@ -28,9 +28,9 @@ import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.card.Hairline
 import com.sumizuri.app.ui.kit.glass.FloatSurface
 import com.sumizuri.app.ui.kit.scroll.panelScroll
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.stringResource
 
 // The settings of the editor: a row of tabs that is always on show, the settings of the open tab under it, and a button that takes the tab back to how it was.
 @Composable

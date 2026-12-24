@@ -44,8 +44,8 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.image.imageRequest
 import com.sumizuri.app.ui.kit.input.BackButton
 import com.sumizuri.app.ui.text.agoText
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.kit.chips.SoftChip
 
 // A list of titles, with a button for its next page until a page comes back empty or the same as the one before.

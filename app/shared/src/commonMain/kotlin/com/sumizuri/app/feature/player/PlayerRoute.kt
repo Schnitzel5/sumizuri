@@ -30,11 +30,11 @@ import com.sumizuri.app.shared.resources.player_loading_opening
 import com.sumizuri.app.shared.resources.player_loading_opening_quality
 import com.sumizuri.app.shared.resources.player_loading_resuming
 import com.sumizuri.app.shared.resources.player_loading_starting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
 import com.sumizuri.app.ui.tv.LocalTv
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // The longest the opening waits for the first frame before the player shows anyway, so a video that never says it is ready is not hidden.

@@ -23,8 +23,8 @@ import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
-import org.jetbrains.compose.resources.stringResource
 
 // One sync of a log: when, whether it worked, and what it did in a line each.
 class RunLogRow(val at: Long, val ok: Boolean, val lines: List<String>)

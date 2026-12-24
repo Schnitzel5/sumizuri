@@ -39,8 +39,8 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.clear
 import com.sumizuri.app.ui.kit.card.softFill
 import com.sumizuri.app.ui.kit.glass.glassPane
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // The texts the field passed on that the page has not given back yet are kept up to this many.

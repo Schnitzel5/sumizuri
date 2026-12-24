@@ -42,8 +42,8 @@ import com.sumizuri.app.shared.resources.sources_count
 import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.ui.kit.card.softPress
 import com.sumizuri.app.ui.kit.cover.SourceMark
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // How tall every folder card is, the new one too, so a line of them stays even, and the narrowest one gets, so a phone has two in a line.
 private val TileHeight = 128.dp

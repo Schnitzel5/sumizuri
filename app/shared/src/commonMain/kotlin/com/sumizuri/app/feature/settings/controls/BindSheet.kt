@@ -68,7 +68,7 @@ import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.kit.text.NoteText
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.roundToInt
 
 // The sheet that makes or changes a binding: the key or mouse button, pressed in a box, then the actions it runs in turn, each with its own value, and a name the person may give it. A binding of the whole app needs Ctrl, Alt or a function key, so typing in a field is never caught.

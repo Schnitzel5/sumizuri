@@ -20,6 +20,7 @@ import com.sumizuri.app.data.download.DownloadFiles
 import com.sumizuri.app.data.download.Downloader
 import com.sumizuri.app.data.download.EpisodeChoices
 import com.sumizuri.app.data.download.SavedChapterMoves
+import com.sumizuri.app.data.language.Languages
 import com.sumizuri.app.data.library.AltNameLookup
 import com.sumizuri.app.data.library.CategoryRepository
 import com.sumizuri.app.data.library.ChapterCarry
@@ -246,7 +247,13 @@ class AppContainer(
     private val sweeper = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val logSink = DatabaseLogSink(database, work)
 
+    // The language of the app, given once its words are ready.
+    val language = Languages.followed(settings.text(SettingKey.Language))
+
     init {
+        // Notices that come while the app is closed are in the language of the app too.
+        Languages.expect()
+        work.launch { language.first() }
         // The log is kept in the database as well, so the lines of the last run can be read after a restart.
         AppLog.addSink(logSink)
         // Covers name the site of their source as the referrer, so the sites are kept up to date as sources come and go.

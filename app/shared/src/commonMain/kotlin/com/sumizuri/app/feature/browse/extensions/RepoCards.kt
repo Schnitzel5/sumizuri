@@ -70,8 +70,8 @@ import com.sumizuri.app.ui.kit.card.softPress
 import com.sumizuri.app.ui.kit.cover.SourceRing
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // How wide a page must be for the three ways to sit side by side.
 private val WaysInLine = 760.dp

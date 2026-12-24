@@ -47,8 +47,8 @@ import com.sumizuri.app.shared.resources.title_view_chapters
 import com.sumizuri.app.shared.resources.title_view_volumes
 import com.sumizuri.app.ui.kit.chips.ChoiceChip
 import com.sumizuri.app.ui.kit.chips.SortChip
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One line over the chapters: the switch between chapters and volumes, the order as a chip that turns it around, and the language. It wraps on a narrow screen. The buttons for the options, asking the source again and the menu are in the bar at the top. The count is left out, since the page already says it.
 @OptIn(ExperimentalLayoutApi::class)

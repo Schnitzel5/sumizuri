@@ -58,8 +58,8 @@ import com.sumizuri.app.shared.resources.discover_hidden
 import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.ui.kit.cover.SourceMark
 import com.sumizuri.app.ui.kit.page.EdgeRow
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalReduceMotion
-import org.jetbrains.compose.resources.stringResource
 
 // The sources of the kind as round icons, all of them mixed first and the pinned ones next with a pin on them. When the sources sit in two or more folders, each folder follows as a circle that opens its sources in place. The ones sent to Hidden wait behind a circle at the end that opens them the same way, and one circle is open at a time. The one chosen is ringed in ink with a stroke of the brush under it, and the rest step back. It scrolls sideways to the edges of the page.
 @Composable

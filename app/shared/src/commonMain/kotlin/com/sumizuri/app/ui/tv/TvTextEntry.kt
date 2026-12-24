@@ -43,9 +43,9 @@ import com.sumizuri.app.shared.resources.browse_secret_hide
 import com.sumizuri.app.shared.resources.browse_secret_show
 import com.sumizuri.app.shared.resources.tv_profile_done
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.stringResource
 
 // On a TV the keyboard of the system lies over the app instead of pushing it up, as a TV has no room for both.
 @Composable

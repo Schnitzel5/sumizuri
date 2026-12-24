@@ -16,7 +16,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 import okio.FileSystem
 import okio.Path
-import org.jetbrains.compose.resources.getString
+import com.sumizuri.app.ui.language.getString
 
 // Installs a source from a file the person has, an extension in the source format. The file is started once to check it runs. Such a file says nothing about itself, so its name starts from the file name and the person fills in the rest. It is then kept under an id of its own, and the same file added again takes the place of the first.
 class SourceFileImporter(private val manager: SourceManager, private val sources: SourceRepository) {

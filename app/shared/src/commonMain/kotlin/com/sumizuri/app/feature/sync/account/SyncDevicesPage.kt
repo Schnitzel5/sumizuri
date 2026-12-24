@@ -30,10 +30,10 @@ import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import com.sumizuri.sync.core.DeviceEntry
 import com.sumizuri.sync.core.DeviceType
-import org.jetbrains.compose.resources.stringResource
 
 // Every device signed in to the account. Any but this one can be signed out, such as a lost phone.
 @Composable

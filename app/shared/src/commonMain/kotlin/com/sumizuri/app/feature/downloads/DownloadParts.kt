@@ -20,7 +20,7 @@ import com.sumizuri.app.shared.resources.download_choose
 import com.sumizuri.app.shared.resources.download_saved_as
 import com.sumizuri.app.shared.resources.download_saved_instead
 import com.sumizuri.app.shared.resources.download_saved_missed
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The round button that saves an episode or tries it again. Holding it, or a press of the right mouse button, opens the choice of quality where there is one.
 @Composable

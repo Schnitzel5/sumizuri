@@ -23,7 +23,7 @@ import com.sumizuri.app.shared.resources.tracker_log_done
 import com.sumizuri.app.shared.resources.tracker_log_gone
 import com.sumizuri.app.ui.kit.sync.RunLogRow
 import com.sumizuri.app.ui.kit.sync.RunLogSection
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The past syncs of each tracker this profile is signed in to, newest first, in the same list as the details of sync.
 @Composable

@@ -15,7 +15,7 @@ import com.sumizuri.app.shared.resources.import_not_now
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.dialog.AppDialog
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Shows the question of the system when something on the home network is about to be reached.
 @Composable

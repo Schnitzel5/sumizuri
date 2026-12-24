@@ -17,7 +17,7 @@ import com.sumizuri.app.shared.resources.reader_light
 import com.sumizuri.app.shared.resources.reader_mode_button
 import com.sumizuri.app.shared.resources.reader_options
 import com.sumizuri.app.ui.kit.dock.DockAction
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The actions of the reader, one button each, which the dock of a phone and the top of a wide window both show.
 @Composable

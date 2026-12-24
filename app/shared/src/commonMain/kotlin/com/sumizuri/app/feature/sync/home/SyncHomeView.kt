@@ -69,9 +69,9 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.card.PageTile
 import com.sumizuri.app.ui.kit.card.TileGrid
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The signed in sync page: how the sync stands with its button on top, then a tile for each part, which opens its own page: the profile it syncs with, what and when it syncs, the devices, what is on the server, past syncs, the account, and the server itself for its owner and admins.
 @Composable

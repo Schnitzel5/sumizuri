@@ -45,8 +45,8 @@ import com.sumizuri.app.shared.resources.browse_section_remove
 import com.sumizuri.app.shared.resources.browse_section_show
 import com.sumizuri.app.shared.resources.browse_section_up
 import com.sumizuri.app.ui.kit.card.softPress
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What the bar of a part can do while the page is changed.
 internal class SectionMoves(

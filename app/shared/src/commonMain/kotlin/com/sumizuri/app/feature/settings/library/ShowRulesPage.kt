@@ -71,10 +71,10 @@ import com.sumizuri.app.ui.kit.setting.ChipsSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // How long typing rests before a list is saved, so Browse is not asked again on every key.

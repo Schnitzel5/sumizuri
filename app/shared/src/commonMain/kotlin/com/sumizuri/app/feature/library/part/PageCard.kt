@@ -36,8 +36,8 @@ import com.sumizuri.app.shared.resources.library_hover_continue
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.cover.CoverArt
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.stringResource
 
 private val PageCardWidth = 300.dp
 private val PageCardHeight = 200.dp

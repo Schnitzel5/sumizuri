@@ -87,9 +87,9 @@ import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The choices of saving chapters to the device: the queue and how it runs, saving new chapters on its own, saving ahead while reading, and taking read chapters off the device. The queue itself is a page of its own.
 @OptIn(ExperimentalLayoutApi::class)

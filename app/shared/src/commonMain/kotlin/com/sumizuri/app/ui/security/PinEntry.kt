@@ -31,12 +31,12 @@ import com.sumizuri.app.shared.resources.lock_pin_wrong
 import com.sumizuri.app.shared.resources.lock_unlock
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.LocalTv
 import com.sumizuri.app.ui.tv.TvPinPad
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 

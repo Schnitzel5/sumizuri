@@ -33,7 +33,7 @@ import com.sumizuri.app.core.log.LogLevel
 import com.sumizuri.app.ui.kit.chips.SoftChip
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Lines this close together from the same place sit under one heading.
 private const val GroupWithinMs = 60_000L

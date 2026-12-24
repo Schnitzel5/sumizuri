@@ -46,8 +46,8 @@ import com.sumizuri.app.shared.resources.guide_titles_of
 import com.sumizuri.app.shared.resources.guide_top
 import com.sumizuri.app.shared.resources.guide_views
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // A piece of script and what it does. The piece goes into the script with a tap.
 private class GuideLine(val code: String, val about: StringResource)

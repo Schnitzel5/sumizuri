@@ -24,7 +24,7 @@ import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.CheckRow
 import com.sumizuri.app.ui.kit.text.WorkingRow
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Says what moving to the picked entry carries over, and asks for a yes.
 @Composable

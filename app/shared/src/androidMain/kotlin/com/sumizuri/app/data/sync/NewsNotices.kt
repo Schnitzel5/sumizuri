@@ -20,12 +20,12 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.notice_mark_read
 import com.sumizuri.app.shared.resources.notice_new_chapters
 import com.sumizuri.app.shared.resources.notice_read
+import com.sumizuri.app.ui.language.getPluralString
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getPluralString
-import org.jetbrains.compose.resources.getString
 
 // The notices of single titles fold under the summary of the check.
 internal const val NewsGroup = "sumizuri.news"

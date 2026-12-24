@@ -22,7 +22,7 @@ import com.sumizuri.app.shared.resources.player_quality
 import com.sumizuri.app.shared.resources.player_settings_title
 import com.sumizuri.app.shared.resources.player_speed
 import com.sumizuri.app.shared.resources.player_subtitles
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One action of the island: its picture, its name, whether its choice is open, and what it does.
 internal class PlayerAction(val icon: ImageVector, val label: String, val active: Boolean, val onClick: () -> Unit)

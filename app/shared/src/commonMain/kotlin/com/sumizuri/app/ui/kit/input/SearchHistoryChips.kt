@@ -20,10 +20,10 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.search_history_clear
 import com.sumizuri.app.ui.kit.chips.ChipRow
 import com.sumizuri.app.ui.kit.chips.SoftActionChip
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // How long the words must stay as they are before they count as a search, so the letters typed on the way are not kept.

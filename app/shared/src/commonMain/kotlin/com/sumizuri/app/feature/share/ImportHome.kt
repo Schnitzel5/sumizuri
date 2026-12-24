@@ -63,11 +63,11 @@ import com.sumizuri.app.ui.kit.input.canDropFiles
 import com.sumizuri.app.ui.kit.input.fileDrop
 import com.sumizuri.app.ui.kit.setting.SettingLinkRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonElement
 import okio.Path
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What the share window shows: its title, the name of the file, and what is in it.
 private data class Sharing(val title: String, val name: String, val kind: ShareKind, val data: JsonElement)

@@ -56,10 +56,10 @@ import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.input.rememberFilePicker
 import com.sumizuri.app.ui.kit.page.AppSheet
 import com.sumizuri.app.ui.kit.setting.PartTabs
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.stringResource
 
 // The parts of the profile as it was, which the sheet lists apart from the blocks to start from.
 private val Classic = setOf(BlockTemplate.Figures, BlockTemplate.Year, BlockTemplate.Continue, BlockTemplate.Statistics)

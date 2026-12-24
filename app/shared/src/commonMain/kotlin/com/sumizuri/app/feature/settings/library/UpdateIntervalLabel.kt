@@ -8,7 +8,7 @@ import com.sumizuri.app.shared.resources.update_every_hour
 import com.sumizuri.app.shared.resources.update_every_hours
 import com.sumizuri.app.shared.resources.update_every_week
 import com.sumizuri.app.shared.resources.update_interval_off
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The words for a number of hours between two checks of the library, with zero for no check on its own.
 @Composable

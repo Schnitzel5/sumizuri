@@ -30,8 +30,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.lock_pin_erase
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.security.PinMaxLength
-import org.jetbrains.compose.resources.stringResource
 
 private val KeyWidth = 84.dp
 private val KeyHeight = 50.dp

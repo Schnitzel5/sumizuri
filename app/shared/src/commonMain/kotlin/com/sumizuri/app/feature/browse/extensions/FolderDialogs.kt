@@ -50,8 +50,8 @@ import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.kit.scroll.panelScroll
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // Puts one source in one folder, the way shelves are picked in the library. The folders of its repo for its kind come first, then the person's, and a new one made here is picked at once.
 @Composable

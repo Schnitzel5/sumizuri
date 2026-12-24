@@ -11,8 +11,8 @@ import com.sumizuri.app.shared.resources.ago_hours
 import com.sumizuri.app.shared.resources.ago_minutes
 import com.sumizuri.app.shared.resources.ago_now
 import com.sumizuri.app.shared.resources.ago_yesterday
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A time as words such as 5 days ago, read against the clock when the screen is drawn.
 @Composable

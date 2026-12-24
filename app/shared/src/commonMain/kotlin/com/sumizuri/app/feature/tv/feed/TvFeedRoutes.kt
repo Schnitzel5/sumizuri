@@ -23,12 +23,12 @@ import com.sumizuri.app.shared.resources.tv_updates_check
 import com.sumizuri.app.shared.resources.tv_updates_checking
 import com.sumizuri.app.shared.resources.tv_updates_empty
 import com.sumizuri.app.shared.resources.tv_updates_failed
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.TvButton
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The new episodes on a TV, a row for each day. OK plays the first new episode of a card, and the button at the top checks the library for more, or stops a check while it runs.
 @Composable

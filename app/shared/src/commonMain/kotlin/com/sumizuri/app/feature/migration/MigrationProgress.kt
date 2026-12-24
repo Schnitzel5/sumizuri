@@ -27,11 +27,11 @@ import com.sumizuri.app.shared.resources.mig_progress_steps
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.text.progressTimeText
-import org.jetbrains.compose.resources.stringResource
 
 // How far the work is: a ring that fills as titles are done with the share in its middle, what runs now, which source of how many, and the time left. When nothing runs it says how many of the picked titles were searched.
 @Composable

@@ -41,8 +41,8 @@ import com.sumizuri.app.shared.resources.reading_group_chapters
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The page for the list of chapters of every title: its order, how it looks, the chapters it hides, and where the next and the one before lead. A title page changes the same choices from its chapter options.
 @Composable

@@ -55,7 +55,7 @@ import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.input.CheckRow
 import com.sumizuri.app.ui.kit.input.rememberFileSaver
 import com.sumizuri.app.ui.kit.scroll.panelScroll
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The window where a backup is set up: what goes in, how much it is squeezed, and an optional password typed twice.
 @Composable

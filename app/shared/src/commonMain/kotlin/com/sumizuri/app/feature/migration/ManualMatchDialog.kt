@@ -40,8 +40,8 @@ import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.input.MenuButton
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // Searches one source by hand for a title the work did not find. The source is picked from the ones of the kind of the title, the name can be changed, and an entry that is tapped becomes the place the title moves to.
 @Composable

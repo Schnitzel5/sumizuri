@@ -31,12 +31,12 @@ import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.security.PinEntry
 import com.sumizuri.app.ui.security.PinMaxLength
 import com.sumizuri.app.ui.security.PinMinLength
 import com.sumizuri.app.ui.security.pinDigits
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Asks for a new PIN twice. It takes digits only, at least four of them, and both must match.
 @Composable

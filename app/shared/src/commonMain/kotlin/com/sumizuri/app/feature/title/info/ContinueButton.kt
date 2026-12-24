@@ -62,10 +62,10 @@ import com.sumizuri.app.shared.resources.title_continue_watched
 import com.sumizuri.app.ui.kit.card.cardFill
 import com.sumizuri.app.ui.kit.card.softFill
 import com.sumizuri.app.ui.kit.glass.glassPane
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // How far through a title the person is: the chapters read and all of them, each number counted once however many copies it has.
 private class ReadSoFar(val read: Int, val total: Int) {

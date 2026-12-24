@@ -36,7 +36,7 @@ import com.sumizuri.app.ui.kit.chips.hasKindChoice
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The orders the titles of a tracker page can take. Titles with no entry yet only have their names to go by.
 internal enum class TitleSort { Name, Updated, Progress, Score }

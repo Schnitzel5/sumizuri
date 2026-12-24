@@ -45,8 +45,8 @@ import com.sumizuri.app.shared.resources.player_log_copied
 import com.sumizuri.app.shared.resources.player_log_copy
 import com.sumizuri.app.shared.resources.player_log_empty
 import com.sumizuri.app.ui.kit.input.rememberCopyText
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
 
 // The strip over the top of the video that says what the player is doing. It shows the last line, opens to every line on a tap, and copies the whole log, for finding out why something does not play.

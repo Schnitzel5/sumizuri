@@ -32,12 +32,12 @@ import com.sumizuri.app.shared.resources.editor_shape_small
 import com.sumizuri.app.shared.resources.editor_shape_style
 import com.sumizuri.app.shared.resources.editor_shape_summary
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import com.sumizuri.app.ui.theme.spec.ShapeSpec
 import com.sumizuri.app.ui.theme.spec.ShapeStyle
 import com.sumizuri.app.ui.theme.spec.ThemeShapes
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // The corners of one kind of piece, which pick reads from the corners of the theme and put writes back. Folded it is one row with a drawing of the corners and their size, and a tap opens how they are cut and how large the large and the small corners are. A pill has no size to choose and only the leaf cut has a small corner.

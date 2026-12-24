@@ -46,11 +46,11 @@ import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.input.AppCheck
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.page.PageList
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.text.displayName
 import com.sumizuri.app.ui.theme.LocalReduceMotion
-import org.jetbrains.compose.resources.stringResource
 
 // Whether the source of a title is gone or broken, which makes it the first thing to move.
 internal val MigrationItem.lost: Boolean get() = title.sourceState != SourceState.Ready

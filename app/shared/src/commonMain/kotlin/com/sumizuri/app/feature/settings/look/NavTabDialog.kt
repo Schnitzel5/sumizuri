@@ -33,7 +33,7 @@ import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.ActionButton
 import com.sumizuri.app.ui.kit.input.AppTextField
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The name and the icon of one tab. An empty name and the reset button give the tab its own back.
 @Composable

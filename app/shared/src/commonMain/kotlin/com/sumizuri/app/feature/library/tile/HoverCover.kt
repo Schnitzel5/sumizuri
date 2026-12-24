@@ -42,8 +42,8 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.library_hover_continue
 import com.sumizuri.app.shared.resources.library_hover_done
 import com.sumizuri.app.shared.resources.library_hover_read
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalThemeSpec
-import org.jetbrains.compose.resources.stringResource
 
 // A cover that, while the pointer of a computer rests on it, dims a little and shows a round button in the middle that goes on reading or watching without opening the page of the title, with how far it is under it. A touch screen never rests a pointer, so phones show the cover alone.
 @Composable

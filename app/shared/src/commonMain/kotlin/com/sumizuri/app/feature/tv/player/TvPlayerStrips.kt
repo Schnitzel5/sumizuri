@@ -39,9 +39,9 @@ import com.sumizuri.app.shared.resources.player_speed
 import com.sumizuri.app.shared.resources.player_subtitles
 import com.sumizuri.app.shared.resources.player_subtitles_off
 import com.sumizuri.app.source.model.SourceVideo
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
 import com.sumizuri.app.ui.tv.tvCard
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 
 // One card of a strip: its name, a line under it when there is more to say, whether it is the one in use, and what OK does.

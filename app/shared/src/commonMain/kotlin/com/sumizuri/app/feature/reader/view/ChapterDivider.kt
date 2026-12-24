@@ -26,9 +26,9 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.chapters_missing
 import com.sumizuri.app.shared.resources.reader_end_of
 import com.sumizuri.app.ui.kit.page.PageGutter
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Where the scroll goes on from one chapter into the next: a quiet line with the chapter that ended on it, the name of the one that starts here, and a warning when chapters are missing between them.
 @Composable

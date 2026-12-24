@@ -55,7 +55,7 @@ import com.sumizuri.app.ui.kit.glass.panelSolid
 import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.motion.motionMs
 import kotlin.math.roundToInt
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // How long the name takes to come into the bar, and how far below it starts.
 private const val NameMs = 220

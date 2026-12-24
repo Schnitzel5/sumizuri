@@ -19,10 +19,10 @@ import com.sumizuri.app.shared.resources.editor_title_lines
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.spec.CoverAspect
 import com.sumizuri.app.ui.theme.spec.CoverBadgeStyle
 import com.sumizuri.app.ui.theme.spec.ProgressStyle
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // The tab of covers: their shape, how many lines of the name show, how the count of unread chapters is drawn, the line around a cover and the shadow under it, the bar of how far a title is read, and the corners.

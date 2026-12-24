@@ -36,7 +36,7 @@ import com.sumizuri.app.shared.resources.reader_mode_default
 import com.sumizuri.app.shared.resources.reader_mode_make_default
 import com.sumizuri.app.shared.resources.reader_mode_this_title
 import com.sumizuri.app.ui.kit.dock.PanelHead
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // How big the button to the chapter before or after is at an end of the row.
 private val ChapterEndWidth = 44.dp

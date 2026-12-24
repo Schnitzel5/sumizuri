@@ -6,7 +6,7 @@ import com.sumizuri.app.data.model.Title
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.app_name
 import com.sumizuri.app.shared.resources.untitled
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The name of a title, or a word for it when a source gave none.
 @Composable

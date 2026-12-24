@@ -65,10 +65,10 @@ import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.card.softFill
 import com.sumizuri.app.ui.kit.cover.MarkColors
 import com.sumizuri.app.ui.kit.cover.rememberMarkColors
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.stringResource
 
 // The room the buttons at the end of a row keep under a mouse, so the row does not shift when they show.
 

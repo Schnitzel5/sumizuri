@@ -63,9 +63,9 @@ import com.sumizuri.app.shared.resources.editor_color_reset
 import com.sumizuri.app.ui.kit.art.AppIconTile
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.appName
 import com.sumizuri.app.ui.theme.spec.toLong
-import org.jetbrains.compose.resources.stringResource
 
 // From this width the parts sit in a list beside the picker, and below it they wrap above the picker.
 private val WideFrom = 560.dp

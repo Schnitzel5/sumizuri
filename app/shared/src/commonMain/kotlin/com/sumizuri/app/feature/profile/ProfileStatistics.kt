@@ -55,8 +55,8 @@ import com.sumizuri.app.ui.kit.card.TitledCard
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.text.Figure
 import com.sumizuri.app.ui.kit.text.FigureSize
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 

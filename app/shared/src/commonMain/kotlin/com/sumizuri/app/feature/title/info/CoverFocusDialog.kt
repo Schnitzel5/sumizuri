@@ -40,7 +40,7 @@ import com.sumizuri.app.ui.kit.cover.focus.rememberCoverFocus
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.image.imageRequest
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Lets a person tap where the backdrop should centre on the cover, for when the guess chose a hand or a logo over the face.
 @Composable

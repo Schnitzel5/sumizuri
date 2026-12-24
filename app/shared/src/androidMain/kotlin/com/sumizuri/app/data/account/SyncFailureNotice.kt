@@ -13,7 +13,7 @@ import com.sumizuri.app.data.sync.canNotify
 import com.sumizuri.app.data.sync.noticeIcon
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.sync_notice_channel
-import org.jetbrains.compose.resources.getString
+import com.sumizuri.app.ui.language.getString
 
 // The kind of notice for syncs that did not finish, which the person can turn off on its own in the settings of the system.
 private const val ProblemChannel = "sync_problems"

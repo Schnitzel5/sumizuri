@@ -40,9 +40,9 @@ import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.page.PageTopBar
 import com.sumizuri.app.ui.kit.page.ReadableColumn
 import com.sumizuri.app.ui.kit.step.StepTrack
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.stringResource
 
 // The page for moving many titles at once, as three steps: pick the titles, pick the sources, then search and review. The rules open from the gear at the top, and the bar under the steps moves on.
 @Composable

@@ -64,12 +64,12 @@ import com.sumizuri.app.ui.kit.input.squareAvatar
 import com.sumizuri.app.ui.kit.page.BottomSheet
 import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.scroll.panelScroll
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.decodeToImageBitmap
-import org.jetbrains.compose.resources.stringResource
 
 private const val LongestName = 40
 private const val PictureSize = 512

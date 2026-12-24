@@ -49,8 +49,8 @@ import com.sumizuri.app.shared.resources.browse_style_list
 import com.sumizuri.app.shared.resources.browse_style_row
 import com.sumizuri.app.shared.resources.browse_style_spotlight
 import com.sumizuri.app.shared.resources.browse_style_strip
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The name of what a part shows, and the line that tells what it is when one is added.
 internal fun SectionContent.label(): StringResource = when (this) {

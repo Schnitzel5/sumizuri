@@ -22,12 +22,12 @@ import com.sumizuri.app.shared.resources.library_cancel_update
 import com.sumizuri.app.shared.resources.notice_checking
 import com.sumizuri.app.shared.resources.notice_checking_progress
 import com.sumizuri.app.shared.resources.notice_checking_stopping
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val CheckingNotice = 2

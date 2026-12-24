@@ -53,8 +53,8 @@ import com.sumizuri.app.shared.resources.profile_stats
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.displayName
-import org.jetbrains.compose.resources.stringResource
 
 // What a block needs from the page besides its own view: the statistics and the titles being read for the parts of the profile as it was, how wide the page is, and a way to open a title.
 class BlockEnv(val stats: ReadingStats, val recent: List<FeedItem>, val wide: Boolean, val onOpenTitle: (Long) -> Unit)

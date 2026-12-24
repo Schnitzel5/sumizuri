@@ -6,7 +6,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.cancel
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The button that closes a dialog without doing what it asks.
 @Composable

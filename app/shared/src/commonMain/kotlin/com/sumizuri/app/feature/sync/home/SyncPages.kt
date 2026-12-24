@@ -69,7 +69,7 @@ import com.sumizuri.app.ui.kit.chips.FilterTabs
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The three parts of what is on the server.
 private val DataTabs = listOf(SyncTab.Library, SyncTab.Updates, SyncTab.History)

@@ -30,7 +30,7 @@ import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.kit.setting.choiceTrack
 import com.sumizuri.app.ui.theme.ThemeMode
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The page for the look of the app: light or dark, and under it the themes to choose from, with the ways to make one and to change one.
 @Composable

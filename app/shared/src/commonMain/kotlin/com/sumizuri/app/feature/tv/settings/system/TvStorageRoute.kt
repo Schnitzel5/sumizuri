@@ -41,11 +41,11 @@ import com.sumizuri.app.shared.resources.storage_usage
 import com.sumizuri.app.shared.resources.tv_storage_remove
 import com.sumizuri.app.shared.resources.tv_storage_sure
 import com.sumizuri.app.ui.kit.image.PageCache
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
 import com.sumizuri.app.ui.tv.TvButton
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What the app takes on a TV: a bar of it, then a row for each part. OK on a cache clears it, and the saved episodes go only on a second press, since they are slow to get back.
 @Composable

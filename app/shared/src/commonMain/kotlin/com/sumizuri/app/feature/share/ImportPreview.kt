@@ -41,11 +41,11 @@ import com.sumizuri.app.shared.resources.take_repos
 import com.sumizuri.app.shared.resources.take_settings
 import com.sumizuri.app.shared.resources.take_theme
 import com.sumizuri.app.ui.kit.card.AppCard
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import kotlinx.serialization.json.jsonObject
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What a file holds, shown before it is taken: the theme drawn in its colors, the repos by name, or how many settings or what block it is.
 @Composable

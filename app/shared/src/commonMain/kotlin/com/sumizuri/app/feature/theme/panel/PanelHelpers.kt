@@ -6,10 +6,10 @@ import com.sumizuri.app.feature.theme.ThemeEditorState
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.allStringResources
 import com.sumizuri.app.ui.kit.setting.SliderSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import com.sumizuri.app.ui.theme.spec.toLong
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The words for a choice of an enum, looked up by the name of the enum and of the choice, so each choice has its text in every language.
 @Composable

@@ -5,8 +5,8 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.notice_more
 import com.sumizuri.app.shared.resources.notice_new_chapters
 import com.sumizuri.app.shared.resources.notice_new_line
-import org.jetbrains.compose.resources.getPluralString
-import org.jetbrains.compose.resources.getString
+import com.sumizuri.app.ui.language.getPluralString
+import com.sumizuri.app.ui.language.getString
 
 // What the system does for the checks of the library besides the app: running them while the app is closed, and telling about new chapters.
 expect object UpdatePlatform {

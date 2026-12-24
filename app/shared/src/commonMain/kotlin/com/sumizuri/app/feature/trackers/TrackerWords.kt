@@ -33,7 +33,7 @@ import com.sumizuri.app.shared.resources.tracker_status_reading
 import com.sumizuri.app.shared.resources.tracker_status_rereading
 import com.sumizuri.app.shared.resources.tracker_status_rewatching
 import com.sumizuri.app.shared.resources.tracker_status_watching
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.abs
 
 // A status in the words of the kind of title, so a show is watched and a book is read.

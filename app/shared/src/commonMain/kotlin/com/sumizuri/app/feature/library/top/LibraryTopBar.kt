@@ -44,9 +44,9 @@ import com.sumizuri.app.shared.resources.titles_count
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.kit.page.PageTopBar
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.progressTimeText
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The bar over the library. The name with how many titles are shown under it, or how far the check for new chapters has got with a line along the bottom. On the right the search, the look of the grid, a stop while the check runs, the saved chapters while some are on the way, and a menu to update, to open a title by chance, to change the shelves and to see the saved chapters.
 @Composable

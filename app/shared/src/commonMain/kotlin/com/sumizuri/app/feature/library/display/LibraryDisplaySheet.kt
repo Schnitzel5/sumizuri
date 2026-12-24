@@ -12,7 +12,7 @@ import com.sumizuri.app.shared.resources.display_shelves
 import com.sumizuri.app.shared.resources.display_title
 import com.sumizuri.app.ui.kit.card.AppListRow
 import com.sumizuri.app.ui.kit.page.AppSheet
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The look of the library over the page, with a way to the page where the shelves are changed. The sheet is a panel in the middle on a wide window. Each choice is saved as it is made.
 @OptIn(ExperimentalMaterial3Api::class)

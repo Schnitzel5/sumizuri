@@ -26,7 +26,7 @@ import com.sumizuri.app.ui.kit.setting.ChipsSetting
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The filters a source offers in one sheet, a choice of one, a choice of several, or a switch, and Apply runs the search with them. Filters next to each other share a card, and a choice of several, which is often a long list of genres, has a card of its own.
 @OptIn(ExperimentalMaterial3Api::class)

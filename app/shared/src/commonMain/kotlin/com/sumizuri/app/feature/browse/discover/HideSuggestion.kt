@@ -12,7 +12,7 @@ import com.sumizuri.app.shared.resources.discover_hide_suggestion
 import com.sumizuri.app.shared.resources.discover_hide_suggestion_message
 import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Hiding a suggestion of Browse: a long press or the right button on a title of a source asks to hide it. It stays out of every list, and each title hidden from a source counts against that source when All picks the sources it mixes.
 

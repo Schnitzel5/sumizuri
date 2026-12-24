@@ -36,7 +36,7 @@ import com.sumizuri.app.source.model.CastMember
 import com.sumizuri.app.ui.kit.image.imageRequest
 import com.sumizuri.app.ui.kit.page.EdgeRow
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 private val Photo = 60.dp
 private val Cell = 76.dp

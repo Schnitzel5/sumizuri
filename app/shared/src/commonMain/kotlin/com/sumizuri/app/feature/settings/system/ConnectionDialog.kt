@@ -47,12 +47,12 @@ import com.sumizuri.app.ui.kit.input.rememberFilePicker
 import com.sumizuri.app.ui.kit.input.rememberImagePicker
 import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.FileSystem
 import okio.Path
-import org.jetbrains.compose.resources.stringResource
 
 // The largest file taken for a field. A key or a WireGuard config is a few kilobytes, so anything bigger is the wrong file.
 private const val FileMaxBytes = 64L * 1024

@@ -18,7 +18,7 @@ import com.sumizuri.app.shared.resources.gesture_swipe_left
 import com.sumizuri.app.shared.resources.gesture_swipe_right
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // What a tap, a long press and a double tap on a cover of the library do, what a swipe or a long press on a chapter does, and what a second tap on the open tab does, in a card for each place.
 @Composable

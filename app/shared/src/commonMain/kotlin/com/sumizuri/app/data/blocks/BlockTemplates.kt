@@ -16,6 +16,7 @@ import com.sumizuri.app.shared.resources.profile_chapters_read
 import com.sumizuri.app.shared.resources.profile_stats
 import com.sumizuri.app.shared.resources.stats_current_streak
 import com.sumizuri.app.shared.resources.stats_per_active_day
+import com.sumizuri.app.ui.language.getString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
@@ -23,7 +24,6 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.getString
 import kotlin.random.Random
 
 private val Pretty = Json { prettyPrint = true }

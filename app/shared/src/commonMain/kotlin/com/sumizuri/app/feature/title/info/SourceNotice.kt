@@ -23,8 +23,8 @@ import com.sumizuri.app.shared.resources.source_broken_notice
 import com.sumizuri.app.shared.resources.title_offline_notice
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.card.AppCard
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
-import org.jetbrains.compose.resources.stringResource
 
 // Says that a title whose source can be reached does not work, since its address may have changed, and offers to move it. With no connection the title is fine, so it says that instead. A title whose source cannot be reached has its own part of the page, so this shows nothing for it.
 @Composable

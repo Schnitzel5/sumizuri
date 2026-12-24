@@ -23,8 +23,8 @@ import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // How a feed page is laid out: the style, the rows when it is a list, how big the covers are when it is a grid, and, on the updates page, what shows beside the list, whether a swipe marks a row read and whether older chapters stay. Each choice is saved as it is made.

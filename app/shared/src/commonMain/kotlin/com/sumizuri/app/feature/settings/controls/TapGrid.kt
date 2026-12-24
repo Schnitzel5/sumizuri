@@ -30,7 +30,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.tap_zone_nothing
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A bar never gets thinner than this share, so a cell can always be tapped.
 private const val Thinnest = 0.05f

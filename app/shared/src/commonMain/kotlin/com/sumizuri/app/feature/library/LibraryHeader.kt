@@ -22,9 +22,9 @@ import com.sumizuri.app.shared.resources.library_search_everywhere
 import com.sumizuri.app.shared.resources.library_show_all
 import com.sumizuri.app.shared.resources.library_show_them
 import com.sumizuri.app.shared.resources.library_unreachable
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.Unfold
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What stands above the covers, which scrolls with them: the notes, the search, the shelves as tabs and the row of chips for the order, the kinds and the filters.
 @Composable

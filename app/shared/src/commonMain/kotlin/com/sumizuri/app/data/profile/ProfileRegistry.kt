@@ -47,6 +47,9 @@ class ProfileRegistry(
     // The proxy the whole app goes through, which belongs to this device like the sync account.
     val networkFile: Path = folder / "network.json"
 
+    // The languages fetched for the app and the lines a person translated, which every profile shares.
+    val languagesFolder: Path = folder / "languages"
+
     // The devices this one paired with for nearby sync, which belong to the device and not to one profile.
     val nearbyFile: Path = folder / "nearby.json"
 

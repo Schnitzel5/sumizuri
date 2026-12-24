@@ -44,8 +44,8 @@ import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.tv.TvButton
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // The start every address has, already in the field.

@@ -37,8 +37,8 @@ import com.sumizuri.app.shared.resources.view_kind_problem
 import com.sumizuri.app.shared.resources.view_kind_ring
 import com.sumizuri.app.shared.resources.view_kind_stack
 import com.sumizuri.app.shared.resources.view_kind_text
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What kind of view a block shows, in words.
 private fun BlockView.kind(): StringResource = when (this) {

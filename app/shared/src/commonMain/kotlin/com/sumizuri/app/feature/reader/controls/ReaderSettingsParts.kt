@@ -38,8 +38,8 @@ import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.percentText
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // How the reader looks: what is behind the pages, how a page turns, and the color filters, which only pictures take.

@@ -25,7 +25,7 @@ import com.sumizuri.app.shared.resources.browse_section_empty
 import com.sumizuri.app.ui.kit.card.SectionHead
 import com.sumizuri.app.ui.kit.cover.PlaceGroup
 import com.sumizuri.app.ui.kit.cover.TilePlace
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.ceil
 
 // How many titles an endless grid shows while the page is changed, so the parts under it stay in reach.

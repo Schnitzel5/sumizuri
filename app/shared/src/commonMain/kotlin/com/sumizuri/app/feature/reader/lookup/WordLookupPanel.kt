@@ -23,7 +23,7 @@ import com.sumizuri.app.shared.resources.lookup_search_web
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 import com.sumizuri.app.ui.kit.dock.PanelHead
 import com.sumizuri.app.ui.kit.scroll.panelScroll
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The meaning of a word as a panel the dock grows to hold. The result is null while the dictionary is being asked.
 @OptIn(ExperimentalMaterial3Api::class)

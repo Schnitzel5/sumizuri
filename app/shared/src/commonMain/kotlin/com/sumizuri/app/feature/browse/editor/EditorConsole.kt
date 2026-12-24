@@ -32,7 +32,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.clear
 import com.sumizuri.app.shared.resources.ext_edit_console
 import com.sumizuri.app.shared.resources.ext_edit_console_empty
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // What the draft said while it was tried: its console lines, its traces and its requests, each with the time since the first line, colored by how serious it is. It follows the newest line, the lines can be selected and copied, and a tap on its name folds it down to give the results more room.
 @Composable

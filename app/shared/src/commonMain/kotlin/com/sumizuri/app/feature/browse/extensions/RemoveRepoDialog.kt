@@ -7,7 +7,7 @@ import com.sumizuri.app.shared.resources.remove
 import com.sumizuri.app.shared.resources.repo_remove_message
 import com.sumizuri.app.shared.resources.repo_remove_title
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Asks before a repo is removed, and says that the sources installed from it stay.
 @Composable

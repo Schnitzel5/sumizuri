@@ -25,7 +25,7 @@ import com.sumizuri.app.ui.kit.chips.ChipRow
 import com.sumizuri.app.ui.kit.chips.SoftChip
 import com.sumizuri.app.ui.kit.input.MenuButton
 import com.sumizuri.app.ui.kit.setting.SettingsHeading
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Chips that pick a whole kind of title in one tap: all, none, those whose source is lost, and those with chapters left to read. The one that matches what is picked now is lit.
 @Composable

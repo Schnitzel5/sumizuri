@@ -55,11 +55,11 @@ import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.cover.SourceMark
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.hiddenUnder
 import com.sumizuri.app.ui.tv.tvCard
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // How near the end of the grid the focus comes before the next page is asked for.

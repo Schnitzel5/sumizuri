@@ -53,10 +53,10 @@ import com.sumizuri.app.shared.resources.tv_row_more
 import com.sumizuri.app.shared.resources.tv_row_new
 import com.sumizuri.app.shared.resources.tv_row_popular
 import com.sumizuri.app.ui.kit.cover.CoverArt
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.tvCard
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // How tall the area for the title in focus is, how wide a poster is, and how long the focus rests before that area follows it.

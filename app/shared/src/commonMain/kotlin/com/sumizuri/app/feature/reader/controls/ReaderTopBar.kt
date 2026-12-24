@@ -44,7 +44,7 @@ import com.sumizuri.app.shared.resources.reader_translate
 import com.sumizuri.app.shared.resources.reader_translate_off
 import com.sumizuri.app.ui.kit.input.BackButton
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 
 // The top of the reader: back, the name of the chapter with the title under it, the bookmark, the comments when the source has them, and a menu with the rest. A small mark under the name says progress is not being saved.

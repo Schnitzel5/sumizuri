@@ -64,7 +64,7 @@ import com.sumizuri.app.shared.resources.setup_feature_anime_hint
 import com.sumizuri.app.shared.resources.setup_feature_manga_hint
 import com.sumizuri.app.shared.resources.setup_feature_novel_hint
 import com.sumizuri.app.ui.kit.card.cardFill
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.PI
 import kotlin.math.sin
 

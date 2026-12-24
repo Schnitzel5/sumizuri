@@ -32,8 +32,8 @@ import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.chips.SoftChip
 import com.sumizuri.app.ui.kit.cover.SourceMark
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
-import org.jetbrains.compose.resources.stringResource
 
 // What the app shows about the source: its name, language, site, icon and kind, with a button that takes them from the code. A note says where saving goes.
 @Composable

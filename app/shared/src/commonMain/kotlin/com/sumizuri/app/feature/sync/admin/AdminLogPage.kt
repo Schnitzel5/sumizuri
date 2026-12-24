@@ -14,8 +14,8 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
-import org.jetbrains.compose.resources.stringResource
 
 // What was done on the server, newest first: who did it, what, to whom, and when. The server writes each line in its own words.
 @Composable

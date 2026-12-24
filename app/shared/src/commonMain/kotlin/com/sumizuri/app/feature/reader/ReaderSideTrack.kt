@@ -31,7 +31,7 @@ import com.sumizuri.app.shared.resources.reader_next_chapter
 import com.sumizuri.app.shared.resources.reader_previous_chapter
 import com.sumizuri.app.ui.kit.glass.controlShade
 import com.sumizuri.app.ui.kit.glass.glassPane
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The chapter before or after, by its id and the number shown under its arrow.
 internal class SideChapter(val id: Long?, val number: String?)

@@ -21,8 +21,8 @@ import com.sumizuri.app.shared.resources.experimental_models_get
 import com.sumizuri.app.shared.resources.reader_pages_setup
 import com.sumizuri.app.shared.resources.reader_pages_setup_hint
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 private const val Megabyte = 1_000_000L
 

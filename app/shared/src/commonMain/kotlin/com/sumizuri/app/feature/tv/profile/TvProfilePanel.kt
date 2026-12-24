@@ -40,12 +40,12 @@ import com.sumizuri.app.shared.resources.tv_profile_look_text
 import com.sumizuri.app.shared.resources.tv_profile_name
 import com.sumizuri.app.shared.resources.tv_profile_watching
 import com.sumizuri.app.shared.resources.tv_profile_watching_text
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.TvOverlay
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What opens over the profile page of a TV.
 internal enum class TvPanel { Look, Watching, Name, Pin, Sync, Phone }

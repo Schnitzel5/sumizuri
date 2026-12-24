@@ -31,7 +31,7 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.art.InkTonalButton
 import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.page.PageGutter
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The soft bar under the steps: what the step holds and the buttons that move on. On the last step it starts or stops a search and moves what was found.
 @Composable

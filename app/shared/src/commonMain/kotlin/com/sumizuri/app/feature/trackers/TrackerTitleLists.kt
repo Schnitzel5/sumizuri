@@ -51,8 +51,8 @@ import com.sumizuri.app.ui.kit.cover.badge.PickBadge
 import com.sumizuri.app.ui.kit.sync.ListStep
 import com.sumizuri.app.ui.kit.sync.MoreRows
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // How wide a cover of the grid is at least, so a phone shows three in a row and a wide window more, at a size that still reads.
 private val CellWidth = 120.dp

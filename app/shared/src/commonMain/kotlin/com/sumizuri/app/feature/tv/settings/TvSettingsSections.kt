@@ -55,12 +55,12 @@ import com.sumizuri.app.shared.resources.tv_profile_trackers_value
 import com.sumizuri.app.shared.resources.tv_settings_check
 import com.sumizuri.app.shared.resources.tv_settings_skip_done
 import com.sumizuri.app.shared.resources.tv_settings_skip_new
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.ThemeMode
 import com.sumizuri.app.ui.tv.TvChoiceRow
 import com.sumizuri.app.ui.tv.TvLinkRow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The settings of one part, the first of which the focus goes to when the remote moves into the part.
 @Composable

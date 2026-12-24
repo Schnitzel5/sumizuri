@@ -44,9 +44,9 @@ import com.sumizuri.app.ui.kit.dock.DockMargin
 import com.sumizuri.app.ui.kit.dock.IslandWidth
 import com.sumizuri.app.ui.kit.dock.WideIslandWidth
 import com.sumizuri.app.ui.kit.dock.keepTaps
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.unitCount
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // From this width of room the island lays its rows out in one.

@@ -38,11 +38,11 @@ import com.sumizuri.app.shared.resources.tv_trackers_sign_out
 import com.sumizuri.app.shared.resources.tv_trackers_sign_out_sure
 import com.sumizuri.app.shared.resources.tv_trackers_signed_in
 import com.sumizuri.app.shared.resources.tv_trackers_text
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.TvOverlay
 import com.sumizuri.app.ui.tv.TvRow
 import com.sumizuri.app.ui.tv.hiddenUnder
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The trackers on a TV: each one that keeps lists of videos, with the account it is signed in to. Signing in is done from a phone, which sends its accounts over, and signing out asks for a second press first.
 @Composable

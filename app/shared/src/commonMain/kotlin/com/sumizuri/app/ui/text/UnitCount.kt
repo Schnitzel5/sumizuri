@@ -8,8 +8,8 @@ import com.sumizuri.app.shared.resources.chapter_number
 import com.sumizuri.app.shared.resources.chapters_count
 import com.sumizuri.app.shared.resources.episode_number
 import com.sumizuri.app.shared.resources.episodes_count
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.roundToLong
 
 // 163 chapters or 12 episodes, with the plural of the language.

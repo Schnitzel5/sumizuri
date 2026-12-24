@@ -6,8 +6,8 @@ import com.sumizuri.app.shared.resources.source_remove_keep
 import com.sumizuri.app.shared.resources.source_remove_message
 import com.sumizuri.app.shared.resources.source_remove_title
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Asks before a source is removed while saved titles still came from it, and says what becomes of them.
 @Composable

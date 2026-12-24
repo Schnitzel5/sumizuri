@@ -58,10 +58,10 @@ import com.sumizuri.app.shared.resources.weekday_6
 import com.sumizuri.app.ui.kit.cover.sourceName
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import com.sumizuri.app.ui.text.unitCount
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 private val Weekdays =
     listOf(

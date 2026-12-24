@@ -44,8 +44,8 @@ import com.sumizuri.app.shared.resources.window_restore
 import com.sumizuri.app.ui.kit.art.IconPainter
 import com.sumizuri.app.ui.kit.glass.glassLight
 import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.appName
-import org.jetbrains.compose.resources.stringResource
 
 // How tall the bar is.
 private val BarHeight = 36.dp

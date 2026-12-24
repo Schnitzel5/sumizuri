@@ -17,13 +17,13 @@ import com.sumizuri.app.source.model.CommentSort
 import com.sumizuri.app.source.model.SourceCatalog
 import com.sumizuri.app.source.model.SourceChapter
 import com.sumizuri.app.source.model.SourceEntry
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
 
 // Asks the draft for each thing a source can give and shows what came back, with notes on what would look wrong in the app. One step runs at a time, and a new one stops the one before. Run all goes through every step the code offers and writes a report.
 internal class ExtensionTester(

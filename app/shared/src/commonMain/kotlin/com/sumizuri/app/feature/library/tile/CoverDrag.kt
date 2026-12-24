@@ -35,7 +35,7 @@ import com.sumizuri.app.data.model.library.Category
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.library_drop_on_shelf
 import com.sumizuri.app.ui.kit.cover.CoverArt
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Covers being dragged onto a shelf: the titles they carry, where the pointer is on the window, and where each shelf they can be dropped on sits.
 @Stable

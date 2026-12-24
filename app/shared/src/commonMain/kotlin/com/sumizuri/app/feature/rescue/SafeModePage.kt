@@ -82,7 +82,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import okio.FileSystem
 import okio.Path
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The line of a report that names the error.
 private const val ErrorLine = "Error: "

@@ -50,8 +50,8 @@ import com.sumizuri.app.shared.resources.selection_unbookmark
 import com.sumizuri.app.ui.kit.glass.FloatSurface
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The bar that takes the place of the top bar while chapters are picked, with what can be done to them.
 @Composable

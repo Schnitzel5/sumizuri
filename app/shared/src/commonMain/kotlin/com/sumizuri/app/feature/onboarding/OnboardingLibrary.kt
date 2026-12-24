@@ -70,8 +70,8 @@ import com.sumizuri.app.ui.kit.card.ListChevron
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A backup of this app or of another, brought in here. The way is the row of the backup page. While it works, a ring fills with the count of titles, and at the end a tick draws itself over what came in. Asking for a password or a yes uses the windows of the backup page.
 @Composable

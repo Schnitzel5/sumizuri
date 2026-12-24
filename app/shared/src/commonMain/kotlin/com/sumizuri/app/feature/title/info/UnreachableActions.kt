@@ -24,7 +24,7 @@ import com.sumizuri.app.shared.resources.title_read_progress
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.cover.sourceName
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // What stands where the continue button would be on a title whose source cannot be reached: how many chapters are read, which is what the page can still tell, a line that says why the chapters do not open, and the way out. A source that is off is turned on, and one that is not installed is replaced by moving the title to another.
 @Composable

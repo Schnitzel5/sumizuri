@@ -33,11 +33,11 @@ import com.sumizuri.app.shared.resources.settings_new
 import com.sumizuri.app.ui.kit.card.ListChevron
 import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.theme.LocalThemeSpec
-import org.jetbrains.compose.resources.stringResource
 
 // The list of the settings, the same on a phone and beside an open page: each group under its name as one soft card, and each page a row with its icon on a round wash, its name and what it is set to. The page open beside the list is lit, and alone on a phone an arrow shows a row opens a page when the theme has them.
 @Composable

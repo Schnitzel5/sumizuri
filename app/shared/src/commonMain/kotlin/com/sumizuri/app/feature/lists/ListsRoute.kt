@@ -57,8 +57,8 @@ import com.sumizuri.app.ui.kit.scroll.ReorderCell
 import com.sumizuri.app.ui.kit.scroll.gridReorder
 import com.sumizuri.app.ui.kit.scroll.rememberGridReorder
 import com.sumizuri.app.ui.kit.scroll.withShownOrder
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
-import org.jetbrains.compose.resources.stringResource
 
 // The windows the page of the lists can open over itself.
 private sealed interface ListsWindow {

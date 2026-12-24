@@ -44,8 +44,8 @@ import com.sumizuri.app.ui.kit.input.ActionButton
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 internal val KeyPlace.label: StringResource
     get() = when (this) {

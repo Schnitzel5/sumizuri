@@ -28,12 +28,12 @@ import com.sumizuri.app.core.log.crashForTest
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.safe_running
 import com.sumizuri.app.shared.resources.safe_window_title
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.appName
 import com.sumizuri.app.ui.theme.SumizuriTheme
 import com.sumizuri.app.ui.theme.ThemeMode
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 
 // How long after the app shows the test of safe mode closes it.
 private const val CrashTestAfterMs = 1_500L

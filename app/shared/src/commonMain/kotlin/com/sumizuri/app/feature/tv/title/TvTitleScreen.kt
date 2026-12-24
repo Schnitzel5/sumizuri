@@ -55,11 +55,11 @@ import com.sumizuri.app.shared.resources.tv_title_seasons
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.cover.focus.focusAlignment
 import com.sumizuri.app.ui.kit.cover.focus.rememberCoverFocus
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
 import com.sumizuri.app.ui.theme.CoverTheme
 import com.sumizuri.app.ui.tv.TvButton
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What the page of a title can ask for on a TV.
 internal class TvTitleCalls(

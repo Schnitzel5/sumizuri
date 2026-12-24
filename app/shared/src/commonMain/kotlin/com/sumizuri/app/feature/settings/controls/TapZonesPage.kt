@@ -31,7 +31,7 @@ import com.sumizuri.app.ui.kit.setting.PartTabs
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.roundToInt
 
 // What a tap on each part of the screen does in the reader, for pages and for the long scroll. Each has a grid to change cell by cell, ready made layouts, a mirror for the other hand, and the size of the bands.

@@ -30,13 +30,13 @@ import com.sumizuri.app.shared.resources.place_card
 import com.sumizuri.app.shared.resources.place_files_app
 import com.sumizuri.app.shared.resources.place_usual
 import com.sumizuri.app.ui.kit.canOpenFolders
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
 
 // How often a page looks again whether a place is there and how much room it has.

@@ -46,8 +46,8 @@ import com.sumizuri.app.shared.resources.privacy_short_1
 import com.sumizuri.app.shared.resources.privacy_short_title
 import com.sumizuri.app.shared.resources.privacy_title
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The parts of the legal page, each a heading with its paragraphs.
 internal val LegalParts = listOf(
