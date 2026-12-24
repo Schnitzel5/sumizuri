@@ -3759,6 +3759,16 @@
     <string name="browse_edit_share">Share this layout</string>
     <string name="browse_mix">Sources mixed in All</string>
     <string name="browse_mix_hint">The lists of All mix this many of your sources. Pinned sources go first, then the ones you use most.</string>
+    <string name="browse_look">Browse style</string>
+    <string name="browse_look_hint">Discovery shows popular and new titles from your sources. The source list shows the sources, and you open one to look through it.</string>
+    <string name="browse_look_discovery">Discovery</string>
+    <string name="browse_look_sources">Source list</string>
+    <string name="browse_look_to_sources">Show as a source list</string>
+    <string name="browse_look_to_discovery">Show Discovery</string>
+    <string name="browse_by_language">By language</string>
+    <string name="browse_no_groups">No groups</string>
+    <string name="browse_jump_back">Jump back in</string>
+    <string name="browse_search_all_for">Search all sources for %1$s</string>
     <string name="browse_arrange">Arrange</string>
     <string name="browse_arrange_hint">Drag a part by its handle to move it</string>
     <string name="browse_section_drag">Drag to move</string>

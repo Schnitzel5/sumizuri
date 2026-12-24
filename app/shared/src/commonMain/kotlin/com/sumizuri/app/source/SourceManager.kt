@@ -33,6 +33,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import okio.Path
 import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 // How long a call of a draft in the editor may take, shorter than for a real source, so a stuck test gives its answer soon.
 private const val TestTimeoutMs = 30_000L
@@ -89,6 +90,20 @@ class SourceManager(
     // Whether the person let a source reach the home network, where a media server may be.
     suspend fun mayReachHome(sourceId: String): Boolean = HomeNetwork.allowed(sourceId, values)
 
+    // Gets the engine ready before the first source is opened, so that one does not wait for it. No site is asked for anything.
+    suspend fun prepare() = lock.withLock {
+        if (scripts != null) return@withLock
+        val began = TimeSource.Monotonic.markNow()
+        try {
+            scripts = EngineScripts.load()
+            AppLog.info("sources", "the engine was ready in ${began.elapsedNow().inWholeMilliseconds} ms")
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            AppLog.error("sources", "could not get the engine ready", error)
+        }
+    }
+
     suspend fun open(installed: InstalledSource): SourceResult<Source> = lock.withLock {
         // The sources of files on the device are built in, keep nothing between calls and need no engine.
         if (LocalSources.isLocal(
@@ -102,6 +117,7 @@ class SourceManager(
         current?.source?.close()
         running.remove(installed.id)
         runningIds = running.keys.toList()
+        val began = TimeSource.Monotonic.markNow()
         try {
             val engine = scripts ?: EngineScripts.load().also { scripts = it }
             val browserFirst = StoredBrowserFirstFlag(installed.id, values)
@@ -131,7 +147,10 @@ class SourceManager(
             val source = inTime { ExtensionSource.open(runnable(installed), engine, host).also { it.fillHeaders() } }
             running[installed.id] = Running(installed, source)
             runningIds = running.keys.toList()
-            AppLog.info("sources", "started ${installed.id} version ${installed.version}")
+            AppLog.info(
+                "sources",
+                "started ${installed.id} version ${installed.version} in ${began.elapsedNow().inWholeMilliseconds} ms",
+            )
             SourceResult.Ok(source)
         } catch (error: CancellationException) {
             throw error

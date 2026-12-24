@@ -45,6 +45,15 @@ object SettingKey {
     // Whether the library is one tab, or one tab for each kind.
     const val NavSplitLibrary = "layout.navSplitLibrary"
 
+    // Whether Browse opens on the titles of the sources, or on the sources as a list.
+    const val BrowseLook = "layout.browseLook"
+
+    // How that list puts the sources under headings.
+    const val BrowseGrouping = "layout.browseGrouping"
+
+    // The headings of that list that were folded or opened by hand, one a line.
+    const val BrowseFolds = "layout.browseFolds"
+
     // Whether the app opens on the page it was left on. Off, it opens on the library every time.
     const val ReopenPlace = "layout.reopenPlace"
 
