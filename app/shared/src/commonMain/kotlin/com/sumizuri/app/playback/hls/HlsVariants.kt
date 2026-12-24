@@ -1,5 +1,7 @@
 package com.sumizuri.app.playback.hls
 
+import com.sumizuri.app.playback.dash.expandDash
+import com.sumizuri.app.playback.dash.isDash
 import com.sumizuri.app.playback.fetchPlaylist
 import com.sumizuri.app.source.model.SourceTrack
 import com.sumizuri.app.source.model.SourceVideo
@@ -10,6 +12,13 @@ val SourceVideo.isHls: Boolean get() = url
     .substringBefore('#')
     .lowercase()
     .endsWith(".m3u8")
+
+// Whether a video comes in small parts and not as one file.
+val SourceVideo.isStream: Boolean get() = isHls || isDash
+
+// Turns each stream with several qualities into one video for each of them, to play or to save.
+suspend fun expandStreams(videos: List<SourceVideo>, toPlay: Boolean): List<SourceVideo> =
+    expandHlsMasters(videos).flatMap { if (it.isDash) expandDash(it, toPlay) else listOf(it) }
 
 // Turns each HLS video that has several qualities into one video for each quality, tallest first, so the quality can be picked from a list and not left to the engine. A quality that keeps its sound in a separate playlist carries that sound with it. A video that cannot be read, or has one quality, is left as it was.
 suspend fun expandHlsMasters(videos: List<SourceVideo>): List<SourceVideo> =

@@ -5,7 +5,7 @@ import com.sumizuri.app.data.db.download.DownloadState
 import com.sumizuri.app.data.db.download.status
 import com.sumizuri.app.data.net.hostOf
 import com.sumizuri.app.feature.player.VideoChoice
-import com.sumizuri.app.playback.hls.isHls
+import com.sumizuri.app.playback.hls.isStream
 import com.sumizuri.app.source.model.SourceVideo
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -32,7 +32,7 @@ data class EpisodeWish(
                 { it.value.server != server },
                 { hostOf(it.value.url) != host },
                 { it.index != place },
-                { !it.value.isHls },
+                { !it.value.isStream },
                 { -(VideoChoice.height(it.value.quality) ?: 0) },
             ),
         ).map { it.value }
