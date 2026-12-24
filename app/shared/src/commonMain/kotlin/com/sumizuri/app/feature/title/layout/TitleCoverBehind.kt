@@ -28,6 +28,10 @@ import com.sumizuri.app.ui.kit.image.imageRequest
 // How much slower than the list the cover moves up as the page scrolls.
 private const val Lag = 0.4f
 
+// How far the page scrolls, in heights of the cover, before the cover starts to fade, and when it is gone.
+private const val FadeFrom = 0.5f
+private const val FadeTo = 1.3f
+
 // The cover at the full width of the phone behind the top of the page. It moves up slower than the list, and its lower part fades to clear so the list melts into the page. No cover flies into it, since a tall poster cannot turn into a wide backdrop without a jump, so it settles from a little bigger as the page comes in.
 @Composable
 internal fun TitleCoverBehind(title: Title, height: Dp, picked: Pair<Float, Float>?, scroll: () -> Int) {
@@ -41,8 +45,11 @@ internal fun TitleCoverBehind(title: Title, height: Dp, picked: Pair<Float, Floa
         Modifier
             .fillMaxWidth()
             .height(height)
-            .graphicsLayer { translationY = -(scroll() * Lag).coerceAtMost(size.height) }
-            .fadeOutBottom(0.45f)
+            .graphicsLayer {
+                val gone = scroll()
+                translationY = -(gone * Lag).coerceAtMost(size.height)
+                alpha = 1f - ((gone / size.height - FadeFrom) / (FadeTo - FadeFrom)).coerceIn(0f, 1f)
+            }.fadeOutBottom(0.45f)
             .background(stand),
     ) {
         val url = title.coverUrl

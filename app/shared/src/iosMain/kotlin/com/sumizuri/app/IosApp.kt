@@ -2,6 +2,8 @@
 
 package com.sumizuri.app
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeUIViewController
 import com.sumizuri.app.core.AppBuild
@@ -92,6 +94,20 @@ object IosApp {
 
     // Set by the Swift side, which can ask iOS 16 and newer to turn the screen without breaking the start of the app on iOS 15.
     var turnScreen: () -> Unit = {}
+
+    // Set by the Swift side, which hides the bars of the iPhone or shows them again.
+    var barsChanged: () -> Unit = {}
+
+    private var fullPages = 0
+
+    // Whether the clock and the line at the bottom are out of the way, for the reader and the player.
+    val barsHidden: Boolean get() = fullPages > 0
+
+    // Counted, since a chapter opens before the one it takes the place of has gone.
+    fun hideBars(hide: Boolean) {
+        fullPages += if (hide) 1 else -1
+        barsChanged()
+    }
 
     // Set by the Swift side when the app was started from the safe mode action of its icon on the home screen.
     var askedSafe = false
@@ -213,6 +229,15 @@ object IosApp {
     // A file the system opened the app with, copied by the app where it may read it, which goes to the import page.
     fun openFile(path: String) {
         Incoming.open(path.toPath())
+    }
+}
+
+// Hides the bars of the iPhone for as long as this is on the page.
+@Composable
+internal fun HidesBars() {
+    DisposableEffect(Unit) {
+        IosApp.hideBars(true)
+        onDispose { IosApp.hideBars(false) }
     }
 }
 

@@ -7,9 +7,11 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,10 +19,15 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -97,6 +104,21 @@ fun AppSheet(
     BottomSheet(onDismiss, whole = true) { Column(Modifier.closesKeyboard()) { body() } }
 }
 
+// The room a sheet leaves at its bottom: that of the system bar, or of the keyboard while it is open, so the field a person types in stays in sight.
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun sheetRoom(): WindowInsets = BottomSheetDefaults.modalWindowInsets.union(WindowInsets.ime)
+
+// Opens a sheet all the way once the keyboard is open, since the lower part of one that is half open is under it.
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun OpensForKeyboard(sheet: SheetState) {
+    val ime = WindowInsets.ime
+    val density = LocalDensity.current
+    val typing by remember(ime, density) { derivedStateOf { ime.getBottom(density) > 0 } }
+    LaunchedEffect(typing) { if (typing && sheet.isVisible) sheet.expand() }
+}
+
 // A sheet that slides up from the bottom, solid or in glass over the window behind it. A whole one opens all the way at once.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -112,23 +134,24 @@ fun BottomSheet(onDismiss: () -> Unit, whole: Boolean = false, content: @Composa
         Modifier
             .fillMaxWidth()
             .glass(behind, shape, colors.surfaceContainerHigh, panelSolid(), grows = true)
-            .windowInsetsPadding(BottomSheetDefaults.modalWindowInsets)
     }
+    val sheet = rememberBottomSheetState(SheetValue.Hidden, stops)
     ModalBottomSheet(
         modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top)),
         onDismissRequest = onDismiss,
-        sheetState = rememberBottomSheetState(SheetValue.Hidden, stops),
+        sheetState = sheet,
         shape = shape,
         containerColor = if (glass == null) colors.surfaceContainerHigh else Color.Transparent,
         contentColor = colors.onSurface,
         dragHandle = if (glass == null) ({ BottomSheetDefaults.DragHandle() }) else null,
-        contentWindowInsets = { if (glass == null) BottomSheetDefaults.modalWindowInsets else WindowInsets(0) },
+        contentWindowInsets = { if (glass == null) sheetRoom() else WindowInsets(0) },
     ) {
+        OpensForKeyboard(sheet)
         CompositionLocalProvider(LocalWindowGlass provides null) {
             if (glass == null) {
                 content()
             } else {
-                Column(glass) {
+                Column(glass.windowInsetsPadding(sheetRoom())) {
                     BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally))
                     GlassInk(content)
                 }

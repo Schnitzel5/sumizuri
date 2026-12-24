@@ -60,7 +60,7 @@ import com.sumizuri.app.data.model.controls.NavDoubleTapAction
 import com.sumizuri.app.data.model.library.LibraryPrefs
 import com.sumizuri.app.data.profile.LocalProfiles
 import com.sumizuri.app.data.profile.ProfileHost
-import com.sumizuri.app.data.profile.ProfileStoreOwner
+import com.sumizuri.app.data.profile.profileOwner
 
 import com.sumizuri.app.data.settings.SettingKey
 import com.sumizuri.app.data.text.nowMillis
@@ -151,8 +151,7 @@ private const val DoubleTapMs = 400L
 fun App(profiles: ProfileHost, requestedTab: Destination? = null, onTabOpened: () -> Unit = {}, windowBar: (@Composable () -> Unit)? = null) {
     val container by profiles.container.collectAsStateWithLifecycle()
     // Each profile has its own screens, so a switch starts them again from nothing, with a place of their own to keep their view models in.
-    val owner = remember(container) { ProfileStoreOwner() }
-    DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
+    val owner = profileOwner(container)
     key(container) {
         CompositionLocalProvider(LocalViewModelStoreOwner provides owner, LocalProfiles provides profiles) {
             UiRefreshRate()
