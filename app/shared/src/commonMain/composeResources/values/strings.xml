@@ -444,6 +444,8 @@
     <string name="migrate_failed">Couldn't migrate the title: %1$s</string>
     <string name="source_missing_notice">The source %1$s isn't installed, so this title can't be updated or read. Reinstall it, or migrate the title to another source.</string>
     <string name="source_off_notice">The source %1$s is disabled, so this title can't be updated or read.</string>
+    <string name="source_missing_notice_video">The source %1$s isn't installed, so this title can't be updated or played. Reinstall it, or migrate the title to another source.</string>
+    <string name="source_off_notice_video">The source %1$s is disabled, so this title can't be updated or played.</string>
     <string name="title_offline_notice">You are offline. Chapters you downloaded still open.</string>
     <string name="source_broken_notice">Not working? The site may have changed its links. Migrate this title to the same source or another one.</string>
     <string name="source_turn_on">Enable</string>
@@ -684,6 +686,20 @@
     <string name="library_random">Open a random title</string>
     <string name="library_cancel_update">Stop updating</string>
     <string name="library_continue">Continue reading</string>
+    <string name="library_continue_watching">Continue watching</string>
+    <string name="library_none_downloaded">Nothing is downloaded here yet. Save a chapter or an episode and its title shows up here.</string>
+    <string name="library_dropped">Added to %1$s</string>
+    <string name="library_dropped_before">Already on %1$s</string>
+    <string name="pick_unwatched">Unwatched</string>
+    <string name="filter_unwatched">Unwatched</string>
+    <string name="mark_watched">Mark as watched</string>
+    <string name="mark_unwatched">Mark as unwatched</string>
+    <string name="mark_all_watched">Mark all as watched</string>
+    <string name="mark_all_unwatched">Mark all as unwatched</string>
+    <string name="mark_below_watched">Mark previous as watched</string>
+    <string name="download_unwatched">Download unwatched</string>
+    <string name="title_info_progress_watched">Furthest watched</string>
+    <string name="updates_marked_watched">Marked as watched</string>
     <string name="library_search_help">How to search</string>
     <string name="library_search_help_text">Search by title or author. Put a minus before a word to exclude it, and use quotes for an exact phrase. Start with status, kind, source, shelf, genre, author or unread and a colon to search just that field, for example status:ongoing or unread:>5.</string>
     <string name="ok">OK</string>
@@ -714,6 +730,7 @@
     <string name="display_updates_row">Updates</string>
     <string name="display_history_row">History</string>
     <string name="filter_favorite">Favorites</string>
+    <string name="filter_downloaded">Downloaded</string>
     <string name="failures_show">Show</string>
     <string name="failures_dismiss">Dismiss</string>
     <string name="connection_check_again">Check again</string>
@@ -3791,6 +3808,7 @@
     <string name="browse_content_reading">Continue reading</string>
     <string name="browse_content_added">Added lately</string>
     <string name="browse_content_unread">Not read yet</string>
+    <string name="browse_content_unwatched">Not watched yet</string>
     <string name="browse_content_favorites">Favorites</string>
     <string name="browse_content_strip_hint">Your sources as round icons, to pick which one the lists show</string>
     <string name="browse_content_popular_hint">What is popular on your sources</string>
@@ -3798,8 +3816,10 @@
     <string name="browse_content_for_you_hint">Picked from the genres you read most</string>
     <string name="browse_content_search_hint">Titles your sources find for a word or a genre</string>
     <string name="browse_content_reading_hint">Titles of your library you read lately</string>
+    <string name="browse_content_watching_hint">Titles of your library you watched lately</string>
     <string name="browse_content_added_hint">Titles you saved lately</string>
     <string name="browse_content_unread_hint">Titles with chapters you have not read</string>
+    <string name="browse_content_unwatched_hint">Titles with episodes you have not watched</string>
     <string name="browse_content_favorites_hint">Your favorite titles</string>
     <string name="browse_style_strip">Strip</string>
     <string name="browse_style_spotlight">Spotlight</string>

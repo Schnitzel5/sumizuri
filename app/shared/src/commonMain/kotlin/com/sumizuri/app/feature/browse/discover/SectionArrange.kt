@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.sumizuri.app.data.browse.BrowseSection
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.browse_arrange_hint
 import com.sumizuri.app.ui.kit.page.PageList
@@ -32,7 +33,7 @@ private val BarGap = 8.dp
 
 // The parts as their bars alone, so the whole page fits in sight, each with a handle that drags it up or down. A bar takes the place of the next one once it has gone past half of it, so it stays under the finger, and the new order is kept when it is let go. The arrows, the sheet, hiding and removing work here too.
 @Composable
-internal fun ArrangeList(sections: List<BrowseSection>, layout: LayoutCalls, onChange: (String) -> Unit) {
+internal fun ArrangeList(kind: Kind?, sections: List<BrowseSection>, layout: LayoutCalls, onChange: (String) -> Unit) {
     val ids = sections.map { it.id }
     val byId = sections.associateBy { it.id }
     var order by remember { mutableStateOf(ids) }
@@ -93,6 +94,7 @@ internal fun ArrangeList(sections: List<BrowseSection>, layout: LayoutCalls, onC
                 }
                 SectionBar(
                     section,
+                    kind,
                     movesOf(sections, id, layout) { onChange(id) },
                     (if (held) Modifier.zIndex(1f) else Modifier.animateItem())
                         .graphicsLayer { if (held) translationY = offset }

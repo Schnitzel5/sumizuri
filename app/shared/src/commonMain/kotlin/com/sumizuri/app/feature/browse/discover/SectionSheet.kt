@@ -38,6 +38,7 @@ import com.sumizuri.app.data.browse.SectionContent
 import com.sumizuri.app.data.browse.SectionStyle
 import com.sumizuri.app.data.browse.fromSources
 import com.sumizuri.app.data.browse.stylesFor
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.browse_add_section
 import com.sumizuri.app.shared.resources.browse_add_section_hint
@@ -78,6 +79,7 @@ private const val WordRestMs = 700L
 @Composable
 internal fun SectionSheet(
     section: BrowseSection,
+    kind: Kind?,
     sources: List<InstalledSource>,
     // How many sources All mixes and the way to change it, which the strip offers.
     mix: Pair<Int, (Int) -> Unit>,
@@ -85,13 +87,13 @@ internal fun SectionSheet(
     onRemove: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AppSheet(onDismiss, title = section.title.ifBlank { stringResource(section.content.label()) }) {
+    AppSheet(onDismiss, title = section.title.ifBlank { stringResource(section.content.label(kind)) }) {
         if (section.content != SectionContent.Strip) {
             ChoiceSetting(
                 stringResource(Res.string.browse_section_shows),
                 SectionContent.entries.filter { it != SectionContent.Strip },
                 section.content,
-                { stringResource(it.label()) },
+                { stringResource(it.label(kind)) },
                 icon = Icons.Outlined.Widgets,
                 optionIcon = { it.icon() },
             ) { content ->
@@ -216,7 +218,7 @@ private fun Details(section: BrowseSection, onChange: (BrowseSection) -> Unit) {
 
 // The sheet that adds a part: each thing a part can show with a line on what it is. The strip is offered only while the page has none.
 @Composable
-internal fun AddSectionSheet(hasStrip: Boolean, onPick: (SectionContent) -> Unit, onDismiss: () -> Unit) {
+internal fun AddSectionSheet(kind: Kind?, hasStrip: Boolean, onPick: (SectionContent) -> Unit, onDismiss: () -> Unit) {
     AppSheet(onDismiss, spacing = 8.dp, title = stringResource(Res.string.browse_add_section)) {
         Text(
             stringResource(Res.string.browse_add_section_hint),
@@ -243,12 +245,12 @@ internal fun AddSectionSheet(hasStrip: Boolean, onPick: (SectionContent) -> Unit
                 }
                 Column(Modifier.weight(1f)) {
                     Text(
-                        stringResource(content.label()),
+                        stringResource(content.label(kind)),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        stringResource(content.hint()),
+                        stringResource(content.hint(kind)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

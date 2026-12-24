@@ -21,6 +21,7 @@ import com.sumizuri.app.data.browse.BrowseSection
 import com.sumizuri.app.data.browse.CoverSize
 import com.sumizuri.app.data.browse.SectionContent
 import com.sumizuri.app.data.browse.SectionStyle
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.browse_content_added
 import com.sumizuri.app.shared.resources.browse_content_added_hint
@@ -40,6 +41,9 @@ import com.sumizuri.app.shared.resources.browse_content_strip
 import com.sumizuri.app.shared.resources.browse_content_strip_hint
 import com.sumizuri.app.shared.resources.browse_content_unread
 import com.sumizuri.app.shared.resources.browse_content_unread_hint
+import com.sumizuri.app.shared.resources.browse_content_unwatched
+import com.sumizuri.app.shared.resources.browse_content_unwatched_hint
+import com.sumizuri.app.shared.resources.browse_content_watching_hint
 import com.sumizuri.app.shared.resources.browse_size_large
 import com.sumizuri.app.shared.resources.browse_size_medium
 import com.sumizuri.app.shared.resources.browse_size_small
@@ -49,31 +53,52 @@ import com.sumizuri.app.shared.resources.browse_style_list
 import com.sumizuri.app.shared.resources.browse_style_row
 import com.sumizuri.app.shared.resources.browse_style_spotlight
 import com.sumizuri.app.shared.resources.browse_style_strip
+import com.sumizuri.app.shared.resources.library_continue_watching
 import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
 
-// The name of what a part shows, and the line that tells what it is when one is added.
-internal fun SectionContent.label(): StringResource = when (this) {
+// The name of what a part shows, and the line that tells what it is when one is added. The parts of videos are about watching.
+internal fun SectionContent.label(kind: Kind?): StringResource = when (this) {
     SectionContent.Strip -> Res.string.browse_content_strip
+
     SectionContent.Popular -> Res.string.browse_content_popular
+
     SectionContent.Latest -> Res.string.browse_content_latest
+
     SectionContent.ForYou -> Res.string.browse_content_for_you
+
     SectionContent.Search -> Res.string.browse_content_search
-    SectionContent.Reading -> Res.string.browse_content_reading
+
+    SectionContent.Reading ->
+        if (kind == Kind.Anime) Res.string.library_continue_watching else Res.string.browse_content_reading
+
     SectionContent.Added -> Res.string.browse_content_added
-    SectionContent.Unread -> Res.string.browse_content_unread
+
+    SectionContent.Unread ->
+        if (kind == Kind.Anime) Res.string.browse_content_unwatched else Res.string.browse_content_unread
+
     SectionContent.Favorites -> Res.string.browse_content_favorites
 }
 
-internal fun SectionContent.hint(): StringResource = when (this) {
+internal fun SectionContent.hint(kind: Kind?): StringResource = when (this) {
     SectionContent.Strip -> Res.string.browse_content_strip_hint
+
     SectionContent.Popular -> Res.string.browse_content_popular_hint
+
     SectionContent.Latest -> Res.string.browse_content_latest_hint
+
     SectionContent.ForYou -> Res.string.browse_content_for_you_hint
+
     SectionContent.Search -> Res.string.browse_content_search_hint
-    SectionContent.Reading -> Res.string.browse_content_reading_hint
+
+    SectionContent.Reading ->
+        if (kind == Kind.Anime) Res.string.browse_content_watching_hint else Res.string.browse_content_reading_hint
+
     SectionContent.Added -> Res.string.browse_content_added_hint
-    SectionContent.Unread -> Res.string.browse_content_unread_hint
+
+    SectionContent.Unread ->
+        if (kind == Kind.Anime) Res.string.browse_content_unwatched_hint else Res.string.browse_content_unread_hint
+
     SectionContent.Favorites -> Res.string.browse_content_favorites_hint
 }
 

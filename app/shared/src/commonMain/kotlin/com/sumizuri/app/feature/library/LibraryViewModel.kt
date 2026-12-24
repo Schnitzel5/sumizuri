@@ -58,6 +58,8 @@ internal class Around(
     val updates: List<FeedItem>,
     // How many titles the last check left unchecked because the connection was lost.
     val unchecked: Int,
+    // The titles with something saved on the device.
+    val saved: Set<Long>,
 )
 
 // The choices and the shelves as they are now, with the titles of the library.
@@ -131,10 +133,10 @@ class LibraryViewModel(
         combine(
             sources.installed,
             sync.progress,
-            combine(sync.failures, sync.unchecked, ::Pair),
+            combine(sync.failures, sync.unchecked, downloads.savedTitles, ::Triple),
             library.history,
             library.updates,
-        ) { installed, progress, (failures, unchecked), history, updates ->
+        ) { installed, progress, (failures, unchecked, saved), history, updates ->
             Around(
                 installed.associate { it.id to SourceBrief(it.name, it.lang) },
                 progress,
@@ -142,6 +144,7 @@ class LibraryViewModel(
                 history,
                 updates,
                 unchecked,
+                saved,
             )
         }
 
@@ -282,6 +285,8 @@ class LibraryViewModel(
         )
     }
 
+    fun onPick(id: Long) = look.update { it.copy(selected = it.selected + id) }
+
     fun onClearSelection() = look.update { it.copy(selected = emptySet()) }
 
     // Picks every title shown, or none when all of them are picked already.
@@ -343,12 +348,19 @@ class LibraryViewModel(
         }
     }
 
-    // Puts titles dragged onto a shelf there, and lets the picked ones go.
-    fun onDropOnShelf(titles: Set<Long>, shelf: Long) {
-        viewModelScope.launch {
-            shelves.change(titles, setOf(shelf), emptySet())
-            onClearSelection()
-        }
+    // Puts titles dragged onto a shelf there, also when the page is left meanwhile, and lets the picked ones go.
+    suspend fun onDropOnShelf(titles: Set<Long>, shelf: Long): Set<Long> {
+        onClearSelection()
+        return viewModelScope
+            .async {
+                val fresh = titles - shelves.titlesOn(shelf)
+                shelves.change(fresh, setOf(shelf), emptySet())
+                fresh
+            }.await()
+    }
+
+    fun onUndoDrop(titles: Set<Long>, shelf: Long) {
+        viewModelScope.launch { shelves.change(titles, emptySet(), setOf(shelf)) }
     }
 
     // Makes a shelf, and gives its id so the dialog can tick it, or null when the name is not usable.

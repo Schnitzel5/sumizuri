@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.data.browse.BrowseSection
 import com.sumizuri.app.data.browse.SectionStyle
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.browse_add_section
 import com.sumizuri.app.shared.resources.browse_section_change
@@ -61,6 +62,7 @@ internal class SectionMoves(
 @Composable
 internal fun SectionBar(
     section: BrowseSection,
+    kind: Kind?,
     moves: SectionMoves,
     modifier: Modifier = Modifier,
     // The handle that drags the part while the parts are arranged.
@@ -91,14 +93,14 @@ internal fun SectionBar(
         ) { Icon(section.content.icon(), null, Modifier.size(18.dp), tint = scheme.onPrimaryContainer) }
         Column(Modifier.weight(1f).alpha(if (section.hidden) 0.55f else 1f)) {
             Text(
-                section.title.ifBlank { stringResource(section.content.label()) },
+                section.title.ifBlank { stringResource(section.content.label(kind)) },
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             val style = if (section.style == SectionStyle.Strip) null else section.style.label()
-            val shows = if (section.title.isBlank()) null else stringResource(section.content.label())
+            val shows = if (section.title.isBlank()) null else stringResource(section.content.label(kind))
             val hidden = if (section.hidden) stringResource(Res.string.browse_section_hidden) else null
             val line = listOfNotNull(shows, style, hidden).joinToString("  ·  ")
             if (line.isNotEmpty()) {

@@ -192,7 +192,7 @@ private fun DiscoverPage(state: DiscoverState, calls: DiscoverCalls) {
                 },
             ) {
                 if (editing && arranging) {
-                    ArrangeList(state.sections, calls.layout) { changing = it }
+                    ArrangeList(kind, state.sections, calls.layout) { changing = it }
                     return@HidingBarFrame
                 }
                 // Each choice has its own place on the page, so a new choice starts at its top.
@@ -212,6 +212,7 @@ private fun DiscoverPage(state: DiscoverState, calls: DiscoverCalls) {
                                 item(key = "bar:$id") {
                                     SectionBar(
                                         slice.section,
+                                        kind,
                                         movesOf(sections, id, calls.layout) { changing = id },
                                         Modifier.animateItem(),
                                     )
@@ -237,6 +238,7 @@ private fun DiscoverPage(state: DiscoverState, calls: DiscoverCalls) {
         val section = sections.firstOrNull { it.id == id } ?: return@let
         SectionSheet(
             section,
+            kind,
             state.strip,
             state.mixCount to calls.layout.onMix,
             { calls.layout.onSections(sections.changed(id) { _ -> it }) },
@@ -255,7 +257,7 @@ private fun DiscoverPage(state: DiscoverState, calls: DiscoverCalls) {
         ) { sharing = false }
     }
     if (adding) {
-        AddSectionSheet(sections.any { it.content == SectionContent.Strip }, { content ->
+        AddSectionSheet(kind, sections.any { it.content == SectionContent.Strip }, { content ->
             adding = false
             val made = newSection(newSectionId(), content)
             calls.layout.onSections(sections.withNew(made))

@@ -89,7 +89,7 @@ internal fun UpdateInboxRow(
                 )
             }
         }
-        if (onClear != null) FeedActionButton(FeedAction.Clear, onClear)
-        FeedActionButton(action, onAction)
+        if (onClear != null) FeedActionButton(FeedAction.Clear, item.title.kind, onClear)
+        FeedActionButton(action, item.title.kind, onAction)
     }
 }

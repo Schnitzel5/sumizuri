@@ -14,6 +14,8 @@ internal class LibraryCalls(
     val onPrefs: ((LibraryPrefs) -> LibraryPrefs) -> Unit,
     val onShelfRule: (id: Long, rule: SortRule?, status: Status?) -> Unit,
     val onSelect: (Long) -> Unit,
+    // Picks a title, or leaves it picked.
+    val onPick: (Long) -> Unit,
     val onClearSelection: () -> Unit,
     val onSelectAll: () -> Unit,
     val onInvert: () -> Unit,
@@ -24,8 +26,9 @@ internal class LibraryCalls(
     val onUndoDownload: (List<Long>) -> Unit,
     val onRemove: () -> Unit,
     val onShelves: (add: Set<Long>, remove: Set<Long>) -> Unit,
-    // Puts titles on a shelf they were dragged onto.
-    val onDropOnShelf: (titles: Set<Long>, shelf: Long) -> Unit,
+    // Puts titles on a shelf they were dragged onto, and gives back the ones that were not on it before so they can be taken off again.
+    val onDropOnShelf: suspend (titles: Set<Long>, shelf: Long) -> Set<Long>,
+    val onUndoDrop: (titles: Set<Long>, shelf: Long) -> Unit,
     val onCreateShelf: suspend (String) -> Long?,
     val onOpenTitle: (Long) -> Unit,
     val onOpenShelves: () -> Unit,

@@ -106,7 +106,7 @@ internal object WidgetWriter {
         headingFont = look.spec.options.typography.displayFont,
         locked = locked,
         words = WidgetSnapshot.Words(
-            getString(Res.string.library_continue),
+            getString(WidgetReads.heading(reading)),
             getString(Res.string.history_empty),
             getString(Res.string.lock_title),
             getString(Res.string.choice_year),

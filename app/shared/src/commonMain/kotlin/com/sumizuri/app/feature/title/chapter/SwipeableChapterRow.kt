@@ -1,5 +1,6 @@
 package com.sumizuri.app.feature.title.chapter
 
+import com.sumizuri.app.ui.text.forKind
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkRemove
@@ -57,7 +58,7 @@ internal fun SwipeableChapterRow(
     }
     SwipeToDismissBox(
         state,
-        backgroundContent = { SwipeBackground(state, if (state.dismissDirection == SwipeToDismissBoxValue.StartToEnd) right else left, chapter) },
+        backgroundContent = { SwipeBackground(state, if (state.dismissDirection == SwipeToDismissBoxValue.StartToEnd) right else left, chapter, kind) },
         enableDismissFromStartToEnd = right != ChapterRowAction.None,
         enableDismissFromEndToStart = left != ChapterRowAction.None,
     ) {
@@ -66,12 +67,12 @@ internal fun SwipeableChapterRow(
 }
 
 @Composable
-private fun SwipeBackground(state: SwipeToDismissBoxState, action: ChapterRowAction, chapter: ChapterItem) {
+private fun SwipeBackground(state: SwipeToDismissBoxState, action: ChapterRowAction, chapter: ChapterItem, kind: Kind) {
     val colors = MaterialTheme.colorScheme
     val direction = state.dismissDirection
     if (direction == SwipeToDismissBoxValue.Settled || action == ChapterRowAction.None) return
     val toRight = direction == SwipeToDismissBoxValue.StartToEnd
-    val (icon, text) = look(action, chapter)
+    val (icon, text) = look(action, chapter, kind)
     val fill = if (toRight) colors.primaryContainer else colors.secondaryContainer
     val ink = if (toRight) colors.onPrimaryContainer else colors.onSecondaryContainer
     SwipeBackdrop(state, icon, text, fill, ink)
@@ -79,9 +80,9 @@ private fun SwipeBackground(state: SwipeToDismissBoxState, action: ChapterRowAct
 
 // The icon and the words that show what a swipe will do to this chapter.
 @Composable
-private fun look(action: ChapterRowAction, chapter: ChapterItem): Pair<ImageVector, String> = when (action) {
+private fun look(action: ChapterRowAction, chapter: ChapterItem, kind: Kind): Pair<ImageVector, String> = when (action) {
     ChapterRowAction.ToggleRead -> (if (chapter.read) Icons.Outlined.RemoveDone else Icons.Outlined.DoneAll) to
-        stringResource(if (chapter.read) Res.string.title_mark_unread else Res.string.title_mark_read)
+        stringResource((if (chapter.read) Res.string.title_mark_unread else Res.string.title_mark_read).forKind(kind))
 
     ChapterRowAction.ToggleBookmark -> (if (chapter.bookmarked) Icons.Outlined.BookmarkRemove else Icons.Outlined.BookmarkAdd) to
         stringResource(if (chapter.bookmarked) Res.string.bookmark_remove else Res.string.bookmark_add)

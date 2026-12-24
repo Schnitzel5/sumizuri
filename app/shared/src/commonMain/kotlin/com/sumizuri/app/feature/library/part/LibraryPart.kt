@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.sumizuri.app.data.model.FeedItem
 import com.sumizuri.app.data.model.library.LibrarySection
 import com.sumizuri.app.data.model.library.ShelfStyle
+import com.sumizuri.app.data.model.library.continueLabel
 import com.sumizuri.app.feature.library.LibraryCalls
 import com.sumizuri.app.feature.library.LibraryState
 import com.sumizuri.app.feature.library.tile.scaled
@@ -87,7 +88,15 @@ private fun LibraryPart(
 ) {
     Column {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) { AppSectionLabel(stringResource(section.label)) }
+            // A row that holds nothing but videos is named for watching.
+            val label = if (section ==
+                LibrarySection.Continue
+            ) {
+                continueLabel(items.map { it.title.kind })
+            } else {
+                section.label
+            }
+            Column(Modifier.weight(1f)) { AppSectionLabel(stringResource(label)) }
             TextButton(
                 onSeeAll,
             ) { Text(stringResource(Res.string.display_see_all), style = MaterialTheme.typography.labelMedium) }

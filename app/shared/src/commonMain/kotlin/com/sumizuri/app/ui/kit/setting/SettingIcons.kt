@@ -84,6 +84,7 @@ import com.sumizuri.app.shared.resources.download_pause
 import com.sumizuri.app.shared.resources.download_place
 import com.sumizuri.app.shared.resources.download_try_again
 import com.sumizuri.app.shared.resources.download_wifi_only
+import com.sumizuri.app.shared.resources.filter_unwatched
 import com.sumizuri.app.shared.resources.incognito_mode
 import com.sumizuri.app.shared.resources.lock_after
 import com.sumizuri.app.shared.resources.lock_on
@@ -238,7 +239,7 @@ fun settingIconOf(title: StringResource): ImageVector? = rowSettingIconOf(title)
 
     Res.string.chapter_list_duplicates -> Icons.Outlined.ContentCopy
 
-    Res.string.chapter_filter_unread -> Icons.Outlined.FiberNew
+    Res.string.chapter_filter_unread, Res.string.filter_unwatched -> Icons.Outlined.FiberNew
 
     Res.string.chapter_filter_downloaded -> Icons.Outlined.DownloadDone
 

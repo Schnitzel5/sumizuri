@@ -82,8 +82,8 @@ internal fun UpdateCardRow(
             }
         }
         if (item.count > 1) CountPill(item.count)
-        if (onClear != null) FeedActionButton(FeedAction.Clear, onClear)
-        FeedActionButton(action, onAction)
+        if (onClear != null) FeedActionButton(FeedAction.Clear, item.title.kind, onClear)
+        FeedActionButton(action, item.title.kind, onAction)
     }
 }
 

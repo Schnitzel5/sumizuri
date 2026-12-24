@@ -1,9 +1,12 @@
 package com.sumizuri.app.data.model.library
 
+import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.display_continue_row
 import com.sumizuri.app.shared.resources.display_history_row
 import com.sumizuri.app.shared.resources.display_updates_row
+import com.sumizuri.app.shared.resources.library_continue
+import com.sumizuri.app.shared.resources.library_continue_watching
 import com.sumizuri.app.shared.resources.library_title
 import com.sumizuri.app.shared.resources.shelf_style_cards
 import com.sumizuri.app.shared.resources.shelf_style_grid
@@ -20,6 +23,13 @@ enum class LibrarySection(val label: StringResource) {
 
     // The covers of the library, which can stand above or below the other parts.
     Library(Res.string.library_title),
+}
+
+// The heading over the titles opened last, which is about watching when all of them are videos.
+fun continueLabel(kinds: List<Kind>): StringResource = if (kinds.isNotEmpty() && kinds.all { it == Kind.Anime }) {
+    Res.string.library_continue_watching
+} else {
+    Res.string.library_continue
 }
 
 // How a part of the top of the library page shows its titles: in a row that scrolls sideways, in a grid, as short lines, or as low cards with a small cover in a row that scrolls sideways, which keeps the covers of the library close to the top.
