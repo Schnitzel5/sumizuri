@@ -69,6 +69,9 @@ class LibraryRepository(private val db: AppDatabase, private val scope: Coroutin
     // What the person changed by hand, which the sources leave as it is.
     val edits = TitleEdits(db)
 
+    // The read, bookmark and cleared marks of the chapters.
+    val marks = ChapterMarks(db)
+
     private val counts = UnreadCounts(db)
     private val news = NewChapters(db, counts)
 
@@ -341,40 +344,7 @@ class LibraryRepository(private val db: AppDatabase, private val scope: Coroutin
         if (!inLibrary) onRemoved?.invoke(listOf(id)) else onAdded?.invoke(listOf(id))
     }
 
-    suspend fun setBookmarked(chapterId: Long, bookmarked: Boolean) = db.chapters().setBookmarked(chapterId, bookmarked)
-
-    suspend fun setBookmarkedMany(chapterIds: Collection<Long>, bookmarked: Boolean) = chapterIds.chunked(BulkChunk).forEach { db.chapters().setBookmarkedMany(it, bookmarked) }
-
-    // Marks many chapters read or unread at once. One read already keeps the time it was read. Unread forgets the place in the chapter too.
-    suspend fun setReadMany(titleId: Long, chapterIds: Collection<Long>, read: Boolean) {
-        val now = nowMillis()
-        for (part in chapterIds.chunked(BulkChunk)) {
-            if (read) {
-                val fresh = part - db.progress().readAmong(part).toSet()
-                db.progress().putAll(fresh.map { ProgressEntity(it, titleId, read = true, readAt = now, position = null) })
-            } else {
-                db.progress().clearMany(part)
-            }
-        }
-    }
-
-    // Takes chapters off the updates page without reading them, or puts them back for the undo.
-    suspend fun setUpdatesCleared(chapterIds: Collection<Long>, cleared: Boolean) {
-        for (part in chapterIds.chunked(BulkChunk)) db.chapters().setUpdateCleared(part, cleared)
-    }
-
-    // Takes every new chapter off the updates page and gives back which ones, for the undo.
-    suspend fun clearAllUpdates(): List<Long> = db.chapters().unreadUpdateIds().also { setUpdatesCleared(it, true) }
-
     suspend fun chapterIds(titleId: Long): List<Long> = db.chapters().idsOf(titleId)
-
-    suspend fun setRead(titleId: Long, chapterId: Long, read: Boolean) {
-        if (read) {
-            db.progress().put(ProgressEntity(chapterId, titleId, read = true, readAt = nowMillis(), position = null))
-        } else {
-            db.progress().clear(chapterId)
-        }
-    }
 
     private fun <T> Flow<T>.shareHere(): Flow<T> = shareIn(scope, SharingStarted.WhileSubscribed(ShareKeepMs.milliseconds), replay = 1)
 

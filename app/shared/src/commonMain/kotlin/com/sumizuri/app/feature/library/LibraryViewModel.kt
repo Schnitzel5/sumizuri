@@ -302,7 +302,7 @@ class LibraryViewModel(
     fun onMarkRead(read: Boolean) {
         val ids = look.value.selected
         viewModelScope.launch {
-            for (id in ids) library.setReadMany(id, library.chapterIds(id), read)
+            library.marks.setReadIn(ids.map { it to library.chapterIds(it) }, read)
             onClearSelection()
         }
     }

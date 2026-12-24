@@ -23,20 +23,20 @@ class TitleChapterActions internal constructor(
 ) {
     fun onToggleRead(chapterId: Long, read: Boolean) {
         scope.launch {
-            library.setRead(listId.value, chapterId, read)
+            library.marks.setRead(listId.value, chapterId, read)
             if (read) auto.onMarkedRead(listId.value, listOf(chapterId))
         }
     }
 
     fun onToggleBookmark(chapterId: Long, bookmarked: Boolean) {
-        scope.launch { library.setBookmarked(chapterId, bookmarked) }
+        scope.launch { library.marks.setBookmarked(chapterId, bookmarked) }
     }
 
     fun onMarkAll(read: Boolean) {
         scope.launch {
             val list = listId.value
             val ids = library.chapterIds(list)
-            library.setReadMany(list, ids, read)
+            library.marks.setReadMany(list, ids, read)
             if (read) auto.onMarkedRead(list, ids)
         }
     }
@@ -106,7 +106,7 @@ class TitleChapterActions internal constructor(
     fun onMarkSelected(read: Boolean) {
         val ids = look.value.selected
         scope.launch {
-            library.setReadMany(listId.value, ids, read)
+            library.marks.setReadMany(listId.value, ids, read)
             if (read) auto.onMarkedRead(listId.value, ids)
             onClearSelection()
         }
@@ -115,7 +115,7 @@ class TitleChapterActions internal constructor(
     fun onBookmarkSelected(bookmarked: Boolean) {
         val ids = look.value.selected
         scope.launch {
-            library.setBookmarkedMany(ids, bookmarked)
+            library.marks.setBookmarkedMany(ids, bookmarked)
             onClearSelection()
         }
     }
@@ -129,7 +129,7 @@ class TitleChapterActions internal constructor(
             .filterNot { it.number == top.number && it.season == top.season }
             .map { it.id }
         scope.launch {
-            library.setReadMany(listId.value, ids, true)
+            library.marks.setReadMany(listId.value, ids, true)
             auto.onMarkedRead(listId.value, ids)
             onClearSelection()
         }
