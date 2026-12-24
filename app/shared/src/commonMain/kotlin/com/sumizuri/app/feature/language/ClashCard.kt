@@ -5,16 +5,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.data.language.Phrase
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.undo
+import com.sumizuri.app.shared.resources.words_changed_many
 import com.sumizuri.app.shared.resources.words_decide
 import com.sumizuri.app.shared.resources.words_keep
 import com.sumizuri.app.shared.resources.words_keep_all
@@ -44,20 +47,28 @@ internal fun DecideAll(count: Int, onKeep: () -> Unit, onUse: () -> Unit) {
     }
 }
 
-// Says that lines of the person were given up, with a way to bring them back.
-@OptIn(ExperimentalLayoutApi::class)
+// Says that many lines were changed at once, with a way to take it back.
 @Composable
-internal fun ReplacedNote(count: Int, onUndo: () -> Unit) {
-    FlowRow(
+internal fun UndoNote(undo: Undo, onUndo: () -> Unit) {
+    val count = undo.before.size
+    val text = if (undo.replaced) Res.plurals.words_replaced else Res.plurals.words_changed_many
+    ActionNote(pluralStringResource(text, count, count), stringResource(Res.string.undo), onUndo)
+}
+
+// Something that just happened, with one button beside it.
+@Composable
+internal fun ActionNote(text: String, action: String, onAction: () -> Unit) {
+    Row(
         Modifier.fillMaxWidth().settingPlate().padding(start = 14.dp, end = 6.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            pluralStringResource(Res.plurals.words_replaced, count, count),
-            Modifier.padding(vertical = 14.dp),
+            text,
+            Modifier.weight(1f).padding(vertical = 14.dp),
             style = MaterialTheme.typography.bodyMedium,
         )
-        InkTextButton(onUndo) { Text(stringResource(Res.string.undo)) }
+        InkTextButton(onAction) { Text(action) }
     }
 }
 

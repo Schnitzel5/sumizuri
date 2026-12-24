@@ -7,18 +7,11 @@ import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsBytes
 import io.ktor.http.contentLength
-import io.ktor.http.encodeURLParameter
 import io.ktor.http.isSuccess
 import okio.ByteString.Companion.toByteString
 
 // The most a file of a language may weigh. The English words are under a third of a megabyte.
 private const val LargestFile = 4L * 1024 * 1024
-
-// GitHub answers with an error when an address is longer than about eight thousand signs.
-private const val LongestAddress = 7000
-
-// The page to open, and whether the lines are in it already.
-class HandIn(val address: String, val filled: Boolean)
 
 // The words of a language as they came, and the hash of their file.
 class FetchedWords(val text: String, val hash: String)
@@ -35,21 +28,9 @@ object TranslationSite {
     }
 
     // The page of GitHub a person hands their lines in on. A workflow there makes a pull request of them.
-    private val handIn = BuildInfo.TranslationsUrl.substringBefore("/releases") + "/issues/new?template=lines.yml"
+    private val handInPage = BuildInfo.TranslationsUrl.substringBefore("/releases") + "/issues/new?template=lines.yml"
 
-    // The address of that page with the lines filled in, or without them when they are too many for an address and go as a file.
-    fun handInAddress(draft: Draft): HandIn {
-        val title = "&title=" + "Lines: ${draft.name} (${draft.code})".encodeURLParameter()
-        val lines = "```json\n${languageFileText(draft, pretty = false)}\n```"
-        val whole = handIn + title + "&lines=" + lines.encodeURLParameter()
-        return if (whole.length <=
-            LongestAddress
-        ) {
-            HandIn(whole, filled = true)
-        } else {
-            HandIn(handIn + title, filled = false)
-        }
-    }
+    fun handIn(draft: Draft): HandIn = handInOf(draft, handInPage)
 
     suspend fun list(): List<LanguageEntry> = readLanguageList(bytes("index.json").decodeToString())
 

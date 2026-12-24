@@ -1,6 +1,7 @@
 package com.sumizuri.app.navigation
 
 import androidx.compose.runtime.Composable
+import com.sumizuri.app.feature.language.PageLinesButton
 import com.sumizuri.app.feature.nearby.NearbyPrompts
 import com.sumizuri.app.feature.pair.PhonePairPrompt
 import com.sumizuri.app.feature.settings.SettingsTarget
@@ -9,7 +10,7 @@ import com.sumizuri.app.feature.trackers.TrackerRemovePrompt
 import com.sumizuri.app.feature.tv.profile.TvWhoIsWatching
 import com.sumizuri.app.ui.theme.ThemeWipeLayer
 
-// The prompts any screen can raise over the app: what to do on the trackers with titles just removed, a tracker whose login ended, the question for the home network, sending to a TV whose code was opened, nearby sync and the code of a nearby device, on a TV who is watching when it starts, and the ink of a change of look.
+// The prompts any screen can raise over the app: what to do on the trackers with titles just removed, a tracker whose login ended, the question for the home network, sending to a TV whose code was opened, nearby sync and the code of a nearby device, on a TV who is watching when it starts, the button that opens the lines of a page, and the ink of a change of look.
 @Composable
 internal fun AppPrompts(onOpenSettings: (SettingsTarget) -> Unit) {
     TrackerRemovePrompt()
@@ -18,5 +19,6 @@ internal fun AppPrompts(onOpenSettings: (SettingsTarget) -> Unit) {
     PhonePairPrompt()
     NearbyPrompts(onOpenSettings)
     TvWhoIsWatching()
+    PageLinesButton { onOpenSettings(SettingsTarget.Translate) }
     ThemeWipeLayer()
 }

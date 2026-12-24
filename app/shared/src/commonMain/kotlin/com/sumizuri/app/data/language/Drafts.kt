@@ -128,11 +128,23 @@ object Drafts {
     )
 }
 
+// Lines of a language with nothing of a person, such as all of it, as a file in the same shape. Missing lines go out in English, which the file says.
+fun languageFileText(
+    code: String,
+    name: String,
+    lines: Map<String, Pair<Phrase, String>>,
+    unwritten: Boolean = false,
+): String = languageFileText(
+    Draft(code, name, lines.mapValues { (_, line) -> DraftLine(line.first, line.second, null) }),
+    unwritten = unwritten,
+)
+
 // The lines of a person as a file in the shape the translations have, to hand over.
-fun languageFileText(draft: Draft, pretty: Boolean = true): String {
+fun languageFileText(draft: Draft, pretty: Boolean = true, unwritten: Boolean = false): String {
     val whole = buildJsonObject {
         put("language", draft.code)
         put("name", draft.name)
+        if (unwritten) put("unwritten", true)
         put("words", JsonObject(draft.words.toSortedPairs { phraseJson(it.phrase) }))
         put("from", JsonObject(draft.words.toSortedPairs { JsonPrimitive(it.from) }))
     }

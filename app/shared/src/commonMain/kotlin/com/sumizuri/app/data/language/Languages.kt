@@ -64,6 +64,8 @@ data class LanguageBook(
     val auto: Boolean = true,
     // Whether the lines a person translated show in the app before they are part of it.
     val tryOut: Boolean = false,
+    // The language the button on every page opens the lines of that page in, or null while there is no such button.
+    val pick: String? = null,
     // The languages a person has lines of their own in, by code and name.
     val drafts: Map<String, String> = emptyMap(),
     // How many of those lines somebody else changed as well, by language, and what an update does with them.
@@ -218,6 +220,8 @@ object Languages {
 
     // The language the translate page opens with next, when another page asked for one.
     var openNext: String? = null
+
+    suspend fun setPick(code: String?) = change { it.copy(pick = code) }
 
     suspend fun setTryOut(on: Boolean) {
         change { it.copy(tryOut = on) }

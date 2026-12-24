@@ -4203,10 +4203,13 @@
     <string name="words_send_account">Necesitas una cuenta de GitHub. Si no tienes, guarda tus líneas como archivo y compártelo en nuestro Discord.</string>
     <string name="words_send_github">Continuar en GitHub</string>
     <string name="words_send_submit">Pulsa el botón al final de la página que se abrió para entregarlas.</string>
-    <string name="words_send_large">Hay demasiadas líneas para un enlace. Guárdalas como archivo, abre GitHub y suelta el archivo en el primer cuadro.</string>
+    <string name="words_send_paste">Hay demasiadas líneas para un enlace, así que se pegan. El botón las copia y abre GitHub. Pégalas en el primer cuadro y pulsa el botón al final de la página.</string>
+    <string name="words_send_pastes">Hay demasiadas líneas para una sola página, así que van en %1$d partes. Cada botón copia una parte y abre GitHub. Pégala en el primer cuadro, pulsa el botón al final de la página y vuelve por la siguiente. Todas las partes acaban juntas.</string>
+    <string name="words_send_copy">Copiar y abrir GitHub</string>
+    <string name="words_send_part">Copiar la parte %1$d, %2$d líneas</string>
+    <string name="words_send_part_again">Repetir la parte %1$d</string>
     <string name="words_send_after">Tus líneas se quedan aquí hasta que formen parte del idioma.</string>
     <string name="words_send_again">Abrir de nuevo</string>
-    <string name="words_send_open">Abrir GitHub</string>
     <string name="words_send_stale">Primero hay que obtener los textos más recientes. Ahora no hay conexión.</string>
     <string name="words_filter_clash">Por decidir %1$d</string>
     <string name="words_side_new">En la actualización</string>
@@ -4221,6 +4224,50 @@
     <string name="words_clash_mine">Conservar la mía</string>
     <string name="words_clash_new">Usar la nueva</string>
     <string name="words_file">Guardar como archivo</string>
+    <string name="words_filter_page">Esa página %1$d</string>
+    <string name="words_filter_look">Para repasar %1$d</string>
+    <string name="words_hint_same">Sigue igual que en inglés.</string>
+    <string name="words_hint_uneven">El mismo inglés está traducido de otra forma en otro lugar.</string>
+    <string name="words_hint_ending">El signo final no es como en inglés.</string>
+    <string name="words_hint_spaces">Tiene un espacio de más.</string>
+    <string name="words_hint_long">Mucho más larga que en inglés, así que podría cortarse.</string>
+    <string name="words_order_parts">Por parte</string>
+    <string name="words_order_letters">De la A a la Z</string>
+    <string name="words_order_short">Cortas primero</string>
+    <string name="words_order_long">Largas primero</string>
+    <string name="words_part">Parte de la app</string>
+    <string name="words_part_titles">Títulos y capítulos</string>
+    <string name="words_part_moving">Copias y migración</string>
+    <string name="words_part_keys">Teclas y gestos</string>
+    <string name="words_part_extensions">Extensiones y su editor</string>
+    <string name="words_part_tv">TV</string>
+    <string name="words_part_setup">Primeros pasos</string>
+    <string name="words_part_system">Ajustes y la propia app</string>
+    <string name="words_part_shared">Palabras cortas usadas en todas partes</string>
+    <string name="words_find_title">Buscar y reemplazar</string>
+    <string name="words_find">Palabra que buscar</string>
+    <string name="words_replace_with">Reemplazar por</string>
+    <string name="words_find_whole">Palabras completas</string>
+    <string name="words_find_case">Mismas mayúsculas</string>
+    <string name="words_replace_all">Reemplazar todo</string>
+    <string name="words_import">Importar un archivo</string>
+    <string name="words_export">Exportar como archivo</string>
+    <string name="words_export_mine">Mis líneas</string>
+    <string name="words_export_missing">Líneas que faltan, en inglés</string>
+    <string name="words_export_all">Todo lo traducido</string>
+    <string name="words_opened_not">Este archivo no tiene líneas traducidas.</string>
+    <string name="words_pick">Traducir esta página</string>
+    <string name="words_pick_switch">Traducir desde cualquier página</string>
+    <string name="words_pick_hint">Un botón sobre la app abre las líneas de la página en la que estás</string>
+    <string name="words_place">Línea %1$d de %2$d</string>
+    <string name="words_copy_english">Partir del inglés</string>
+    <string name="words_ask_google">Preguntar a Google Translate</string>
+    <string name="words_ask_note">De Google Translate. Léelo antes de usarlo.</string>
+    <string name="words_ask_failed">Google Translate no respondió.</string>
+    <string name="words_help_terms">Cómo lo dice la app</string>
+    <string name="words_help_similar">Líneas parecidas</string>
+    <string name="words_help_other">En otros idiomas</string>
+    <string name="words_looks_like">Se verá así: %1$s</string>
     <plurals name="words_mine_count">
         <item quantity="one">%1$d línea tuya</item>
         <item quantity="many">%1$d de líneas tuyas</item>
@@ -4240,5 +4287,35 @@
         <item quantity="one">Se reemplazó %1$d línea tuya</item>
         <item quantity="many">Se reemplazaron %1$d de líneas tuyas</item>
         <item quantity="other">Se reemplazaron %1$d líneas tuyas</item>
+    </plurals>
+    <plurals name="words_changed_many">
+        <item quantity="one">Se cambió %1$d línea</item>
+        <item quantity="many">Se cambiaron %1$d de líneas</item>
+        <item quantity="other">Se cambiaron %1$d líneas</item>
+    </plurals>
+    <plurals name="words_found">
+        <item quantity="one">Cambiaría %1$d línea</item>
+        <item quantity="many">Cambiarían %1$d de líneas</item>
+        <item quantity="other">Cambiarían %1$d líneas</item>
+    </plurals>
+    <plurals name="words_replace_skipped">
+        <item quantity="one">%1$d línea se queda como está porque el cambio la rompería.</item>
+        <item quantity="many">%1$d de líneas se quedan como están porque el cambio las rompería.</item>
+        <item quantity="other">%1$d líneas se quedan como están porque el cambio las rompería.</item>
+    </plurals>
+    <plurals name="words_opened">
+        <item quantity="one">Se añadió %1$d línea a las tuyas.</item>
+        <item quantity="many">Se añadieron %1$d de líneas a las tuyas.</item>
+        <item quantity="other">Se añadieron %1$d líneas a las tuyas.</item>
+    </plurals>
+    <plurals name="words_opened_kept">
+        <item quantity="one">%1$d línea que ya tenías se queda como la escribiste.</item>
+        <item quantity="many">%1$d de líneas que ya tenías se quedan como las escribiste.</item>
+        <item quantity="other">%1$d líneas que ya tenías se quedan como las escribiste.</item>
+    </plurals>
+    <plurals name="words_opened_wrong">
+        <item quantity="one">%1$d línea se omitió porque no encaja con la app.</item>
+        <item quantity="many">%1$d de líneas se omitieron porque no encajan con la app.</item>
+        <item quantity="other">%1$d líneas se omitieron porque no encajan con la app.</item>
     </plurals>
 </resources>

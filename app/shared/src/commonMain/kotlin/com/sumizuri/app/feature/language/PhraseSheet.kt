@@ -4,25 +4,47 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.KeyboardArrowUp
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.data.language.LineHint
 import com.sumizuri.app.data.language.Phrase
 import com.sumizuri.app.data.language.PhraseFault
 import com.sumizuri.app.data.language.PluralForm
 import com.sumizuri.app.data.language.exampleOf
 import com.sumizuri.app.data.language.faultOf
+import com.sumizuri.app.data.language.hintsOf
 import com.sumizuri.app.data.language.pluralFormsOf
 import com.sumizuri.app.data.language.valuePlaces
 import com.sumizuri.app.shared.resources.Res
+import com.sumizuri.app.shared.resources.reader_next
+import com.sumizuri.app.shared.resources.reader_previous
 import com.sumizuri.app.shared.resources.words_changed_note
 import com.sumizuri.app.shared.resources.words_clash_note
 import com.sumizuri.app.shared.resources.words_drop
@@ -34,6 +56,7 @@ import com.sumizuri.app.shared.resources.words_fault_missing
 import com.sumizuri.app.shared.resources.words_form_count
 import com.sumizuri.app.shared.resources.words_form_other
 import com.sumizuri.app.shared.resources.words_line
+import com.sumizuri.app.shared.resources.words_place
 import com.sumizuri.app.shared.resources.words_places
 import com.sumizuri.app.shared.resources.words_save
 import com.sumizuri.app.shared.resources.words_save_next
@@ -52,9 +75,13 @@ import com.sumizuri.app.ui.language.stringResource
 @Composable
 internal fun PhraseSheet(
     line: TranslateLine,
+    lines: List<TranslateLine>,
     code: String,
-    hasNext: Boolean,
-    onSave: (Phrase, Boolean) -> Unit,
+    // Which line of the list this is and how many there are, or null for one that is not in the list.
+    place: Pair<Int, Int>?,
+    suggest: suspend (String) -> String?,
+    // Goes to another line or closes, with the words to keep when they changed.
+    onLeave: (Phrase?, Step) -> Unit,
     onDrop: () -> Unit,
     onDismiss: () -> Unit,
 ) = AppSheet(onDismiss, title = stringResource(Res.string.words_line)) {
@@ -63,15 +90,39 @@ internal fun PhraseSheet(
         val typed = remember { mutableStateMapOf<PluralForm, String>().apply { putAll(startOf(line.shown)) } }
         val phrase = phraseFrom(forms, typed)
         val fault = phrase?.let { faultOf(line.english, it) }
+        val ready = phrase != null && fault == null
+        val changed = typed.filterValues { it.isNotBlank() } != startOf(line.shown)
+        // The form a suggestion goes into, which is the one typed in last.
+        var target by remember { mutableStateOf(PluralForm.Other) }
+        val hasBefore = place != null && place.first > 1
+        val hasAfter = place != null && place.first < place.second
+        // Moving on keeps what was typed, and waits while something is wrong with it.
+        val move: (Step) -> Unit = { step -> if (!changed) onLeave(null, step) else if (ready) onLeave(phrase, step) }
+        val save = { if (ready) onLeave(phrase, if (hasAfter) Step.After else Step.Close) }
+        val keys = Modifier.onPreviewKeyEvent { event ->
+            val step = when {
+                event.type != KeyEventType.KeyDown -> null
+                (event.isCtrlPressed || event.isMetaPressed) && event.key == Key.Enter -> save
+                event.isAltPressed && event.key == Key.DirectionUp && hasBefore -> ({ move(Step.Before) })
+                event.isAltPressed && event.key == Key.DirectionDown && hasAfter -> ({ move(Step.After) })
+                else -> null
+            }
+            step?.invoke()
+            step != null
+        }
         val places = remember {
             line.english.texts
                 .flatMap(::valuePlaces)
                 .distinct()
         }
+        Column(keys, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (place != null) {
+            Places(place, hasBefore && (!changed || ready), hasAfter && (!changed || ready), move)
+        }
         English(line)
         Notes(line)
         if (forms.isEmpty()) {
-            Writing(typed[PluralForm.Other].orEmpty(), null, places) { typed[PluralForm.Other] = it }
+            Writing(typed[PluralForm.Other].orEmpty(), null, places, null) { typed[PluralForm.Other] = it }
         } else {
             for (form in forms) {
                 val label = if (form == PluralForm.Other) {
@@ -79,25 +130,61 @@ internal fun PhraseSheet(
                 } else {
                     stringResource(Res.string.words_form_count, exampleOf(code, form)?.toString().orEmpty())
                 }
-                Writing(typed[form].orEmpty(), label, places) { typed[form] = it }
+                Writing(typed[form].orEmpty(), label, places, exampleOf(code, form)) {
+                    target = form
+                    typed[form] = it
+                }
             }
         }
         if (fault != null) NoteText(faultText(fault, places), error = true)
+        val hints = if (phrase == null || fault != null) emptySet() else hintsOf(line.english, phrase)
+        val uneven = LineHint.Uneven in line.hints && !changed
+        for (hint in if (uneven) hints + LineHint.Uneven else hints) NoteText(hintName(hint))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            val ready = phrase != null && fault == null
-            if (hasNext) {
-                InkButton({ phrase?.let { onSave(it, true) } }, enabled = ready) {
-                    Text(stringResource(Res.string.words_save_next))
-                }
-                InkOutlinedButton({ phrase?.let { onSave(it, false) } }, enabled = ready) {
+            if (hasAfter) {
+                InkButton(save, enabled = ready) { Text(stringResource(Res.string.words_save_next)) }
+                InkOutlinedButton({ onLeave(phrase, Step.Close) }, enabled = ready) {
                     Text(stringResource(Res.string.words_save))
                 }
             } else {
-                InkButton({ phrase?.let { onSave(it, false) } }, enabled = ready) {
-                    Text(stringResource(Res.string.words_save))
-                }
+                InkButton(save, enabled = ready) { Text(stringResource(Res.string.words_save)) }
             }
             if (line.own != null) InkTextButton(onDrop) { Text(stringResource(Res.string.words_drop)) }
+        }
+        LineHelp(
+            line,
+            lines,
+            code,
+            suggest,
+            onAdd = { typed[target] = joined(typed[target].orEmpty(), it) },
+            onUse = { typed[target] = it },
+        )
+        }
+    }
+}
+
+// Where to go from a line.
+internal enum class Step { Before, After, Close }
+
+// Puts a word after what is there, with a space between them.
+private fun joined(text: String, word: String): String =
+    if (text.isEmpty() || text.endsWith(' ')) text + word else "$text $word"
+
+// Which line of the list is open, with an arrow to the one before and the one after.
+@Composable
+private fun Places(place: Pair<Int, Int>, before: Boolean, after: Boolean, onMove: (Step) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            stringResource(Res.string.words_place, place.first, place.second),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.outline,
+        )
+        IconButton({ onMove(Step.Before) }, enabled = before) {
+            Icon(Icons.Outlined.KeyboardArrowUp, stringResource(Res.string.reader_previous))
+        }
+        IconButton({ onMove(Step.After) }, enabled = after) {
+            Icon(Icons.Outlined.KeyboardArrowDown, stringResource(Res.string.reader_next))
         }
     }
 }
@@ -151,7 +238,13 @@ private fun Notes(line: TranslateLine) {
 // A field for one form of the line, with the values that are not in it yet as chips that add them.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Writing(text: String, label: String?, places: List<String>, onText: (String) -> Unit) {
+private fun Writing(
+    text: String,
+    label: String?,
+    places: List<String>,
+    count: Int?,
+    onText: (String) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (label != null) {
             Text(
@@ -161,23 +254,12 @@ private fun Writing(text: String, label: String?, places: List<String>, onText: 
             )
         }
         SoftField(text, onText, singleLine = false, minLines = if (label == null) 2 else 1)
+        LooksLike(text, count)
         val left = places.filter { it !in text }
         if (left.isNotEmpty()) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (place in left) {
-                    SoftActionChip({
-                        onText(
-                            if (text.isEmpty() ||
-                                text.endsWith(' ')
-                            ) {
-                                text + place
-                            } else {
-                                "$text $place"
-                            },
-                        )
-                    }, {
-                        Text(place)
-                    })
+                    SoftActionChip({ onText(joined(text, place)) }, { Text(place) })
                 }
             }
             Text(
