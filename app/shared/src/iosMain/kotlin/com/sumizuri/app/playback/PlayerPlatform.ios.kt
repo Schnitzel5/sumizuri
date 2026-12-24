@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.UIKitViewController
+import com.sumizuri.app.HidesBars
 import com.sumizuri.app.IosApp
 import com.sumizuri.app.data.model.player.SubtitleBackground
 import platform.AVFoundation.*
@@ -55,9 +56,9 @@ actual fun holdLandscape(on: Boolean) {
     }
 }
 
-// Turning the screen sideways and hiding the bars are done by the view controller of the app, which is not written yet.
+// The bars of the iPhone are hidden while the player is open.
 @Composable
-actual fun PlayerWindow() = Unit
+actual fun PlayerWindow() = HidesBars()
 
 // The screen stays on while a video plays.
 @Composable

@@ -4,11 +4,9 @@ import android.content.pm.ActivityInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import com.sumizuri.app.activity
 import com.sumizuri.app.data.model.reader.ReaderOrientation
+import com.sumizuri.app.ui.kit.page.FullScreenBars
 
 @Composable
 actual fun ReaderSystemUi(hideBars: Boolean, keepOn: Boolean, orientation: ReaderOrientation) {
@@ -24,20 +22,9 @@ actual fun ReaderSystemUi(hideBars: Boolean, keepOn: Boolean, orientation: Reade
         }
         onDispose { if (activity != null && before != null) activity.requestedOrientation = before }
     }
-    DisposableEffect(view, hideBars, keepOn) {
-        val controller = view.context
-            .activity()
-            ?.window
-            ?.let { WindowCompat.getInsetsController(it, view) }
+    FullScreenBars(hideBars)
+    DisposableEffect(view, keepOn) {
         view.keepScreenOn = keepOn
-        if (hideBars && controller != null) {
-            // A swipe from the edge shows the bars for a moment and they go again by themselves.
-            controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            controller.hide(WindowInsetsCompat.Type.systemBars())
-        }
-        onDispose {
-            view.keepScreenOn = false
-            controller?.show(WindowInsetsCompat.Type.systemBars())
-        }
+        onDispose { view.keepScreenOn = false }
     }
 }

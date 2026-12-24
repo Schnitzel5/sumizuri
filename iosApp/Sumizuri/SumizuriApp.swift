@@ -6,10 +6,12 @@ import WidgetKit
 @main
 struct SumizuriApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @StateObject private var bars = ScreenBars.shared
 
     init() {
         IosApp.shared.widgetsChanged = { WidgetCenter.shared.reloadAllTimelines() }
         IosApp.shared.turnScreen = { SumizuriApp.turnScreen() }
+        IosApp.shared.barsChanged = { ScreenBars.shared.hidden = IosApp.shared.barsHidden }
     }
 
     // Asks iOS 16 and newer to turn the window to the sides the app keeps now. Swift checks the version here, so iOS 15 still opens the app.
@@ -26,6 +28,7 @@ struct SumizuriApp: App {
         WindowGroup {
             ComposeView()
                 .ignoresSafeArea()
+                .hidesBars(bars.hidden)
                 .onOpenURL { url in
                     if url.isFileURL {
                         openFile(url)
@@ -44,6 +47,24 @@ struct SumizuriApp: App {
         try? FileManager.default.removeItem(at: target)
         guard (try? FileManager.default.copyItem(at: url, to: target)) != nil else { return }
         IosApp.shared.openFile(path: target.path)
+    }
+}
+
+// Whether the clock at the top and the line at the bottom are hidden, which the reader and the player ask for.
+final class ScreenBars: ObservableObject {
+    static let shared = ScreenBars()
+    @Published var hidden = false
+}
+
+private extension View {
+    // Only iOS 16 and newer lets the line at the bottom fade away this way. On iOS 15 the clock alone goes.
+    @ViewBuilder
+    func hidesBars(_ hidden: Bool) -> some View {
+        if #available(iOS 16.0, *) {
+            statusBarHidden(hidden).persistentSystemOverlays(hidden ? .hidden : .automatic)
+        } else {
+            statusBarHidden(hidden)
+        }
     }
 }
 

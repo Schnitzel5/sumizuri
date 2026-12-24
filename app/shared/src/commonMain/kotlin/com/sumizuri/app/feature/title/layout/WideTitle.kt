@@ -86,14 +86,7 @@ internal fun WideTitle(
     var bannerPx by remember {
         mutableIntStateOf(lastBannerPx.takeIf { it > 0 } ?: with(density) { LikelyBanner.roundToPx() })
     }
-    // How far the page has scrolled while the banner is in sight, and a great deal once it is out of it. Item offsets begin under the room of the bar.
-    val scrolled by remember {
-        derivedStateOf {
-            list.layoutInfo.visibleItemsInfo
-                .firstOrNull { it.index == 0 }
-                ?.let { -it.offset } ?: Int.MAX_VALUE / 4
-        }
-    }
+    val scrolled by rememberTitleScroll(list)
     // Where the bottom of the banner is on the screen, or the top of the room under the bar once it has gone.
     val panelTop by remember {
         derivedStateOf {

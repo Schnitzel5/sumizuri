@@ -83,17 +83,7 @@ internal fun PhoneTitle(
     val model = rememberChapterListModel(state, openSeason)
     val reach = height * Reach
     val bar = titleBarRoom()
-    val scroll by remember {
-        derivedStateOf {
-            if (list.firstVisibleItemIndex ==
-                0
-            ) {
-                list.firstVisibleItemScrollOffset
-            } else {
-                Int.MAX_VALUE / 4
-            }
-        }
-    }
+    val scroll by rememberTitleScroll(list)
     // Once the name and the buttons have scrolled away, a small continue button waits at the bottom.
     val past by remember { derivedStateOf { list.firstVisibleItemIndex > 1 } }
     val barAt = with(LocalDensity.current) { (if (beside) BesideReach * 0.5f else reach * 0.6f).toPx() }
