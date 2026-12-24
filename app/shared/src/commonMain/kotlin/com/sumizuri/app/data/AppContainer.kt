@@ -224,7 +224,6 @@ class AppContainer(
         LibrarySyncer(
             settings,
             backupWriter,
-            restorer,
             syncApply,
             databasePath,
             work,
