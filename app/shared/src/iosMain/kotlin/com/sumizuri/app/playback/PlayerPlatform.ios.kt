@@ -24,12 +24,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.UIKitViewController
 import com.sumizuri.app.HidesBars
-import com.sumizuri.app.IosApp
+import com.sumizuri.app.ScreenTurn
 import com.sumizuri.app.data.model.player.SubtitleBackground
 import platform.AVFoundation.*
 import platform.AVKit.*
-import platform.Foundation.NSNumber
-import platform.Foundation.setValue
 import platform.UIKit.*
 
 actual val touchPlayer: Boolean = true
@@ -38,23 +36,11 @@ actual val keyedPlaylists: Boolean = false
 
 actual val landscapeLockable: Boolean = true
 
-// The sides the screen may take are kept by the app, which the delegate of the app answers iOS with, and the window is asked to turn to them. iOS 16 turns it by its own call on the Swift side, and iOS 15 by setting the side of the device.
-actual fun holdLandscape(on: Boolean) {
-    val sides = if (on) UIInterfaceOrientationMaskLandscape else IosApp.freeSides
-    if (IosApp.screenSides == sides) return
-    IosApp.screenSides = sides
-    val major = UIDevice.currentDevice.systemVersion
-        .substringBefore('.')
-        .toIntOrNull() ?: 0
-    // Kotlin names the classes of iOS directly, so one that only iOS 16 has would stop the app at its start on iOS 15.
-    if (major >= 16) {
-        IosApp.turnScreen()
-    } else {
-        val side = if (on) UIInterfaceOrientationLandscapeRight else UIInterfaceOrientationPortrait
-        UIDevice.currentDevice.setValue(NSNumber(long = side), forKey = "orientation")
-        UIViewController.attemptRotationToDeviceOrientation()
-    }
-}
+// The name the player holds the screen under.
+private const val Holder = "player"
+
+actual fun holdLandscape(on: Boolean) =
+    if (on) ScreenTurn.hold(Holder, UIInterfaceOrientationMaskLandscape) else ScreenTurn.release(Holder)
 
 // The bars of the iPhone are hidden while the player is open.
 @Composable
