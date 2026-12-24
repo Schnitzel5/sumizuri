@@ -52,7 +52,7 @@ import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.scroll.DragReorderColumn
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The parts of the top of the library as a list of cards in the way the Flutter app edits its shelves: a tile with an icon, the name with how it looks, an eye that hides it and a handle to drag it by. Tapping a card opens how it looks and how many titles it holds. A hidden card stays in the list, faded.
 @Composable

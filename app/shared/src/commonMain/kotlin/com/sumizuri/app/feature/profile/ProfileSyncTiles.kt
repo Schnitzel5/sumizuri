@@ -29,8 +29,8 @@ import com.sumizuri.app.shared.resources.lists_title
 import com.sumizuri.app.shared.resources.sync_title
 import com.sumizuri.app.shared.resources.trackers_title
 import com.sumizuri.app.ui.kit.card.softPress
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Sync, the trackers and the lists, as one slim row of shortcuts under the blocks. Sync shows in the error color when it did not finish, so a problem is seen without opening it. Nearby devices open from the sync page, as both are syncing.
 @Composable

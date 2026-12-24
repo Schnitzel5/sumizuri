@@ -9,6 +9,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.download_err_no_quality
 import com.sumizuri.app.shared.resources.download_err_video_status
 import com.sumizuri.app.source.model.SourceVideo
+import com.sumizuri.app.ui.language.getString
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.get
@@ -36,7 +37,6 @@ import kotlinx.coroutines.withContext
 import okio.Path
 import okio.buffer
 import okio.use
-import org.jetbrains.compose.resources.getString
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 

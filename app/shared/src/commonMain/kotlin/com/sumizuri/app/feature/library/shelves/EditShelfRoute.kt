@@ -61,7 +61,7 @@ import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsRows
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The statuses a shelf can be told to show, with null for all of them.
 private val Statuses: List<Status?> = listOf(null, Status.Ongoing, Status.Completed, Status.Hiatus, Status.Cancelled)

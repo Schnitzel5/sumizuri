@@ -45,7 +45,7 @@ import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.chips.ToggleChip
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The areas of the log as a list down the side of a wide page: each with how many lines it holds, and a mark with the number of problems in it when there are any.
 @Composable

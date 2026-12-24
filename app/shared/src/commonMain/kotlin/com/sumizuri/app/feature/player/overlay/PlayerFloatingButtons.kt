@@ -24,7 +24,7 @@ import com.sumizuri.app.shared.resources.player_up_next
 import com.sumizuri.app.source.model.TimeRange
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkTonalButton
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The skip button over the video: a dark tonal button with an icon and a word.
 @Composable

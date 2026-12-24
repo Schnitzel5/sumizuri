@@ -56,7 +56,7 @@ import com.sumizuri.app.ui.kit.page.PageTopBar
 import com.sumizuri.app.ui.kit.page.ReadableColumn
 import com.sumizuri.app.ui.kit.setting.ChipsSetting
 import com.sumizuri.app.ui.kit.text.NoteText
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Searches the installed sources of the same kind for a saved title, so it can move to the entry that is picked. The sources to search fold into one line until they are changed, so the results start near the top. The results that have the same name as the title are marked and come first, the sources that have one come before the rest, and the less alike results of a source open with a button.
 @Composable

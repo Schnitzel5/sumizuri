@@ -35,8 +35,8 @@ import com.sumizuri.app.ui.kit.card.ListChevron
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.setting.SettingIcon
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The search with a button beside it that says how to search.
 @Composable

@@ -25,9 +25,9 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.history_remove
 import com.sumizuri.app.shared.resources.selection_mark_read
 import com.sumizuri.app.shared.resources.updates_clear
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.stringResource
 
 // The button at the end of a feed row, which is there as well as the swipe since a mouse cannot swipe easily. Taking a row out of the history is drawn quieter than marking read, since it is not what the page is for and a row should not look like it asks to be closed. Under the mouse the icon takes its color and pops a little.
 @Composable

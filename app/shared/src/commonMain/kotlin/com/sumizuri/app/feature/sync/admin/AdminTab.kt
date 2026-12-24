@@ -42,12 +42,12 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import com.sumizuri.app.ui.text.byteSizeText
 import com.sumizuri.sync.core.Role
 import com.sumizuri.sync.core.SignupMode
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The Admin tab: the server at a glance, then rows that open the pages where the people and the invite codes are managed.
 @Composable

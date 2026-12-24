@@ -50,7 +50,7 @@ import com.sumizuri.app.shared.resources.setup_log_title
 import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // What a line of the live log says. Most carry a detail, such as a file or a folder.
 internal enum class NoteKind { Phase, Closing, Old, File, Menu, Desktop, Startup, Library, Register, Scheduled, Done, Failed }

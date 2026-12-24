@@ -19,9 +19,9 @@ import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.ui.kit.input.AppSwitch
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalCompactLists
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The small icon at the start of a setting, quiet so the switches and the picked values stand out.
 @Composable

@@ -53,10 +53,10 @@ import com.sumizuri.app.shared.resources.logs_title
 import com.sumizuri.app.shared.resources.tv_logs_area
 import com.sumizuri.app.shared.resources.tv_logs_show
 import com.sumizuri.app.shared.resources.tv_logs_text
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.TvChoiceRow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // How far one press of up or down moves the lines.
 private val Step = 180.dp

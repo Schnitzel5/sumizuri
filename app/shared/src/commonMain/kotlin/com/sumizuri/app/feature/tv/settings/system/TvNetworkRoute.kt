@@ -51,12 +51,12 @@ import com.sumizuri.app.shared.resources.network_test_short
 import com.sumizuri.app.shared.resources.network_testing
 import com.sumizuri.app.shared.resources.settings_network
 import com.sumizuri.app.shared.resources.settings_network_hint
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.TvChoiceRow
 import com.sumizuri.app.ui.tv.TvRow
 import com.sumizuri.app.ui.tv.hiddenUnder
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import kotlin.random.Random
 
 // The kinds of traffic a TV has: its videos, and everything else such as sync and trackers.

@@ -50,7 +50,7 @@ import com.sumizuri.app.ui.kit.page.ReadableWidth
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // How wide the tracker pages may get on a wide window, which they fill with cards and covers, and how wide a card of a tracker is at least.
 internal val WideWidth = 1400.dp

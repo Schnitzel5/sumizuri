@@ -43,12 +43,12 @@ import com.sumizuri.app.ui.kit.image.forgetFailedPicture
 import com.sumizuri.app.ui.kit.image.onGraphicsMemory
 import com.sumizuri.app.ui.kit.image.release
 import com.sumizuri.app.ui.kit.image.sliceTall
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.stringResource
 
 // No slice is taller than this many pixels, which every graphics card can hold.
 private const val SliceHeight = 2048

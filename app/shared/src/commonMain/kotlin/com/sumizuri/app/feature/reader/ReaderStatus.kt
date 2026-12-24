@@ -46,8 +46,8 @@ import com.sumizuri.app.ui.kit.card.softFill
 import com.sumizuri.app.ui.kit.cover.shownName
 import com.sumizuri.app.ui.kit.input.ActionButton
 import com.sumizuri.app.ui.kit.web.LocalOpenSite
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.stringResource
 
 // What the reader shows while the chapter is coming in, or why it cannot be shown, in the opening the player shares. The names of the reader win, and until it has them the ones the opener knew show, so the card is there from the start.
 @Composable

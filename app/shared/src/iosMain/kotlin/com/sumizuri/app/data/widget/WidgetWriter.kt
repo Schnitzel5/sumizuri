@@ -28,6 +28,7 @@ import com.sumizuri.app.shared.resources.library_continue
 import com.sumizuri.app.shared.resources.lock_title
 import com.sumizuri.app.shared.resources.stats_current_streak
 import com.sumizuri.app.shared.resources.stats_today
+import com.sumizuri.app.ui.language.getString
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
@@ -35,7 +36,6 @@ import kotlinx.serialization.json.Json
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 import platform.Foundation.NSBundle

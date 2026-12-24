@@ -55,10 +55,10 @@ import com.sumizuri.app.shared.resources.setup_working_remove
 import com.sumizuri.app.shared.resources.setup_working_update
 import com.sumizuri.app.ui.kit.art.rise
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 

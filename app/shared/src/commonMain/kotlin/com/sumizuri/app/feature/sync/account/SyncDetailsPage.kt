@@ -48,7 +48,7 @@ import com.sumizuri.app.ui.kit.input.rememberCopyText
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The syncs of this profile, newest first, with what each did or why it failed, and the way to sync again from scratch.
 @Composable

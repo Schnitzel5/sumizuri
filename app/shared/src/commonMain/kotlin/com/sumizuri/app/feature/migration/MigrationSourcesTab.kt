@@ -46,8 +46,8 @@ import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.page.PageList
 import com.sumizuri.app.ui.kit.scroll.DragReorderColumn
 import com.sumizuri.app.ui.kit.scroll.withShownOrder
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
-import org.jetbrains.compose.resources.stringResource
 
 // The sources that are searched, in the order they are tried in. A tick puts one in or leaves it out, and the handle moves it. With a word typed only the sources with it in their name are shown, and the buttons act on those.
 @OptIn(ExperimentalLayoutApi::class)

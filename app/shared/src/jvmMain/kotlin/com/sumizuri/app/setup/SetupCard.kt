@@ -56,9 +56,9 @@ import com.sumizuri.app.shared.resources.setup_step_removed
 import com.sumizuri.app.shared.resources.setup_step_welcome
 import com.sumizuri.app.ui.kit.art.AnimatedLogo
 import com.sumizuri.app.ui.kit.step.StepTrack
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.background.ambientBackground
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import java.awt.Window as AwtWindow
 

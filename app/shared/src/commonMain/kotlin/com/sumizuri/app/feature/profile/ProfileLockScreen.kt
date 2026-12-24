@@ -45,11 +45,11 @@ import com.sumizuri.app.shared.resources.profile_pin_recovery
 import com.sumizuri.app.shared.resources.profile_pin_recovery_wrong
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.scroll.panelScroll
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.security.PinEntry
 import com.sumizuri.app.ui.tv.LocalTv
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.tvCard
-import org.jetbrains.compose.resources.stringResource
 
 private val OpenFace = 84.dp
 private val OtherFace = 52.dp

@@ -9,9 +9,9 @@ import com.sumizuri.app.shared.resources.backup_restore_hint
 import com.sumizuri.app.shared.resources.backup_restore_title
 import com.sumizuri.app.ui.kit.input.rememberFilePicker
 import com.sumizuri.app.ui.kit.setting.SettingLinkRow
+import com.sumizuri.app.ui.language.stringResource
 import okio.Path
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The one row that restores a library: it opens the file chooser, and what kind of backup the file is gets read from the file itself.
 @Composable

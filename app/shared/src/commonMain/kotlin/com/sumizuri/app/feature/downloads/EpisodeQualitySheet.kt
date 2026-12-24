@@ -42,12 +42,12 @@ import com.sumizuri.app.ui.kit.page.LoadStatus
 import com.sumizuri.app.ui.kit.setting.PartTabs
 import com.sumizuri.app.ui.kit.text.NoteText
 import com.sumizuri.app.ui.kit.text.WorkingRow
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.text.numberedName
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Asks the source for the videos of an episode and lets the person pick the one to save. For several episodes the first one is looked up, and each of them is saved in what is nearest to the pick. Closing it stops the lookup.
 @Composable

@@ -40,9 +40,9 @@ import com.sumizuri.app.ui.kit.page.PageGrid
 import com.sumizuri.app.ui.kit.page.fullSpan
 import com.sumizuri.app.ui.kit.page.sideFits
 import com.sumizuri.app.ui.kit.scroll.PullRefresh
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The windows the page can open over itself.
 private enum class Window { None, Display, Failures, Upcoming }

@@ -17,8 +17,8 @@ import androidx.compose.ui.unit.dp
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.chapters_gap_inline
 import com.sumizuri.app.shared.resources.chapters_missing
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A break in the chapter list, shown between the two chapters it falls between, as a line, what is missing and a line.
 @Composable

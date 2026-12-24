@@ -45,9 +45,9 @@ import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.percentText
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // The groups of choices: on the page of the settings all of them one under the other with pills that jump to each, and in the sheet over the library one at a time under plain tabs.

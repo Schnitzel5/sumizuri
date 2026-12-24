@@ -41,9 +41,9 @@ import com.sumizuri.app.shared.resources.season_progress
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.cover.focus.focusAlignment
 import com.sumizuri.app.ui.kit.cover.focus.rememberCoverFocus
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.takeFocusSoon
 import com.sumizuri.app.ui.tv.tvCard
-import org.jetbrains.compose.resources.stringResource
 
 // How wide a season card is, the same as an episode card so the two rows line up.
 private val CardWidth = 216.dp

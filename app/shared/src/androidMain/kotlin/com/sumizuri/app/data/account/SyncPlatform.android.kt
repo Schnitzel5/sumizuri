@@ -20,11 +20,11 @@ import com.sumizuri.app.data.sync.noticeIcon
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.busy_progress
 import com.sumizuri.app.shared.resources.busy_sync
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.milliseconds
 

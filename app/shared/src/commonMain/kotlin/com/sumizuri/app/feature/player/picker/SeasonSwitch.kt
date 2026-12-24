@@ -38,8 +38,8 @@ import com.sumizuri.app.ui.kit.chips.ChipRow
 import com.sumizuri.app.ui.kit.chips.ChoiceChip
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalReduceMotion
-import org.jetbrains.compose.resources.stringResource
 
 // The room a chip adds around its words, and the gap between two chips.
 private val ChipExtra = 34.dp

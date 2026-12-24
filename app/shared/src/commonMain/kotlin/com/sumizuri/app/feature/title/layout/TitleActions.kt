@@ -60,7 +60,7 @@ import com.sumizuri.app.ui.kit.menu.AppMenuDivider
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.kit.menu.AppMenuLabel
 import com.sumizuri.app.ui.kit.web.LocalOpenSite
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The buttons at the right of the bar of a title page, the same on a phone and a computer: ask the source again, the options of the chapter list, and one menu with the things to do with all the chapters and then with the title itself. Each sits on the same round shade as the back arrow, so it reads over the cover.
 @Composable

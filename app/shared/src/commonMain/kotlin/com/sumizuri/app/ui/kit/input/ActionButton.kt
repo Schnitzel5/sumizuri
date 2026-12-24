@@ -10,8 +10,8 @@ import androidx.compose.ui.Modifier
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.back
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // An outlined button with a word on it, used for retry, next and the like.
 @Composable

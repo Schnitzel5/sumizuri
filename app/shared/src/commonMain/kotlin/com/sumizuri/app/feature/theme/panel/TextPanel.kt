@@ -21,12 +21,12 @@ import com.sumizuri.app.shared.resources.editor_weight_heading
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.chips.SoftChip
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.percentText
 import com.sumizuri.app.ui.theme.ThemeFonts
 import com.sumizuri.app.ui.theme.fontFamilyOf
 import com.sumizuri.app.ui.theme.spec.LayoutDensity
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The heaviness a font can be set to, with null for the one the family has.
 private val Weights = listOf<Int?>(null, 300, 400, 500, 600, 700, 800, 900)

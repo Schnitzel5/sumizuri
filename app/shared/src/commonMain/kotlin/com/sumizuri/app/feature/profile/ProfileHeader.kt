@@ -41,8 +41,8 @@ import com.sumizuri.app.shared.resources.profile_switch
 import com.sumizuri.app.shared.resources.profiles_count
 import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.chips.SoftActionChip
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The picture in the card, and the bigger one of the plain top, which reaches halfway into a banner.
 private val CardAvatar = 56.dp

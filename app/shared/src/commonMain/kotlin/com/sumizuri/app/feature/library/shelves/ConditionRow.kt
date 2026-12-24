@@ -34,7 +34,7 @@ import com.sumizuri.app.shared.resources.cond_value
 import com.sumizuri.app.shared.resources.cond_yes
 import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.input.MenuButton
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The statuses a condition can name.
 private val Statuses = Status.entries.filter { it != Status.Unknown }

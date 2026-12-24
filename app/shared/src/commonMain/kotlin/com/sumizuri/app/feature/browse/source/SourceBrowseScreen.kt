@@ -30,7 +30,7 @@ import com.sumizuri.app.ui.kit.page.HidingBarFrame
 import com.sumizuri.app.ui.kit.page.LoadStatus
 import com.sumizuri.app.ui.kit.page.PageGrid
 import com.sumizuri.app.ui.kit.page.fullSpan
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One source with its tabs, a search, filters and its settings, and the entries as covers, rows or cards.
 @Composable

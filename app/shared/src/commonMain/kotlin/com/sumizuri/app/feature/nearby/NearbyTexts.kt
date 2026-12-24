@@ -23,9 +23,9 @@ import com.sumizuri.app.shared.resources.nearby_not_here
 import com.sumizuri.app.shared.resources.nearby_synced_at
 import com.sumizuri.app.shared.resources.nearby_syncing
 import com.sumizuri.app.shared.resources.sync_last_at
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Why a connection did not go through, in words.
 internal fun faultText(fault: NearbyFault): StringResource = when (fault) {

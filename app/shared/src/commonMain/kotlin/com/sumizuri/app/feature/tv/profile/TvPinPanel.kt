@@ -41,6 +41,7 @@ import com.sumizuri.app.shared.resources.profile_pin_recovery_hint
 import com.sumizuri.app.shared.resources.profile_pin_recovery_saved
 import com.sumizuri.app.shared.resources.profile_pin_remove
 import com.sumizuri.app.shared.resources.tv_profile_done
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.security.PinEntry
 import com.sumizuri.app.ui.security.PinMinLength
 import com.sumizuri.app.ui.tv.TvButton
@@ -50,7 +51,6 @@ import com.sumizuri.app.ui.tv.TvPinPad
 import com.sumizuri.app.ui.tv.takeFocusSoon
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What the panel shows: what can be done with the PIN, the PIN of now before one of those, or a new PIN twice, then its recovery code.
 private enum class Step { Menu, BeforeChange, BeforeRemove, New, Repeat, Code }

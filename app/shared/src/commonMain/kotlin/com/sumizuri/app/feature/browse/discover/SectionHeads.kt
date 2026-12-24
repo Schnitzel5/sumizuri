@@ -15,7 +15,7 @@ import com.sumizuri.app.shared.resources.browse_popular
 import com.sumizuri.app.shared.resources.browse_popular_on
 import com.sumizuri.app.shared.resources.browse_search_row
 import com.sumizuri.app.shared.resources.browse_top_count
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The heading of a part: its title and the line under it. The page itself goes on as it is scrolled, so a heading has no way to a page of all.
 internal class HeadText(val title: String, val note: String?)

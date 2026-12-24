@@ -34,8 +34,8 @@ import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.scroll.panelScroll
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // Puts the picked titles on shelves. A shelf has a box that is ticked when every picked title is on it, half ticked when some are, and empty when none is. A new shelf can be made here and is ticked at once.
 @Composable

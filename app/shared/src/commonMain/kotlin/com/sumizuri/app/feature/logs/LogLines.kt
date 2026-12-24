@@ -38,8 +38,8 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.logs_repeats
 import com.sumizuri.app.shared.resources.logs_show_all
 import com.sumizuri.app.shared.resources.logs_show_less
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
-import org.jetbrains.compose.resources.stringResource
 
 // A long message shows this many lines until it is opened. A detail line is only cut, as it is seldom worth opening.
 private const val CutAfterLines = 4

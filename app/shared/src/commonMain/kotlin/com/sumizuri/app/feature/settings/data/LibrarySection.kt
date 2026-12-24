@@ -51,13 +51,13 @@ import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toPath
-import org.jetbrains.compose.resources.stringResource
 
 // The folder of the whole library on a computer. It is open while the app runs, so a change is planned here and done when the app starts next.
 @OptIn(ExperimentalLayoutApi::class)

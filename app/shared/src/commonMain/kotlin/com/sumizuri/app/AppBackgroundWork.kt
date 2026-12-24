@@ -22,6 +22,7 @@ import com.sumizuri.app.data.AppContainer
 import com.sumizuri.app.data.account.SyncPlan
 import com.sumizuri.app.data.account.SyncPlatform
 import com.sumizuri.app.data.account.SyncWhy
+import com.sumizuri.app.data.language.Languages
 import com.sumizuri.app.data.settings.SettingKey
 import com.sumizuri.app.data.storage.places.PlaceMoves
 import com.sumizuri.app.data.sync.UpdatePlan
@@ -86,6 +87,15 @@ internal fun AppBackgroundWork(container: AppContainer, loader: ImageLoader) {
     // Keeps the covers of the library beside it, so they show with no connection.
     val context = LocalPlatformContext.current
     LaunchedEffect(container, loader) { keepLibraryCovers(container, context, loader) }
+    // Newer words of the languages in use, a while after the other checks.
+    LaunchedEffect(Unit) {
+        delay((StartQuietMs + StaggerMs * 3).milliseconds)
+        while (true) {
+            awaitQuiet()
+            Languages.updateIfDue()
+            delay(DueLookEveryMs.milliseconds)
+        }
+    }
     // Goes on moving files to a place chosen for them, after the app was closed in the middle or once a drive is back.
     LaunchedEffect(Unit) {
         while (true) {

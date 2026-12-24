@@ -20,9 +20,9 @@ import com.sumizuri.app.shared.resources.tracker_on_hint
 import com.sumizuri.app.shared.resources.tracker_on_loading
 import com.sumizuri.app.ui.kit.text.NoteText
 import com.sumizuri.app.ui.kit.text.WorkingRow
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.CancellationException
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The entries of the list of the person on the tracker that no title here is linked to. Each can be looked for in the sources, and its page on the tracker opens with a tap. The list is read when the tab opens.
 @Composable

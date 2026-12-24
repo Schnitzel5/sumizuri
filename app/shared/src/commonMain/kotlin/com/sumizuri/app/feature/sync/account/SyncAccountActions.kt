@@ -35,8 +35,8 @@ import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.sync.core.Role
-import org.jetbrains.compose.resources.stringResource
 
 // A new username for this account. The password proves it is you.
 @Composable

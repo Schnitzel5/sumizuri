@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import com.sumizuri.app.data.tracker.TrackerId
 import com.sumizuri.app.feature.appupdate.AppUpdateRoute
 import com.sumizuri.app.feature.downloads.DownloadsRoute
+import com.sumizuri.app.feature.language.LanguagesRoute
+import com.sumizuri.app.feature.language.TranslateRoute
 import com.sumizuri.app.feature.nearby.NearbyRoute
 import com.sumizuri.app.feature.settings.about.AboutRoute
 import com.sumizuri.app.feature.settings.about.LegalRoute
@@ -67,7 +69,9 @@ fun SettingsTargetRoute(target: SettingsTarget, onBack: () -> Unit, onOpen: (Set
         SettingsTarget.Appearance -> AppearanceRoute(onBack, onEditTheme)
         SettingsTarget.AppIcon -> AppIconRoute(onBack)
         SettingsTarget.Widgets -> WidgetsRoute(onBack)
-        SettingsTarget.Layout -> LayoutRoute(onBack, { onOpen(SettingsTarget.LibraryDisplay) }) { onOpen(SettingsTarget.Tabs) }
+        SettingsTarget.Layout -> LayoutRoute(onBack, { onOpen(SettingsTarget.LibraryDisplay) }, { onOpen(SettingsTarget.Languages) }) { onOpen(SettingsTarget.Tabs) }
+        SettingsTarget.Languages -> LanguagesRoute(onBack) { onOpen(SettingsTarget.Translate) }
+        SettingsTarget.Translate -> TranslateRoute(onBack)
         SettingsTarget.Tabs -> NavTabsRoute(onBack)
         SettingsTarget.LibraryUpdates -> LibraryUpdatesRoute(onBack) { onOpen(SettingsTarget.Shelves) }
         SettingsTarget.MissingSources -> MissingSourcesRoute(onBack, onMove, onMigrate)

@@ -8,7 +8,7 @@ import com.sumizuri.app.playback.PlayerTrack
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.player_track_number
 import com.sumizuri.app.source.model.SourceVideo
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The speeds the speed choice offers.
 internal val PickerSpeeds = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)

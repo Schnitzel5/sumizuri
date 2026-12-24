@@ -34,7 +34,7 @@ import com.sumizuri.app.ui.kit.setting.ChipsSetting
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The settings a source lets the reader change, together in one card, each saved as soon as it is changed.
 @OptIn(ExperimentalMaterial3Api::class)

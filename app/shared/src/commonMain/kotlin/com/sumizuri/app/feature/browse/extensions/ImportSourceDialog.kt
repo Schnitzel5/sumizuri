@@ -24,8 +24,8 @@ import com.sumizuri.app.ui.kit.chips.SoftChip
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
-import org.jetbrains.compose.resources.stringResource
 
 // What the person gets after picking a source file: a wait while it is read, the reason when it cannot be used, or what it says about itself with a name to change and the kind of the source to choose, and a note that the code is somebody else's.
 @Composable

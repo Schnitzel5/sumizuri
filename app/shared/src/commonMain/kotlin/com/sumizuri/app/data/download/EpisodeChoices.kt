@@ -20,11 +20,11 @@ import com.sumizuri.app.source.SourceResult
 import com.sumizuri.app.source.model.SourceChapter
 import com.sumizuri.app.source.model.SourceVideo
 import com.sumizuri.app.source.repo.InstalledSource
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
 
 // What asking a source for the videos of an episode came to.
 sealed interface EpisodeLook {

@@ -29,7 +29,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.display_hide_row
 import com.sumizuri.app.shared.resources.updates_hidden_action
 import com.sumizuri.app.ui.kit.art.InkTonalButton
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Something a notice offers besides mending the sources, such as narrowing the library to the titles it is about.
 class NoticeAction(val label: String, val onClick: () -> Unit)

@@ -10,7 +10,7 @@ import com.sumizuri.app.shared.resources.legal_intro
 import com.sumizuri.app.shared.resources.legal_title
 import com.sumizuri.app.shared.resources.privacy_intro
 import com.sumizuri.app.shared.resources.privacy_title
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The settings pages a TV has its own of, made for the remote, or null for a page it shows as other devices do.
 internal fun tvSettingsPage(target: SettingsTarget, onOpen: (SettingsTarget) -> Unit): (@Composable () -> Unit)? =

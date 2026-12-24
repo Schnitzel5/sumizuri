@@ -36,8 +36,8 @@ import com.sumizuri.app.shared.resources.sync_run_when
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
-import org.jetbrains.compose.resources.stringResource
 
 // The syncs of this profile, newest first. Each says what started it, or why it failed, with when and how long under it, and how many titles came in and went out on the right. A tap opens it in full.
 @Composable

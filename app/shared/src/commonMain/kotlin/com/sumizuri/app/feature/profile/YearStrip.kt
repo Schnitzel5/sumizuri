@@ -25,7 +25,7 @@ import com.sumizuri.app.data.text.monthYearShort
 import com.sumizuri.app.data.text.weekdayOf
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.stats_today
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.sqrt
 
 // The last year of reading as one thin strip of days, a column for each week, darker for a heavier day. A year where there is room, and on a phone half of it, so a day stays big enough to see.

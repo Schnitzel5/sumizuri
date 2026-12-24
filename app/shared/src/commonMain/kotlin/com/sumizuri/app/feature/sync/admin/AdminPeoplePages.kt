@@ -58,13 +58,13 @@ import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import com.sumizuri.app.ui.text.byteSizeText
 import com.sumizuri.sync.core.Role
 import com.sumizuri.sync.core.UserChange
 import com.sumizuri.sync.core.UserEntry
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Everyone on the server. Tapping a person opens their page.
 @Composable

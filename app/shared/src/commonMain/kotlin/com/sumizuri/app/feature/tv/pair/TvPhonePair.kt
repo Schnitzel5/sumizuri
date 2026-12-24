@@ -55,11 +55,11 @@ import com.sumizuri.app.shared.resources.tv_pair_title
 import com.sumizuri.app.shared.resources.tv_pair_trackers
 import com.sumizuri.app.shared.resources.tv_pair_waiting
 import com.sumizuri.app.shared.resources.tv_pair_wrong
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.TvButton
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // Where taking in a package from a phone has got.

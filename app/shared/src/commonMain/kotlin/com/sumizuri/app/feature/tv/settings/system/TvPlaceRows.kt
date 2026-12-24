@@ -35,8 +35,8 @@ import com.sumizuri.app.shared.resources.place_stopped
 import com.sumizuri.app.shared.resources.place_use
 import com.sumizuri.app.shared.resources.place_use_action
 import com.sumizuri.app.shared.resources.storage_free
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
-import org.jetbrains.compose.resources.stringResource
 
 // Where the downloads of a TV are kept, with a row for each other place under it while one is being chosen: its own storage, a drive that is plugged in, or a folder where the TV has a chooser for one.
 @Composable

@@ -38,8 +38,8 @@ import com.sumizuri.app.ui.kit.chips.ChoiceChip
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.page.AppSheet
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // How many titles of the library the search shows at once.
 private const val Matches = 30

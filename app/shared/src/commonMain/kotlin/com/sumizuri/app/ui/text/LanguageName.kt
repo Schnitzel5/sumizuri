@@ -19,7 +19,7 @@ import com.sumizuri.app.shared.resources.lang_th
 import com.sumizuri.app.shared.resources.lang_tr
 import com.sumizuri.app.shared.resources.lang_vi
 import com.sumizuri.app.shared.resources.lang_zh
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A language code as a person would say it. A code the app has no name for shows as capital letters.
 @Composable

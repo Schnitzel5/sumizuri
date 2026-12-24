@@ -28,7 +28,7 @@ import com.sumizuri.app.shared.resources.title_mark_read
 import com.sumizuri.app.shared.resources.title_mark_unread
 import com.sumizuri.app.ui.controls.LocalAppGestures
 import com.sumizuri.app.ui.kit.swipe.SwipeBackdrop
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A chapter row that can be swiped. What a swipe to the right and a swipe to the left do is the person's choice, and a side set to nothing cannot be swiped. The row springs back after the action.
 @Composable

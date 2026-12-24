@@ -5,7 +5,7 @@ import com.sumizuri.app.data.text.nowMillis
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.sync_notice_offline
 import com.sumizuri.app.shared.resources.sync_state_failed
-import org.jetbrains.compose.resources.getString
+import com.sumizuri.app.ui.language.getString
 
 // The problem the person was last told about, kept on this device only, so the same problem is told once.
 private const val ToldKey = "sync.noticeTold"

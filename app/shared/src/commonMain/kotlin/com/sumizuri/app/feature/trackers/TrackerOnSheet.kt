@@ -45,10 +45,10 @@ import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.sync.CoverRow
 import com.sumizuri.app.ui.kit.text.NoteText
 import com.sumizuri.app.ui.kit.web.LocalOpenSite
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The most titles of the library the picker shows at once, the best matches first.
 private const val PickShown = 40

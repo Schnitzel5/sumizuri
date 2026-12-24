@@ -35,7 +35,7 @@ import com.sumizuri.app.shared.resources.trackers_title
 import com.sumizuri.app.ui.kit.card.CardButton
 import com.sumizuri.app.ui.kit.card.StripAction
 import com.sumizuri.app.ui.kit.page.AppSheet
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // How many logos the button stacks, and how far each moves over the one before it.
 private const val LogosShown = 3

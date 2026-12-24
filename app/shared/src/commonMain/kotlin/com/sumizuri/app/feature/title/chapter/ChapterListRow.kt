@@ -29,9 +29,9 @@ import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.cover.MarkBar
 import com.sumizuri.app.ui.kit.cover.MarkColors
 import com.sumizuri.app.ui.kit.cover.rememberMarkColors
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.stringResource
 
 // The size of a button on a chapter row, smaller than usual so the name of the chapter keeps its room.
 internal val RowButton = 36.dp

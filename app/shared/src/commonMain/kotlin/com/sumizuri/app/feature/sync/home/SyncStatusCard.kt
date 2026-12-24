@@ -29,7 +29,7 @@ import com.sumizuri.app.ui.kit.sync.SyncMark
 import com.sumizuri.app.ui.kit.sync.SyncOther
 import com.sumizuri.app.ui.text.agoText
 import kotlinx.coroutines.flow.StateFlow
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The head of the sync page: how this profile stands with the server in a few words, when it last synced, whether the server answers, and the button that syncs now.
 @Composable

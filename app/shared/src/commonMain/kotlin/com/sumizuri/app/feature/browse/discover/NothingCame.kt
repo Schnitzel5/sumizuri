@@ -27,8 +27,8 @@ import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.card.softCard
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
-import org.jetbrains.compose.resources.stringResource
 
 // Whether every part that shows a list of the sources is done and came back with nothing, so the page says so instead of standing empty. A part still asking, or not asked yet, never counts.
 internal fun nothingCame(slices: List<Slice>): Boolean {

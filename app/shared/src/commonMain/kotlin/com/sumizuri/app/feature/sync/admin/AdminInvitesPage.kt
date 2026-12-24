@@ -46,9 +46,9 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import com.sumizuri.sync.core.InviteEntry
-import org.jetbrains.compose.resources.stringResource
 
 // The most days a typed invite length takes, ten years.
 private const val MaxInviteDays = 3650

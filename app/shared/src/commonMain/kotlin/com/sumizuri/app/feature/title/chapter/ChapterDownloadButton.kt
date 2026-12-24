@@ -39,7 +39,7 @@ import com.sumizuri.app.shared.resources.try_again
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // What a chapter row knows about saving its chapter: where its download is, if there is one, and what can be asked. A new download cannot start while the source is out of reach.
 data class RowDownload(val entity: DownloadEntity?, val calls: DownloadCalls)

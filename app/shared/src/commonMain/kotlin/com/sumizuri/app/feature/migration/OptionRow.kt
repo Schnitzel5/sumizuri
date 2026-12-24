@@ -19,7 +19,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.mig_option_detail
 import com.sumizuri.app.ui.kit.cover.shownName
 import com.sumizuri.app.ui.kit.input.AppRadio
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.roundToInt
 
 // One place a title could move to: the name it has there, the source, how many chapters and who wrote it, and how well it fits as a percent. The dot says whether it is the one chosen.

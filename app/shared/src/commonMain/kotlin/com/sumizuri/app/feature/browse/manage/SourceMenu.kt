@@ -40,8 +40,8 @@ import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.kit.web.LocalOpenSite
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What the menu of a source can ask for.
 @Immutable

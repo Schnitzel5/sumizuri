@@ -52,8 +52,8 @@ import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.displayName
-import org.jetbrains.compose.resources.stringResource
 
 // One title with what the work found for it. The cover, name and source come first with its state, then what the state calls for: the chosen match, the matches to choose between, the message of a failure, or where it went. Buttons under it search by hand, leave it out, say no match is right, try again, and move it.
 @OptIn(ExperimentalLayoutApi::class)

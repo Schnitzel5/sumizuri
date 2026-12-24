@@ -32,8 +32,8 @@ import com.sumizuri.app.shared.resources.day_today
 import com.sumizuri.app.shared.resources.day_yesterday
 import com.sumizuri.app.shared.resources.feed_mark_day_read
 import com.sumizuri.app.ui.kit.card.Hairline
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.RollingCount
-import org.jetbrains.compose.resources.stringResource
 
 // The heading over the titles of one day, or of one week or month in a grid: the name in small capitals, how many titles are under it, a thin line, and when asked a button that marks all of them read. The time is one that belongs to the group, for the headings that are a date or a month.
 @Composable

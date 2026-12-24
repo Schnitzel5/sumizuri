@@ -30,7 +30,7 @@ import com.sumizuri.app.shared.resources.sync_now
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 import com.sumizuri.app.ui.kit.card.AppCard
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import androidx.compose.foundation.layout.BoxWithConstraints
 
 // How a sync stands, for the round mark of its card.

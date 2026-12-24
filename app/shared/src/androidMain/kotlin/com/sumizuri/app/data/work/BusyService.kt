@@ -22,6 +22,7 @@ import com.sumizuri.app.shared.resources.busy_channel
 import com.sumizuri.app.shared.resources.busy_more
 import com.sumizuri.app.shared.resources.busy_progress
 import com.sumizuri.app.shared.resources.busy_stop
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -29,7 +30,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val Channel = "busy_work"

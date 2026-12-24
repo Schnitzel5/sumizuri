@@ -28,8 +28,8 @@ import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // What the person is asked for: a new PIN, or the PIN of now before it is changed or taken away.
 private enum class PinStep { None, New, BeforeChange, BeforeRemove }

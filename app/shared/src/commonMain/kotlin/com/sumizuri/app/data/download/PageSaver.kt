@@ -16,6 +16,7 @@ import com.sumizuri.app.source.model.SourceChapter
 import com.sumizuri.app.source.model.SourcePage
 import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.source.repo.pictureHeaders
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -30,7 +31,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okio.Path
-import org.jetbrains.compose.resources.getString
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 

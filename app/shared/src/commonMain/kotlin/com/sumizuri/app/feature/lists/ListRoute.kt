@@ -57,8 +57,8 @@ import com.sumizuri.app.ui.kit.page.readableLine
 import com.sumizuri.app.ui.kit.scroll.ReorderCell
 import com.sumizuri.app.ui.kit.scroll.gridReorder
 import com.sumizuri.app.ui.kit.scroll.rememberGridReorder
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The windows the page of a list can open over itself.
 private sealed interface Window {

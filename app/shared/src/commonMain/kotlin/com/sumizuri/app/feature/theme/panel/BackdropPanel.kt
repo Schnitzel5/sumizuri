@@ -68,7 +68,7 @@ import com.sumizuri.app.ui.theme.spec.BackgroundStyle
 import com.sumizuri.app.ui.theme.spec.ThemeBackground
 import com.sumizuri.app.ui.theme.spec.toColor
 import com.sumizuri.app.ui.theme.spec.toLong
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.roundToInt
 import com.sumizuri.app.ui.text.percentText
 

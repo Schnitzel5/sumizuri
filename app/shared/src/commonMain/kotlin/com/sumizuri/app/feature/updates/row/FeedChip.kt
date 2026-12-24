@@ -19,7 +19,7 @@ import com.sumizuri.app.shared.resources.feed_chapter_titled
 import com.sumizuri.app.shared.resources.feed_episode_range
 import com.sumizuri.app.shared.resources.feed_episode_titled
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A small tinted chip such as one new chapter, or grey for the count of the rest.
 @Composable

@@ -29,9 +29,9 @@ import com.sumizuri.app.shared.resources.duplicate_title
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // A title of the library with the same name as the one being added, and the source it came from.
 private class SameTitle(val id: Long, val name: String, val source: String)

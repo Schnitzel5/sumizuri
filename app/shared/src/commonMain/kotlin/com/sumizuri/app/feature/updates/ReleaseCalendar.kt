@@ -49,7 +49,7 @@ import com.sumizuri.app.shared.resources.calendar_expected
 import com.sumizuri.app.shared.resources.calendar_nothing
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.glass.glassOn
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 private const val DayMs = 86_400_000L
 

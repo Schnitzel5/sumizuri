@@ -43,11 +43,11 @@ import com.sumizuri.app.shared.resources.tv_resume_button
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.cover.focus.focusAlignment
 import com.sumizuri.app.ui.kit.cover.focus.rememberCoverFocus
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
 import com.sumizuri.app.ui.tv.TvButton
 import kotlinx.coroutines.flow.first
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What the hero shows: a title of the library, or one a source offers.
 internal sealed interface HeroItem {

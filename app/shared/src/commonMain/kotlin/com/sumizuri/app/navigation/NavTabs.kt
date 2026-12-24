@@ -10,7 +10,7 @@ import com.sumizuri.app.feature.settings.SettingsTarget
 import com.sumizuri.app.navigation.bar.NavGlyph
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The tabs the person keeps, in the order they chose, the one the app opens on and Back leads to, the names and icons they gave tabs, and whether the library is one tab or one tab for each kind.
 data class NavTabs(

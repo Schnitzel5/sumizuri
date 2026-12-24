@@ -33,10 +33,10 @@ import com.sumizuri.app.feature.theme.ThemeViewModel
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.settings_language_system
 import com.sumizuri.app.ui.kit.page.LocalHideBack
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.LocalPageMotion
 import com.sumizuri.app.ui.motion.pageTransform
 import com.sumizuri.app.ui.motion.rememberMotionShift
-import org.jetbrains.compose.resources.stringResource
 // From this width the settings show the list and the open page side by side.
 private val TwoPaneWidth = 840.dp
 

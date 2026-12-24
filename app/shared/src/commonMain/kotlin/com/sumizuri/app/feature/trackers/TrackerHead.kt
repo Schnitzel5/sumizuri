@@ -21,9 +21,9 @@ import com.sumizuri.app.shared.resources.sync_state_running
 import com.sumizuri.app.shared.resources.tracker_last_done
 import com.sumizuri.app.ui.kit.sync.SyncHeadCard
 import com.sumizuri.app.ui.kit.sync.SyncMark
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 // How the sync with the tracker stands, when it last ran and what it did, and the button that syncs now.
 @Composable
 internal fun TrackerHead(tracker: TrackerId, account: TrackerAccount) {

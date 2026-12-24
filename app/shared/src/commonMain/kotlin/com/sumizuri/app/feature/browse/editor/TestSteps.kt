@@ -11,9 +11,9 @@ import com.sumizuri.app.source.model.CommentSort
 import com.sumizuri.app.source.model.SourceCatalog
 import com.sumizuri.app.source.model.SourceChapter
 import com.sumizuri.app.source.model.SourceEntry
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
-import org.jetbrains.compose.resources.getString
 
 // The pages of a chapter and the comments that are listed, and how much of a page of words is shown.
 private const val PagesShown = 30

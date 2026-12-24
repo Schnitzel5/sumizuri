@@ -45,7 +45,7 @@ import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 import com.sumizuri.app.ui.kit.art.InkTonalButton
 import com.sumizuri.app.ui.kit.chips.SoftActionChip
 import com.sumizuri.app.ui.kit.input.AppTextField
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The tests of the draft against the real site. Run all goes through everything the code offers and writes a report. Each part can also be tried alone: the lists, a search, the catalogs, the filters, the settings and what the code says about itself, and from a list a title with its chapters and comments, and from those a chapter with its pages. What came back is shown with notes on what would look wrong, and the console under it shows what the code said.
 @Composable

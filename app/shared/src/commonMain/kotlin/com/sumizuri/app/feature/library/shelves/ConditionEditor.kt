@@ -16,8 +16,8 @@ import com.sumizuri.app.shared.resources.cond_match_any
 import com.sumizuri.app.shared.resources.cond_matches
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.setting.PartTabs
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The conditions that put titles on a shelf by themselves, one row for each, with a choice of whether a title must meet all of them or any one, a button for another condition, and how many titles meet them now. Rows with no value are kept while they are being filled in, and left out when the shelf is used.
 @Composable

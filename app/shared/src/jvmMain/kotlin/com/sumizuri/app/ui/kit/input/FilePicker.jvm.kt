@@ -8,12 +8,12 @@ import com.sumizuri.app.core.windows.WindowsFileDialog
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.file_kind_pictures
 import com.sumizuri.app.shared.resources.file_kind_subtitles
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.Path
 import okio.Path.Companion.toOkioPath
-import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image

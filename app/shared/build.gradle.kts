@@ -179,6 +179,8 @@ fun buildKey(name: String) = providers.environmentVariable(name).filter { it.isN
 val generateBuildInfo = tasks.register("generateBuildInfo") {
     val version = providers.gradleProperty("app.version")
     val updateRepo = providers.gradleProperty("app.updateRepo").orElse("")
+    val translationsUrl = providers.gradleProperty("app.translationsUrl").orElse("").map { it.trimEnd('/') }
+    val translateService = providers.gradleProperty("app.translateService").orElse("").map { it.trimEnd('/') }
     // Only letters and digits are taken, so nothing in the key can break the file it is written into.
     val aniListClientId = buildKey("ANILIST_CLIENT_ID").map { key -> key.filter { it.isLetterOrDigit() } }
     val malClientId = buildKey("MAL_CLIENT_ID").map { key -> key.filter { it.isLetterOrDigit() } }
@@ -191,6 +193,8 @@ val generateBuildInfo = tasks.register("generateBuildInfo") {
     val folder = layout.buildDirectory.dir("generated/buildInfo")
     inputs.property("version", version)
     inputs.property("updateRepo", updateRepo)
+    inputs.property("translationsUrl", translationsUrl)
+    inputs.property("translateService", translateService)
     inputs.property("aniListClientId", aniListClientId)
     inputs.property("malClientId", malClientId)
     inputs.property("mangaBakaClientId", mangaBakaClientId)
@@ -199,12 +203,12 @@ val generateBuildInfo = tasks.register("generateBuildInfo") {
         val file = folder.get().file("com/sumizuri/app/BuildInfo.kt").asFile
         file.parentFile.mkdirs()
         file.writeText(
-            "package com.sumizuri.app\n\n// Written by the build.\nobject BuildInfo {\n    const val Version = \"${version.get()}\"\n\n    // The GitHub or GitLab repo whose releases the updater checks, empty until one is set.\n    const val UpdateRepo = \"${updateRepo.get()}\"\n\n    // The id AniList gives the app for signing in, empty in a build made without one.\n    const val AniListClientId = \"${aniListClientId.get()}\"\n\n    // The id MyAnimeList gives the app for signing in, empty in a build made without one.\n    const val MalClientId = \"${malClientId.get()}\"\n\n    // The id MangaBaka gives the app for signing in, empty in a build made without one, which then signs in with a token instead.\n    const val MangaBakaClientId = \"${mangaBakaClientId.get()}\"\n}\n",
+            "package com.sumizuri.app\n\n// Written by the build.\nobject BuildInfo {\n    const val Version = \"${version.get()}\"\n\n    // The GitHub or GitLab repo whose releases the updater checks, empty until one is set.\n    const val UpdateRepo = \"${updateRepo.get()}\"\n\n    // Where languages are fetched from.\n    const val TranslationsUrl = \"${translationsUrl.get()}\"\n\n    // The service that takes translated lines, empty in a build that has none.\n    const val TranslateService = \"${translateService.get()}\"\n\n    // The id AniList gives the app for signing in, empty in a build made without one.\n    const val AniListClientId = \"${aniListClientId.get()}\"\n\n    // The id MyAnimeList gives the app for signing in, empty in a build made without one.\n    const val MalClientId = \"${malClientId.get()}\"\n\n    // The id MangaBaka gives the app for signing in, empty in a build made without one, which then signs in with a token instead.\n    const val MangaBakaClientId = \"${mangaBakaClientId.get()}\"\n}\n",
         )
     }
 }
 
-// The languages the app is translated into, found from the folders of its words, such as values-es or values-pt-rBR, each with its name in its own language. A translation added from Weblate then shows in the choice of language without a change to the code.
+// The languages the app is translated into, found from the folders of its words, such as values-es or values-pt-rBR, each with its name in its own language. A translation added there then shows in the choice of language without a change to the code.
 val generateLanguages = tasks.register("generateLanguages") {
     val words = layout.projectDirectory.dir("src/commonMain/composeResources")
     val folder = layout.buildDirectory.dir("generated/languages")

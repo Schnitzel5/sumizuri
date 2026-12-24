@@ -16,9 +16,9 @@ import com.sumizuri.app.ui.kit.chips.ChipRow
 import com.sumizuri.app.ui.kit.chips.FilterTabs
 import com.sumizuri.app.ui.kit.chips.KindChips
 import com.sumizuri.app.ui.kit.chips.hasKindChoice
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.Unfold
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // What stands above the feed and scrolls with it: the notes, which unfold as they come and go, the shelves as tabs when there are shelves, and the kinds as chips when the new chapters are of more than one kind, laid out as on the library.
 @Composable

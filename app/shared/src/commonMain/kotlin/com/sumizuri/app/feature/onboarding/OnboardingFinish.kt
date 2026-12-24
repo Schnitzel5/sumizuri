@@ -57,8 +57,8 @@ import com.sumizuri.app.ui.kit.art.DrawnCheck
 import com.sumizuri.app.ui.kit.art.rise
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // How often the library is looked through for new chapters, and whether a notice says so. The yes the system wants for notices is asked as the step is left.
 @Composable

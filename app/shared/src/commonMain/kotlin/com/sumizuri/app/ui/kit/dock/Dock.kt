@@ -45,7 +45,7 @@ import com.sumizuri.app.ui.kit.glass.GlassSurface
 import com.sumizuri.app.ui.kit.glass.LocalGlass
 import com.sumizuri.app.ui.kit.glass.controlShade
 import com.sumizuri.app.ui.kit.glass.glassPane
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The round corners of a dock and of a capsule over a page or a video, and how far they float from the edges of the screen.
 private val DockShape = RoundedCornerShape(28.dp)

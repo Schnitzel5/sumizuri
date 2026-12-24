@@ -13,7 +13,7 @@ import com.sumizuri.app.ui.kit.chips.KindChips
 import com.sumizuri.app.ui.kit.chips.SortChip
 import com.sumizuri.app.ui.kit.chips.ToggleChip
 import com.sumizuri.app.ui.kit.chips.hasKindChoice
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One row of chips under the shelves: the order, the kinds when the library has more than one, and the quick filters, each one tap away.
 @Composable

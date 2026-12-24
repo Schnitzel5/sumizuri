@@ -12,8 +12,8 @@ import androidx.compose.ui.unit.dp
 import com.sumizuri.app.data.model.FeedItem
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // A row of low cards under a heading, each with a small cover and the chapter it is about, the same cards the library shows what is being read with.
 @Composable

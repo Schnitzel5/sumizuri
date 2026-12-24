@@ -51,7 +51,7 @@ import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.text.languageName
 import com.sumizuri.app.ui.theme.FixedColors
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The languages a person can ask for first, and nothing for no choice.
 private val Languages = listOf("", "en", "ja", "es", "pt", "fr", "de", "it", "ru", "ar", "id", "vi", "th", "tr", "zh", "ko")

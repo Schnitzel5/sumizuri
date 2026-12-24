@@ -40,11 +40,11 @@ import com.sumizuri.app.shared.resources.copied
 import com.sumizuri.app.shared.resources.title_from_source
 import com.sumizuri.app.ui.kit.cover.sourceName
 import com.sumizuri.app.ui.kit.input.rememberCopyText
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.displayName
 import com.sumizuri.app.ui.text.unitCount
 import com.sumizuri.app.ui.theme.FixedColors
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // How long the note that the name was copied stays.

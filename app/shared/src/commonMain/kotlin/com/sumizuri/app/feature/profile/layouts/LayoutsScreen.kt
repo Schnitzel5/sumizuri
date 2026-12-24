@@ -58,10 +58,10 @@ import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.page.PageTopBar
 import com.sumizuri.app.ui.kit.page.pageScroll
 import com.sumizuri.app.ui.kit.setting.PartTabs
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The widest the page grows before it is centered, and the width of the list of layouts beside the preview.
 private val PageWidth = 1100.dp

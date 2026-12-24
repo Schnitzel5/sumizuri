@@ -64,7 +64,7 @@ import com.sumizuri.app.shared.resources.sync_two_step_code
 import com.sumizuri.app.shared.resources.sync_working
 import com.sumizuri.sync.core.Role
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.text.WorkingRow
 

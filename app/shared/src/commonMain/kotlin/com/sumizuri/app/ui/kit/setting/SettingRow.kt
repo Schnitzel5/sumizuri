@@ -32,10 +32,10 @@ import com.sumizuri.app.ui.kit.card.ListChevron
 import com.sumizuri.app.ui.kit.card.darkPage
 import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.theme.LocalCompactLists
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // One row inside a section: something at the start, the name with a line under it, and something at the end. It takes a tap when it is given what to do. Inside a page the name has the same weight as the switches and the pickers beside it, and the rows of the home that lead to pages have a stronger one.
 @Composable

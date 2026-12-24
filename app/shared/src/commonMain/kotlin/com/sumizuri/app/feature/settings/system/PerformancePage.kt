@@ -48,10 +48,10 @@ import com.sumizuri.app.shared.resources.perf_work
 import com.sumizuri.app.shared.resources.perf_work_value
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
 
 // How many of the latest performance warnings the page lists.

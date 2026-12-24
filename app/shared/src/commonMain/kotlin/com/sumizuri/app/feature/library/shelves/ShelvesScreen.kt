@@ -35,8 +35,8 @@ import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.scroll.DragReorderColumn
 import com.sumizuri.app.ui.kit.scroll.withShownOrder
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
-import org.jetbrains.compose.resources.stringResource
 
 // The page where shelves are made, put in order by dragging, changed by tapping them and deleted. It is built like the editor of the top of the library.
 @Composable

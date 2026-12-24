@@ -27,9 +27,9 @@ import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.cover.CoverPick
 import com.sumizuri.app.ui.kit.cover.badge.SourceWarningBadge
 import com.sumizuri.app.ui.kit.cover.badge.UnreadBadge
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.displayName
 import com.sumizuri.app.ui.text.unitCount
-import org.jetbrains.compose.resources.stringResource
 
 // A title as a row on a soft card like the chapter rows: a small cover, the name, and under it the author, the status and the count of chapters. The source comes first when its mark is on. The compact row is thin and has the name, with the source at the end. The marks the person turned on stand at the end of the row, since a small cover has no room for them.
 @Composable

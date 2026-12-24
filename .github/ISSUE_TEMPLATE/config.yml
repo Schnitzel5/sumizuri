@@ -16,5 +16,5 @@ contact_links:
     url: https://github.com/Sumizuri/website/issues/new/choose
     about: A guide or a page of the website is wrong or missing something.
   - name: Translation
-    url: https://weblate.notakari.com/projects/app/
-    about: Translations are done on Weblate, not in issues.
+    url: https://github.com/Sumizuri/translations#readme
+    about: Translations are done in the app and in their own repo, not in issues here.

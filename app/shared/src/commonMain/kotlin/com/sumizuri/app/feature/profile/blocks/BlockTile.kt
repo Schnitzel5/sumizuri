@@ -27,7 +27,7 @@ import com.sumizuri.app.feature.profile.ShownBlock
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.blocks_add
 import com.sumizuri.app.ui.kit.card.AppCard
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One block. A part of the profile as it was sits on the page as before, and any other view sits on a card with the title of its script.
 @Composable

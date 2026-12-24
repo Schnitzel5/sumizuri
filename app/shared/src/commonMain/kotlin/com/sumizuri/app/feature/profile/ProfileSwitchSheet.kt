@@ -45,7 +45,7 @@ import com.sumizuri.app.ui.kit.card.cardFill
 import com.sumizuri.app.ui.kit.glass.glassOn
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.page.AppSheet
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Everyone who uses this device, each as a card. A tap switches to one, and its pencil edits it. A search shows when there are many.
 @OptIn(ExperimentalMaterial3Api::class)

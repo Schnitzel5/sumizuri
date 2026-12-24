@@ -56,12 +56,12 @@ import com.sumizuri.app.shared.resources.settings_title
 import com.sumizuri.app.shared.resources.tv_profile_look
 import com.sumizuri.app.shared.resources.tv_profile_watching
 import com.sumizuri.app.shared.resources.tv_settings_account
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.tv.TvRow
 import com.sumizuri.app.ui.tv.hiddenUnder
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // The parts of the settings of a TV, in the order the list on the left has them.

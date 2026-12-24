@@ -56,8 +56,8 @@ import com.sumizuri.app.shared.resources.settings_player_hint
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The page for the player: how an episode starts and ends, what the keys, taps and the hold do, and the picture and the subtitles.
 @Composable

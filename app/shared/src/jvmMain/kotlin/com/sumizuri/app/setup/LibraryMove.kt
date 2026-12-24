@@ -43,11 +43,11 @@ import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkLinearProgressIndicator
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.window.appIcon
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
 import com.sumizuri.app.ui.theme.SumizuriTheme
 import com.sumizuri.app.ui.theme.ThemeMode
 import com.sumizuri.app.ui.theme.spec.ThemePresets
-import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import kotlin.system.exitProcess
 

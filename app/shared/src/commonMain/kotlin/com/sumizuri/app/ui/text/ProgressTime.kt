@@ -11,9 +11,9 @@ import com.sumizuri.app.shared.resources.progress_left_hours
 import com.sumizuri.app.shared.resources.progress_left_minutes
 import com.sumizuri.app.shared.resources.progress_left_soon
 import com.sumizuri.app.shared.resources.progress_time
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
 
 // How far into a job the clock waits before it guesses what is left: a few steps done and a few seconds gone, so one quick or slow first step does not throw the guess.

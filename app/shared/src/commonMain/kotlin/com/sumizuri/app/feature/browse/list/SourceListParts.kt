@@ -73,10 +73,10 @@ import com.sumizuri.app.ui.kit.cover.shownName
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.kit.page.EdgeRow
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.text.languageName
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // A shortcut in the row of pinned and lately used sources is this wide.
 private val JumpWidth = 76.dp

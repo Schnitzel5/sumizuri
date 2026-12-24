@@ -72,15 +72,20 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
-import com.sumizuri.app.ui.language.AppLanguage
+import com.sumizuri.app.ui.kit.setting.settingIconOf
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.PageMotion
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The page for how the app is laid out and moves: the language, the tabs and the top of the library, how dense lists are and how a title page looks, where the app opens and where sites open, and the motion. The settings a device cannot use are left out on it.
 @Composable
-fun LayoutRoute(onBack: () -> Unit, onOpenLibraryDisplay: () -> Unit, onOpenTabs: () -> Unit) {
+fun LayoutRoute(
+    onBack: () -> Unit,
+    onOpenLibraryDisplay: () -> Unit,
+    onOpenLanguages: () -> Unit,
+    onOpenTabs: () -> Unit,
+) {
     val container = LocalAppContainer.current
     val settings = viewModel { SettingsViewModel(container.settings) }
     val compact by settings.compactLists.collectAsStateWithLifecycle()
@@ -120,11 +125,15 @@ fun LayoutRoute(onBack: () -> Unit, onOpenLibraryDisplay: () -> Unit, onOpenTabs
     }) {
         // The languages need no heading over them, since their own names say it: the one of the app, and the one titles are named in.
         SettingsSection {
-            padded {
-                ChoiceSetting(Res.string.settings_language, AppLanguage.entries, language, {
-                    it.nativeName
-                        ?: stringResource(Res.string.settings_language_system)
-                }) { settings.onLanguage(it) }
+            row {
+                // The languages have a page of their own, where more can be downloaded.
+                SettingRow(
+                    stringResource(Res.string.settings_language),
+                    leading = { settingIconOf(Res.string.settings_language)?.let { SettingIcon(it) } },
+                    subtitle = language.nativeName ?: stringResource(Res.string.settings_language_system),
+                    trailing = { ListChevron() },
+                    onClick = onOpenLanguages,
+                )
             }
             padded {
                 ChoiceSetting(

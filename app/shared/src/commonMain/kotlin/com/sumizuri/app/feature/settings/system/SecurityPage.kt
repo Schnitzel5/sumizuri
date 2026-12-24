@@ -54,10 +54,10 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.security.rememberSystemUnlock
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The page of the lock and of privacy: the lock of the app and how soon it comes back, the PIN of the profile, the screen hidden from screenshots, and reading incognito. On a phone the lock is the one of the phone, and elsewhere a PIN of the app.
 @Composable

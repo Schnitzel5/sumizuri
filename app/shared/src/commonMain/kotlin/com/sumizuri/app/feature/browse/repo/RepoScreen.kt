@@ -46,12 +46,12 @@ import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.text.languageName
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.kit.page.HidingBarFrame
 import com.sumizuri.app.ui.kit.card.SectionHead
 import com.sumizuri.app.ui.kit.cover.SourceRing
 import com.sumizuri.app.ui.kit.cover.rememberPlaceGlow
-import org.jetbrains.compose.resources.pluralStringResource
+import com.sumizuri.app.ui.language.pluralStringResource
 import com.sumizuri.app.shared.resources.sources_count
 import com.sumizuri.app.ui.kit.chips.FilterTabs
 import com.sumizuri.app.ui.kit.page.ToolLine

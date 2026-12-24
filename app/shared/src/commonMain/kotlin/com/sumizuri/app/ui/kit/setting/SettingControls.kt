@@ -25,8 +25,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.ui.kit.chips.SoftChip
 import com.sumizuri.app.ui.kit.input.InkSlider
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // A number picked on a slider, with its name, its icon and the number now at the end of its line. The number follows the finger, and the value is given once the slider is let go, so it is saved once.
 @Composable

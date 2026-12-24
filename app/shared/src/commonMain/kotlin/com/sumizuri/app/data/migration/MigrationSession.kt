@@ -33,7 +33,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
-import org.jetbrains.compose.resources.getString
+import com.sumizuri.app.ui.language.getString
 import kotlin.concurrent.Volatile
 
 // The work of moving titles to other sources, kept for as long as the app runs so a search goes on while the person looks at something else. It holds the titles, the sources and the rules, searches the sources one after another for the titles that are still open, and moves the matches that were chosen.

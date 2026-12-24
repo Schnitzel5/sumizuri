@@ -24,7 +24,7 @@ import com.sumizuri.app.shared.resources.stats_last_month
 import com.sumizuri.app.shared.resources.stats_most_active_time
 import com.sumizuri.app.ui.kit.text.Figure
 import com.sumizuri.app.ui.kit.text.FigureSize
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The numbers that matter, set large in a row with thin rules between them and no boxes. Five across where there is room, and on a phone three and then two.
 @Composable

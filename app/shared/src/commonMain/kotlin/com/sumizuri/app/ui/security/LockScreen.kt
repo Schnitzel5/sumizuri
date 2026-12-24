@@ -39,9 +39,9 @@ import com.sumizuri.app.shared.resources.lock_prompt
 import com.sumizuri.app.shared.resources.lock_title
 import com.sumizuri.app.shared.resources.lock_unlock
 import com.sumizuri.app.ui.kit.art.InkButton
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import org.jetbrains.compose.resources.stringResource
 
 // What guards the app over everything else: the screen hidden from screenshots when the person chose so, always or while reading incognito, the lock of the app, and after it the lock of the profile, which the caller draws.
 @Composable

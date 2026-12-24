@@ -37,9 +37,9 @@ import com.sumizuri.app.shared.resources.reader_previous
 import com.sumizuri.app.ui.kit.glass.controlShade
 import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.kit.page.PageGutter
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.floor
 
 // The widest the cards at the end of a chapter grow.

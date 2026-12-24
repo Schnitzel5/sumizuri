@@ -59,8 +59,8 @@ import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.glass.FloatSurface
 import com.sumizuri.app.ui.kit.scroll.panelScroll
 import com.sumizuri.app.ui.kit.text.MarkdownText
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // How long the app waits after it opens before it looks for a new version, so the first screen loads first.

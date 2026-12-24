@@ -33,7 +33,7 @@ import com.sumizuri.app.ui.kit.art.InkLinearProgressIndicator
 import com.sumizuri.app.ui.kit.page.PageTopBar
 import com.sumizuri.app.ui.kit.web.WebBrowserState
 import com.sumizuri.app.ui.kit.web.WebBrowserView
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A site inside the app: the bar with the name of the page and its address, the buttons to go back and forward in the site, to load it again and to open it in the person's own browser, a line while it loads, and the site under it. Going back moves back in the site first and leaves the page when there is nowhere to go.
 @Composable

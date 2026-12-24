@@ -31,7 +31,7 @@ import com.sumizuri.app.source.model.SourceCatalog
 import com.sumizuri.app.source.model.SourceInfo
 import com.sumizuri.app.source.model.SourcePreference
 import com.sumizuri.app.ui.kit.cover.SourceMark
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // What the code says about itself, with the names the code uses, and which parts it says it has.
 internal fun LazyListScope.infoPart(info: SourceInfo, back: (() -> Unit)?) {

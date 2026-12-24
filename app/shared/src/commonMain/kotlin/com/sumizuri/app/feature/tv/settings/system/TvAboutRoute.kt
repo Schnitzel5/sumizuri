@@ -58,13 +58,13 @@ import com.sumizuri.app.shared.resources.privacy_title
 import com.sumizuri.app.shared.resources.settings_about
 import com.sumizuri.app.shared.resources.settings_version
 import com.sumizuri.app.shared.resources.tv_about_saving
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
 import com.sumizuri.app.ui.tv.TvChoiceRow
 import com.sumizuri.app.ui.tv.TvLinkRow
 import com.sumizuri.app.ui.tv.TvRow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Where the project lives, written out, since a TV seldom has a browser to open them in.
 private val Places = listOf(

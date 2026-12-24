@@ -41,9 +41,9 @@ import com.sumizuri.app.shared.resources.season_progress
 import com.sumizuri.app.shared.resources.season_spot
 import com.sumizuri.app.ui.kit.art.InkLinearProgressIndicator
 import com.sumizuri.app.ui.kit.cover.CoverArt
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedUnit
 import com.sumizuri.app.ui.theme.LocalThemeSpec
-import org.jetbrains.compose.resources.stringResource
 
 // A season named only as the first one, such as Season 1 or 1st Season.
 private val FirstSeason = Regex("(?i)^(season\\s*0*1|1st\\s+season|s0*1)$")

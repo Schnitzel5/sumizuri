@@ -33,10 +33,10 @@ import com.sumizuri.app.data.model.Title
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.titles_count
 import com.sumizuri.app.ui.kit.cover.CoverArt
+import com.sumizuri.app.ui.language.pluralStringResource
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.motion.feedbackScale
 import com.sumizuri.app.ui.theme.LocalThemeSpec
-import org.jetbrains.compose.resources.pluralStringResource
 
 // A list on the page of the lists, with the covers of its first titles that stand for it.
 data class ListFace(val list: ReadingList, val covers: List<Title>)

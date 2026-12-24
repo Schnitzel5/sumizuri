@@ -53,7 +53,7 @@ import com.sumizuri.app.ui.kit.page.ReadableWhen
 import com.sumizuri.app.ui.kit.page.fullSpan
 import com.sumizuri.app.ui.motion.entrance
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The history page as in the Flutter app, built like the updates page: a bar on top with a search and the display choices, the kinds as chips, and what was read under a heading for each day. A row is taken out of the history by its button or a swipe, with a way to take that back for a moment.
 @Composable

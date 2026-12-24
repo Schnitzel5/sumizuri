@@ -47,6 +47,7 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.PartTabs
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.SeenContrast
 import com.sumizuri.app.ui.theme.contrastOf
 import com.sumizuri.app.ui.theme.readableOn
@@ -55,7 +56,6 @@ import com.sumizuri.app.ui.theme.spec.AccentSource
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import com.sumizuri.app.ui.theme.spec.ThemeColors
 import com.sumizuri.app.ui.theme.spec.toLong
-import org.jetbrains.compose.resources.stringResource
 
 // The colors that are drawn on the page and must stand out from it.
 private val Accents = setOf("primary", "secondary", "tertiary", "error")

@@ -43,7 +43,7 @@ import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.dialog.CancelButton
 import com.sumizuri.app.ui.kit.input.CheckRow
 import com.sumizuri.app.ui.kit.scroll.panelScroll
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // Moves the sources of a repo to another, in three steps in one window: the repo to move to is picked, every source is matched in it and the matches are shown before anything changes, and then the move runs and says what it did.
 @Composable

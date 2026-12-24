@@ -23,7 +23,7 @@ import com.sumizuri.app.feature.title.TitleState
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.chapters_empty
 import com.sumizuri.app.ui.kit.card.SoftGap
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The room under each part of the title page. The rows of the chapters touch, as they make one card.
 internal val ItemGap = 6.dp

@@ -48,8 +48,8 @@ import com.sumizuri.app.ui.kit.page.fadeBounds
 import com.sumizuri.app.ui.kit.page.pageScroll
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalThemeSpec
-import org.jetbrains.compose.resources.stringResource
 
 // The width of the list when a page is open beside it.
 private val ListWidth = 380.dp

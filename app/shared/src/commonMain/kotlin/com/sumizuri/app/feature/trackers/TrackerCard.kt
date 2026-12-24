@@ -51,9 +51,9 @@ import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
 import com.sumizuri.app.ui.kit.art.InkTextButton
 import com.sumizuri.app.ui.kit.card.AppCard
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // Starts signing in to a tracker the way it signs in: the browser for most, and a form here for one that takes a password or a token.
 @Composable

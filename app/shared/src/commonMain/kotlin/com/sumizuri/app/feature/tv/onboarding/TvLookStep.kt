@@ -44,6 +44,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.onboarding_next
 import com.sumizuri.app.shared.resources.tv_look_text
 import com.sumizuri.app.shared.resources.tv_look_title
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.ThemeWipe
 import com.sumizuri.app.ui.theme.colorScheme
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
@@ -51,7 +52,6 @@ import com.sumizuri.app.ui.theme.spec.ThemePresets
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.tvCard
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // How many themes stand in one row.

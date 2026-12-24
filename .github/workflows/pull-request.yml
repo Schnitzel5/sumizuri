@@ -23,13 +23,12 @@ jobs:
       - name: Check the title
         env:
           TITLE: ${{ github.event.pull_request.title }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
           AUTHOR_KIND: ${{ github.event.pull_request.user.type }}
         run: |
           node -e '
-            const { TITLE: title, AUTHOR: author, AUTHOR_KIND: kind } = process.env;
-            // Translation and bot pull requests keep the titles their tools give them.
-            if (kind === "Bot" || /weblate/i.test(author) || /weblate/i.test(title)) {
+            const { TITLE: title, AUTHOR_KIND: kind } = process.env;
+            // Bot pull requests keep the titles their tools give them.
+            if (kind === "Bot") {
               console.log(`Left as it is: ${title}`);
               process.exit(0);
             }

@@ -53,8 +53,8 @@ import com.sumizuri.app.shared.resources.player_subtitles
 import com.sumizuri.app.shared.resources.player_subtitles_off
 import com.sumizuri.app.ui.kit.card.CardPlace
 import com.sumizuri.app.ui.kit.setting.PartTabs
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedName
-import org.jetbrains.compose.resources.stringResource
 
 // The panel of one choice, with its lines together in one card.
 @Composable

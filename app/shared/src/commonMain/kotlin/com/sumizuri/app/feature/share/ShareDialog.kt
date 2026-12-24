@@ -38,6 +38,7 @@ import com.sumizuri.app.ui.kit.dialog.AppDialog
 import com.sumizuri.app.ui.kit.input.canShareFiles
 import com.sumizuri.app.ui.kit.input.rememberFileSaver
 import com.sumizuri.app.ui.kit.input.rememberFileSharer
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
@@ -46,7 +47,6 @@ import kotlinx.serialization.json.JsonElement
 import okio.FileSystem
 import okio.Path
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The one way to share anything of the app: a .sumizuri file, sent to another app or saved, as big buttons side by side.
 @Composable

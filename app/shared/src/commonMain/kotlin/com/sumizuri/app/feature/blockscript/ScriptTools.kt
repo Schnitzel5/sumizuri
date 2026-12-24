@@ -35,8 +35,8 @@ import com.sumizuri.app.shared.resources.script_problem_at
 import com.sumizuri.app.shared.resources.script_redo
 import com.sumizuri.app.shared.resources.script_undo
 import com.sumizuri.app.shared.resources.script_valid
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.serialization.json.Json
-import org.jetbrains.compose.resources.stringResource
 
 // Typing within this long of the last keystroke is one step of the history, so undo takes back a word and not a letter.
 private const val BurstMs = 700L

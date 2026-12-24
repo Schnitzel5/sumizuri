@@ -40,6 +40,7 @@ import com.sumizuri.app.shared.resources.tv_text_empty
 import com.sumizuri.app.source.host.store.HomeNetworkKey
 import com.sumizuri.app.source.model.PreferenceType
 import com.sumizuri.app.source.model.SourcePreference
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.tv.TvButton
@@ -49,7 +50,6 @@ import com.sumizuri.app.ui.tv.TvOverlay
 import com.sumizuri.app.ui.tv.TvTextEntry
 import com.sumizuri.app.ui.tv.hiddenUnder
 import com.sumizuri.app.ui.tv.shownValue
-import org.jetbrains.compose.resources.stringResource
 
 // The settings of one source over its page on a TV, sliding in from the side, each saved as soon as it is changed. Back closes it, and so does Done.
 @Composable

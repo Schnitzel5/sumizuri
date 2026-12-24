@@ -40,9 +40,9 @@ import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.byteSizeText
 import kotlinx.coroutines.flow.first
-import org.jetbrains.compose.resources.stringResource
 
 // How many starts the test of safe mode closes after the one it closes at once, so the start after them opens safe mode.
 private const val CrashTestStarts = 3

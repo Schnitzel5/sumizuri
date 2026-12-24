@@ -50,12 +50,12 @@ import com.sumizuri.app.navigation.Destination
 import com.sumizuri.app.ui.kit.glass.GlassInk
 import com.sumizuri.app.ui.kit.glass.LocalGlass
 import com.sumizuri.app.ui.kit.glass.glass
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.feedbackScale
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.theme.LocalReduceMotion
 import com.sumizuri.app.ui.theme.LocalThemeSpec
-import org.jetbrains.compose.resources.stringResource
 
 // The floating bar. The chosen tab opens out to show its name, and the block of color under it moves like a drop of ink: the edge that leads runs ahead and the edge behind follows slowly, so it stretches and then gathers up again. A ring of ink spreads from it when a tab is chosen, and the whole bar rises into place when the app opens.
 @Composable

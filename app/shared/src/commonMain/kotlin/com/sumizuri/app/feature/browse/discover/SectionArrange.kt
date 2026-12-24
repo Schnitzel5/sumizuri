@@ -25,7 +25,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.browse_arrange_hint
 import com.sumizuri.app.ui.kit.page.PageList
 import com.sumizuri.app.ui.kit.scroll.keepsMouseDrag
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The space between the bars while they are arranged.
 private val BarGap = 8.dp

@@ -11,8 +11,8 @@ import com.sumizuri.app.data.text.numberText
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.chapter_number
 import com.sumizuri.app.shared.resources.episode_number
+import com.sumizuri.app.ui.language.getString
 import kotlinx.coroutines.flow.first
-import org.jetbrains.compose.resources.getString
 
 // A title the person was reading and the short line under it, such as its chapter.
 internal data class ReadingTitle(val title: Title, val line: String)

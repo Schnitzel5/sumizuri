@@ -40,7 +40,7 @@ import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.page.PageTopBar
 import com.sumizuri.app.ui.kit.page.ReadableColumn
 import com.sumizuri.app.ui.kit.scroll.RegisterScrollTarget
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // How wide the page may grow on a big window, so the lines have room beside the list of areas.
 private val WideLogWidth = 1180.dp

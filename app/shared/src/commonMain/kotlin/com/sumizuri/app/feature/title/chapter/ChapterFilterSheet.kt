@@ -69,9 +69,9 @@ import com.sumizuri.app.ui.kit.setting.PartTabs
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The parts of the sheet of chapter options.
 private enum class OptionsTab(val label: StringResource) {

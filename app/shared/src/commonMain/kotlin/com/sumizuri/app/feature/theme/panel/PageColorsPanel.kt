@@ -18,11 +18,11 @@ import com.sumizuri.app.shared.resources.editor_page_colors_vibrance
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.percentText
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import com.sumizuri.app.ui.theme.spec.CoverColorMode
 import com.sumizuri.app.ui.theme.spec.ThemePageColors
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // How the page of a title takes the colors of its cover: how much of it follows the cover, how strongly the page leans, how many colors of the cover it uses and how vivid they are.

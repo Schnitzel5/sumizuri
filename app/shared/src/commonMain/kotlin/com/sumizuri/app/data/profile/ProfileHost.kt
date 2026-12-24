@@ -3,6 +3,7 @@ package com.sumizuri.app.data.profile
 import com.sumizuri.app.core.log.AppLog
 import com.sumizuri.app.data.AppContainer
 import com.sumizuri.app.data.account.SyncAccountStore
+import com.sumizuri.app.data.language.Languages
 import com.sumizuri.app.data.nearby.NearbyHub
 import com.sumizuri.app.data.nearby.NearbyStore
 import com.sumizuri.app.data.net.Network
@@ -32,6 +33,7 @@ class ProfileHost(val registry: ProfileRegistry, private val open: (Path) -> App
     // The network setting is read first, so no network client is made before the router is in place.
     init {
         Network.load(registry.networkFile)
+        Languages.open(registry.languagesFolder)
     }
 
     // The sync account, one for the whole app, shared by the profile page and the sync page so both always agree. It comes before the first container, which is given it.

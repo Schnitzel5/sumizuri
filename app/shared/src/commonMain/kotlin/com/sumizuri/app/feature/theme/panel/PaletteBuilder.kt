@@ -48,9 +48,9 @@ import com.sumizuri.app.shared.resources.editor_seed_custom
 import com.sumizuri.app.shared.resources.editor_vibrance
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SliderSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.percentText
 import com.sumizuri.app.ui.theme.roleColor
-import org.jetbrains.compose.resources.stringResource
 
 // Builds both modes of the palette from one color, a harmony and a vibrance, folded away until it is wanted. Every choice shows at once and can be undone like any other change.
 @Composable

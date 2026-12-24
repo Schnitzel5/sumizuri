@@ -22,11 +22,11 @@ import com.sumizuri.app.shared.resources.sync_bring
 import com.sumizuri.app.shared.resources.sync_on_device
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.sync.CoverRow
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // What this device has of the titles of the server's copy: the ones it holds, by source and address, and the cover each one shows here, by source and name.
 internal class OnDevice(val keys: Set<String>, val covers: Map<String, String>) {

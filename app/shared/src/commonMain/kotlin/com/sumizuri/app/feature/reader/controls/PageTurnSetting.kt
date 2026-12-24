@@ -7,7 +7,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.reader_page_turn
 import com.sumizuri.app.shared.resources.reader_turn_off
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One choice for how a page turns, with Off for no motion at all. It stands for two settings, whether pages move and how they move, which were shown as two that seemed to say the same.
 @Composable

@@ -25,7 +25,7 @@ import com.sumizuri.app.core.log.AppLog
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.notice_channel_checking
 import com.sumizuri.app.shared.resources.notice_channel_new
-import org.jetbrains.compose.resources.getString
+import com.sumizuri.app.ui.language.getString
 import java.util.concurrent.TimeUnit
 
 // The name the planned check goes by, so planning it again replaces it.

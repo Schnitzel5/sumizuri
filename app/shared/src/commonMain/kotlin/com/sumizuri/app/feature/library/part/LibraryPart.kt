@@ -42,11 +42,11 @@ import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.motion.feedbackScale
 import com.sumizuri.app.ui.text.displayName
 import com.sumizuri.app.ui.text.numberedUnit
-import org.jetbrains.compose.resources.stringResource
 
 // One part of the top of the library, with its heading, a link to the whole page and a button that hides it.
 @Composable

@@ -36,8 +36,8 @@ import com.sumizuri.app.shared.resources.markdown_important
 import com.sumizuri.app.shared.resources.markdown_note
 import com.sumizuri.app.shared.resources.markdown_tip
 import com.sumizuri.app.shared.resources.markdown_warning
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // One block of a Markdown text.
 private sealed interface Block {

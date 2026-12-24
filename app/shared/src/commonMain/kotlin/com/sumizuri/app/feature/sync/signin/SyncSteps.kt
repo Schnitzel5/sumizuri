@@ -51,12 +51,12 @@ import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.card.softFill
 import com.sumizuri.app.ui.kit.chips.FilterTabs
 import com.sumizuri.app.ui.kit.step.StepTrack
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.sync.core.SignupMode
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The steps of getting sync going, in order: the server, the account on it, the recovery key of a new account, and the profile on the server to sync with.
 internal enum class SetupStep(val label: StringResource) {

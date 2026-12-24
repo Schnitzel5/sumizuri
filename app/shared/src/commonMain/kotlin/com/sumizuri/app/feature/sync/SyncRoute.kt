@@ -39,7 +39,7 @@ import com.sumizuri.app.shared.resources.sync_hint
 import com.sumizuri.app.shared.resources.sync_title
 import com.sumizuri.app.ui.kit.page.ReadableWidth
 import com.sumizuri.app.ui.kit.setting.SettingsSection
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The sync page: the address of a server, then setting it up or signing in, the recovery key once, and the account.
 @Composable

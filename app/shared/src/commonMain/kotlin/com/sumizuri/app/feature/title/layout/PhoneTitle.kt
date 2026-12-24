@@ -54,7 +54,7 @@ import com.sumizuri.app.ui.kit.page.keptNavigationBars
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
 import com.sumizuri.app.ui.motion.Rise
 import com.sumizuri.app.ui.text.displayName
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // How far down the screen the cover reaches, and how much of it shows before the page starts over it. The cover is the backdrop of the page, so a good part of it shows above the name and the buttons.
 private const val Reach = 0.68f

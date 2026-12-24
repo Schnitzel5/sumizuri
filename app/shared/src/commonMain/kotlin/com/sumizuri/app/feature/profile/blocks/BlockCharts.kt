@@ -40,7 +40,7 @@ import com.sumizuri.app.data.blocks.ChartStyle
 import com.sumizuri.app.data.blocks.Point
 import com.sumizuri.app.data.blocks.numberText
 import com.sumizuri.app.data.blocks.weekdayIndex
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.sqrt
 
 // The most points a chart draws, so a long series stays readable. top() keeps the biggest on purpose.

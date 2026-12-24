@@ -40,7 +40,7 @@ import com.sumizuri.app.shared.resources.editor_saves_copy
 import com.sumizuri.app.shared.resources.editor_undo
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.glass.FloatSurface
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The bar over the editor, in the colors of the app and not of the theme being made. A tap on the name opens the tab where it is changed, and a built in theme says Save keeps a copy.
 @Composable

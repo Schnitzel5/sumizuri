@@ -63,12 +63,12 @@ import com.sumizuri.app.ui.kit.cover.CoverArt
 import com.sumizuri.app.ui.kit.cover.ReadProgress
 import com.sumizuri.app.ui.kit.cover.badge.UnreadBadge
 import com.sumizuri.app.ui.kit.input.AppSwitch
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalThemeSpec
 import com.sumizuri.app.ui.theme.SumizuriTheme
 import com.sumizuri.app.ui.theme.ThemeMode
 import com.sumizuri.app.ui.theme.background.ambientBackground
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
-import org.jetbrains.compose.resources.stringResource
 
 // Titles made up for the preview of an empty library, with some read and some unread. A phone shows the first three and a desktop as many as its rows of covers hold.
 internal val Samples = listOf(

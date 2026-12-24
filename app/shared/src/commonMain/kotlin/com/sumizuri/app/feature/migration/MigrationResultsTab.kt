@@ -25,7 +25,7 @@ import com.sumizuri.app.ui.kit.chips.ChipRow
 import com.sumizuri.app.ui.kit.chips.FilterTabs
 import com.sumizuri.app.ui.kit.chips.SoftActionChip
 import com.sumizuri.app.ui.kit.page.PageList
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // What the work found, a state at a time. The tabs count the titles in each state, the buttons act on all the titles of a state, and each title has a card for what it needs.
 @OptIn(ExperimentalLayoutApi::class)

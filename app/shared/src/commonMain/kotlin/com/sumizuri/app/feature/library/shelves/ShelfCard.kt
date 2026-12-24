@@ -29,8 +29,8 @@ import com.sumizuri.app.shared.resources.shelves_left_out
 import com.sumizuri.app.shared.resources.shelves_smart
 import com.sumizuri.app.shared.resources.titles_count
 import com.sumizuri.app.ui.kit.card.AppCard
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One shelf as a card, in the way the parts of the library top are: a tile with an icon, the name with how many titles it holds and whether it is left out of updates, and a handle to drag it by. Tapping the card opens the dialog to change it.
 @Composable

@@ -50,12 +50,12 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.card.AppSectionLabel
 import com.sumizuri.app.ui.kit.input.AppTextField
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.readableOn
 import com.sumizuri.app.ui.theme.roleColor
 import com.sumizuri.app.ui.theme.spec.AppThemeSpec
 import com.sumizuri.app.ui.theme.spec.ThemePresets
 import com.sumizuri.app.ui.theme.withAccent
-import org.jetbrains.compose.resources.stringResource
 import kotlin.random.Random
 
 // The first tab, enough to make a theme of one's own in a few taps: its name and who made it, one accent for both modes, the colors of a built in theme to start from, the character of the corners and a black dark mode.

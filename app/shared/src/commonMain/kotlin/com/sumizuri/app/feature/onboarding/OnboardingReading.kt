@@ -64,8 +64,8 @@ import com.sumizuri.app.ui.kit.art.rise
 import com.sumizuri.app.ui.kit.card.softCard
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SliderSetting
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // How manga pages turn, shown turning in a little screen, and how large the text of novels is, shown on a line of a story as it is set.

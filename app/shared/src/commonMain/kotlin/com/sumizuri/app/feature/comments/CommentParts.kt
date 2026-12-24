@@ -40,10 +40,10 @@ import com.sumizuri.app.shared.resources.comments_spoiler
 import com.sumizuri.app.source.model.CommentSort
 import com.sumizuri.app.source.model.SourceComment
 import com.sumizuri.app.ui.kit.image.imageRequest
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.agoText
 import com.sumizuri.app.ui.text.compactCount
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // Who wrote a comment and when, how many liked it, and the words, which can be selected and copied. A spoiler stays hidden until it is tapped.
 @Composable

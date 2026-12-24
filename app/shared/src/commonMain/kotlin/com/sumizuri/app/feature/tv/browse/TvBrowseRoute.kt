@@ -77,6 +77,8 @@ import com.sumizuri.app.shared.resources.tv_sources
 import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.source.repo.sameRepo
 import com.sumizuri.app.ui.kit.cover.SourceMark
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.TvOverlay
@@ -86,8 +88,6 @@ import com.sumizuri.app.ui.tv.hiddenUnder
 import com.sumizuri.app.ui.tv.tvCard
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // Browse on a TV: the video sources as big tiles at the top, OK opening one, and under them the repos as wide cards, OK opening the sources a repo offers, with a card at the end to add a repo on a page made for typing with a remote.

@@ -49,7 +49,7 @@ import com.sumizuri.app.shared.resources.player_solve
 import com.sumizuri.app.shared.resources.player_try_other
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // What fills the screen when an episode cannot play: black with what went wrong in words and what can be done. It can pass a bot check, try another source, try again, or close. Trying another source can also be set to happen by itself from then on, so the person is not asked again.
 @Composable

@@ -6,7 +6,7 @@ import androidx.compose.ui.input.key.Key
 import com.sumizuri.app.data.model.controls.AppGestures
 import com.sumizuri.app.data.model.controls.KeyBinds
 import com.sumizuri.app.data.model.controls.ReaderControls
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One key that can be bound: the name it is saved by, the key itself and the words shown for it.
 private class BindKey(val name: String, val key: Key, val label: String)

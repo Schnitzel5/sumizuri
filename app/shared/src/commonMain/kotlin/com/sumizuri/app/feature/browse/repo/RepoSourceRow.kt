@@ -39,7 +39,7 @@ import com.sumizuri.app.ui.kit.cover.PlaceBlock
 import com.sumizuri.app.ui.kit.cover.PlaceGroup
 import com.sumizuri.app.ui.kit.cover.PlaceLine
 import com.sumizuri.app.ui.kit.cover.SourceRing
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One source of a repo as a soft tile like the installed ones: its icon, its name with the marks of a source that runs code or is for adults, its version and the site it reads, and the one thing to do with it: install, update, or install again, and remove once it is installed.
 @Composable

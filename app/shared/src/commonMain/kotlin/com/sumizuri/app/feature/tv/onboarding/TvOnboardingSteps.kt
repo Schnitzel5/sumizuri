@@ -89,6 +89,7 @@ import com.sumizuri.app.shared.resources.tv_watching_title
 import com.sumizuri.app.shared.resources.tv_welcome_text
 import com.sumizuri.app.shared.resources.tv_welcome_title
 import com.sumizuri.app.ui.kit.input.AppTextField
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.TvChoiceRow
@@ -97,7 +98,6 @@ import com.sumizuri.app.ui.tv.takeFocusSoon
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // The subtitle languages offered first, after Off and any language. One the person chose before is added when it is not here.

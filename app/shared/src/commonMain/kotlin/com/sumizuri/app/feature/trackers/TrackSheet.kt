@@ -72,9 +72,9 @@ import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.kit.sync.CoverRow
 import com.sumizuri.app.ui.kit.text.WorkingRow
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // A title of the library on one tracker: finding it there and linking it, or once linked, its status, progress and score, which sync both ways.
 @Composable

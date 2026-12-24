@@ -2,6 +2,7 @@ package com.sumizuri.app.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sumizuri.app.data.language.Languages
 import com.sumizuri.app.data.settings.SettingKey
 import com.sumizuri.app.data.settings.SettingsRepository
 import com.sumizuri.app.data.text.enumNamed
@@ -85,9 +86,9 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
             true,
         ).stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
-    val language: StateFlow<AppLanguage> = repository
-        .text(SettingKey.Language)
-        .map { saved -> AppLanguage.fromSaved(saved) }
+    val language: StateFlow<AppLanguage> = Languages
+        .followed(repository.text(SettingKey.Language))
+        .lookPart(8)
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppLanguage.System)
 
     val updateHours: StateFlow<Int> = repository
@@ -224,4 +225,4 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
 }
 
 // The bits of the dark mode, the black page and its glow, all read.
-private const val LookPartsAll = 7
+private const val LookPartsAll = 15

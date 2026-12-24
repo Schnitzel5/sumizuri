@@ -26,7 +26,7 @@ import com.sumizuri.app.data.model.Kind
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.all
 import com.sumizuri.app.ui.kit.scroll.mouseDragScroll
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // One row of chips under the top bar of a page, which scrolls sideways when the window is narrow. Every page puts its order, kinds and filters here. A long row can wrap onto more lines instead, on a window wide enough for that.
 @Composable

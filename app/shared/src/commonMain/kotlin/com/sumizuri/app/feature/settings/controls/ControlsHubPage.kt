@@ -8,7 +8,7 @@ import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.controls_hint
 import com.sumizuri.app.shared.resources.controls_title
 import com.sumizuri.app.ui.kit.setting.SettingsSection
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The one way into the pages of controls: the keys and the taps of the reader, and the shortcuts and the gestures of the whole app. The home of the settings has one row for all of them.
 @Composable

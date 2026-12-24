@@ -22,7 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.source_unreachable
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // A small mark for a cover whose source is not installed or is switched off. Hovering or pressing and holding it says so.
 @OptIn(ExperimentalMaterial3Api::class)

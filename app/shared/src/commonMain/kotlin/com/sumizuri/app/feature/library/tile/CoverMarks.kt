@@ -29,7 +29,7 @@ import com.sumizuri.app.data.model.library.CoverBadgeKind
 import com.sumizuri.app.data.model.library.CoverCorner
 import com.sumizuri.app.ui.kit.cover.badge.SourceWarningBadge
 import com.sumizuri.app.ui.kit.cover.badge.UnreadBadge
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The marks in the top corners of a cover, each where the person chose for it.
 @Composable

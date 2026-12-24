@@ -83,9 +83,9 @@ import com.sumizuri.app.ui.kit.dock.WideIslandWidth
 import com.sumizuri.app.ui.kit.dock.cascade
 import com.sumizuri.app.ui.kit.dock.isWideWindow
 import com.sumizuri.app.ui.kit.input.InkSlider
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.numberedName
 import com.sumizuri.app.ui.theme.LocalReduceMotion
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 // How solid the island is over the video, and the room each named action takes in the row of a wide island.

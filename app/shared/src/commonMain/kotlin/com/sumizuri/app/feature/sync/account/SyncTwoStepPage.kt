@@ -50,9 +50,9 @@ import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.input.rememberCopyText
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.text.NoteText
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.sync.core.TwoStepSecret
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
-import org.jetbrains.compose.resources.stringResource
 
 // Two-step sign in: a code from an authenticator app is asked after the password. The page sets it up with a QR code, or turns it off.
 @Composable

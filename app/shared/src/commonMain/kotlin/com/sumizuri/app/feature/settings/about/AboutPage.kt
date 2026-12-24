@@ -53,9 +53,9 @@ import com.sumizuri.app.ui.kit.card.ListChevron
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsSection
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // The page about the app: its name and version, a way to its new versions, the first steps shown again, a way to the libraries it is built with, and the legal and privacy pages.
 @Composable

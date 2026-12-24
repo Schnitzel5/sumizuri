@@ -16,8 +16,8 @@ import com.sumizuri.app.shared.resources.shelf_template_fresh
 import com.sumizuri.app.shared.resources.shelf_template_reading
 import com.sumizuri.app.shared.resources.shelf_template_untouched
 import com.sumizuri.app.ui.kit.chips.SoftActionChip
+import com.sumizuri.app.ui.language.stringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 // A smart shelf ready to use, which the person can change after.
 private class ShelfTemplate(val label: StringResource, val conditions: List<ShelfCondition>)

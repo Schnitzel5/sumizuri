@@ -60,9 +60,9 @@ import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.page.PageTopBar
 import com.sumizuri.app.ui.kit.page.ReadableColumn
 import com.sumizuri.app.ui.kit.page.pageScroll
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // The page that changes what a title says about itself, opened from its menu.
 @Composable

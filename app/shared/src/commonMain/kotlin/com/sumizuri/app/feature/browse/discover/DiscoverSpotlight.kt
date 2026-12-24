@@ -69,9 +69,9 @@ import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.kit.page.bleed
 import com.sumizuri.app.ui.kit.scroll.SideArrows
 import com.sumizuri.app.ui.kit.scroll.mouseDragPager
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalReduceMotion
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 
 // How tall a spotlight card is on a narrow and a wide window, the widest it grows, and how long it stays before the next one comes.

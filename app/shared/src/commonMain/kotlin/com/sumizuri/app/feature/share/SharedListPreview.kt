@@ -29,11 +29,11 @@ import com.sumizuri.app.shared.resources.import_list_more
 import com.sumizuri.app.shared.resources.list_shared_name
 import com.sumizuri.app.shared.resources.titles_count
 import com.sumizuri.app.ui.kit.cover.CoverArt
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // How many covers the preview shows before it says how many more there are, and how wide each is.
 private const val PreviewTitles = 12

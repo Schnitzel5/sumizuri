@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.jetbrains.compose.resources.getString
+import com.sumizuri.app.ui.language.getString
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.WhileSubscribed
 

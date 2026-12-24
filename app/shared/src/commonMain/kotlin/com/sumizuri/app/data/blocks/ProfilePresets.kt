@@ -30,8 +30,8 @@ import com.sumizuri.app.shared.resources.preset_standard
 import com.sumizuri.app.shared.resources.preset_standard_about
 import com.sumizuri.app.shared.resources.stats_longest_streak
 import com.sumizuri.app.shared.resources.stats_today
+import com.sumizuri.app.ui.language.getString
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.getString
 
 // A block of a preset: the size it takes, where a height of 0 fits its content, and how its script is made, in the language of the app at the time.
 class PresetPart(val w: Int, val h: Int, val script: suspend () -> String)

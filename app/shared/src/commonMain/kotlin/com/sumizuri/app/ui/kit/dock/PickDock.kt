@@ -37,10 +37,10 @@ import com.sumizuri.app.shared.resources.selection_all
 import com.sumizuri.app.shared.resources.selection_close
 import com.sumizuri.app.shared.resources.selection_count
 import com.sumizuri.app.shared.resources.selection_invert_short
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 // How wide the dock of picked items gets, and from what width it puts everything in one row with the names of the actions.
 private val PickDockMost = 1100.dp

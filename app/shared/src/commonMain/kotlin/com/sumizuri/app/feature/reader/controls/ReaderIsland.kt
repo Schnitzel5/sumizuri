@@ -60,8 +60,8 @@ import com.sumizuri.app.ui.kit.dock.LocalDockLabels
 import com.sumizuri.app.ui.kit.dock.WideIslandWidth
 import com.sumizuri.app.ui.kit.dock.cascade
 import com.sumizuri.app.ui.kit.dock.islandMorph
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.theme.LocalReduceMotion
-import org.jetbrains.compose.resources.stringResource
 
 // How round the resting pill is.
 private val PillCorner = 18.dp

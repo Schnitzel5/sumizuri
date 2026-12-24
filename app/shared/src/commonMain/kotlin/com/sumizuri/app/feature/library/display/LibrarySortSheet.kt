@@ -36,7 +36,7 @@ import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.PartTabs
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The places an order can be set for, from the widest to the narrowest: everywhere, the open kind, and the open tab, which is all the titles, the titles on no shelf or one shelf.
 private enum class Place { Default, Kind, Tab }

@@ -15,8 +15,8 @@ import com.sumizuri.app.shared.resources.tracker_ended_title
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.dialog.AppDialog
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 // Tells the person once when a tracker stopped taking their login, which stops its sync, and takes them to the trackers to sign in again.
 @Composable

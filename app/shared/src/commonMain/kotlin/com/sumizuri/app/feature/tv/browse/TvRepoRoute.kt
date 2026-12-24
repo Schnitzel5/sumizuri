@@ -51,11 +51,11 @@ import com.sumizuri.app.shared.resources.tv_update_all
 import com.sumizuri.app.shared.resources.tv_working
 import com.sumizuri.app.source.repo.RepoSource
 import com.sumizuri.app.ui.kit.cover.SourceMark
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.text.languageName
 import com.sumizuri.app.ui.tv.TvButton
 import com.sumizuri.app.ui.tv.TvRow
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // The sources of one repo on a TV, videos only. The languages are a list down the left with how many sources each has, and the switch for sources for adults under them, so a filter is a move up or down. The sources fill the right, and OK installs one, updates one that has a newer version, or asks before removing an installed one.

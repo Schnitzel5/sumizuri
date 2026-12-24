@@ -60,7 +60,7 @@ import com.sumizuri.app.shared.resources.reader_page_of
 import com.sumizuri.app.ui.kit.glass.FloatSurface
 import com.sumizuri.app.ui.kit.image.PageImages
 import com.sumizuri.app.ui.kit.image.buildImageRequest
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.stringResource
 import kotlin.math.roundToInt
 
 // The address and headers of a page picture, for its small preview beside the track.

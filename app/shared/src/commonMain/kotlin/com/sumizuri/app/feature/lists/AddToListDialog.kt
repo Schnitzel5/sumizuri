@@ -32,13 +32,13 @@ import com.sumizuri.app.shared.resources.lists_find_or_new
 import com.sumizuri.app.shared.resources.lists_new
 import com.sumizuri.app.ui.kit.input.AppSearchBar
 import com.sumizuri.app.ui.kit.page.AppSheet
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.stringResource
 
 // Puts titles, given by name and kind, on lists in a panel in the look of the reading mode panel. A list that holds every title is lit with a tick and one that holds some has a dash, and a tap puts them all on or takes them all off at once. The field at the top finds a list by its name, and makes one with that name when none has it. The titles are worked out away from the screen, so thousands of picked titles do not stall it.
 @Composable

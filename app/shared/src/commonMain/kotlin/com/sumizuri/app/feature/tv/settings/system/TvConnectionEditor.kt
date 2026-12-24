@@ -40,6 +40,7 @@ import com.sumizuri.app.shared.resources.tv_network_delete_sure
 import com.sumizuri.app.shared.resources.tv_network_not_ready
 import com.sumizuri.app.shared.resources.tv_text_empty
 import com.sumizuri.app.ui.kit.input.rememberFilePicker
+import com.sumizuri.app.ui.language.stringResource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.tv.TvButton
@@ -48,7 +49,6 @@ import com.sumizuri.app.ui.tv.TvOverlay
 import com.sumizuri.app.ui.tv.TvTextEntry
 import com.sumizuri.app.ui.tv.hiddenUnder
 import com.sumizuri.app.ui.tv.shownValue
-import org.jetbrains.compose.resources.stringResource
 
 // The key of the name of the connection among the keys of its fields.
 private const val NameKey = "\u0000name"

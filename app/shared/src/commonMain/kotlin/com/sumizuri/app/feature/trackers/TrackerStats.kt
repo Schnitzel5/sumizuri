@@ -29,8 +29,8 @@ import com.sumizuri.app.shared.resources.tracker_stats_chapters
 import com.sumizuri.app.shared.resources.tracker_stats_episodes
 import com.sumizuri.app.shared.resources.tracker_stats_title
 import com.sumizuri.app.ui.kit.card.AppCard
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import com.sumizuri.app.ui.language.pluralStringResource
+import com.sumizuri.app.ui.language.stringResource
 
 // The numbers of the linked titles of a tracker counted once for each change of the list.
 private class Stats(val statuses: List<Pair<TrackStatus, Int>>, val chapters: Int, val episodes: Int, val most: Int)

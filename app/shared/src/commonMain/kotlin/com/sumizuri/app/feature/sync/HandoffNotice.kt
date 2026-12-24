@@ -32,8 +32,8 @@ import com.sumizuri.app.shared.resources.handoff_continue
 import com.sumizuri.app.shared.resources.handoff_title
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.glass.FloatSurface
+import com.sumizuri.app.ui.language.stringResource
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 // How long the offer stays before it goes by itself.
