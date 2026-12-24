@@ -14,6 +14,7 @@ import com.sumizuri.app.core.DeviceFeatures
 import com.sumizuri.app.data.LocalAppContainer
 import com.sumizuri.app.data.model.TitleNames
 import com.sumizuri.app.data.settings.SettingKey
+import com.sumizuri.app.feature.browse.BrowseLook
 import com.sumizuri.app.feature.settings.SettingsPageFrame
 import com.sumizuri.app.feature.settings.SettingsViewModel
 import com.sumizuri.app.navigation.NavTabs
@@ -21,6 +22,9 @@ import com.sumizuri.app.navigation.bar.NavLabels
 import com.sumizuri.app.navigation.bar.NavStyle
 import com.sumizuri.app.navigation.navTabs
 import com.sumizuri.app.shared.resources.Res
+import com.sumizuri.app.shared.resources.browse_look
+import com.sumizuri.app.shared.resources.browse_look_hint
+import com.sumizuri.app.shared.resources.browse_title
 import com.sumizuri.app.shared.resources.layout_group_motion
 import com.sumizuri.app.shared.resources.layout_group_navigation
 import com.sumizuri.app.shared.resources.layout_group_start
@@ -86,6 +90,9 @@ fun LayoutRoute(onBack: () -> Unit, onOpenLibraryDisplay: () -> Unit, onOpenTabs
     val swipe by settings.navSwipe.collectAsStateWithLifecycle()
     val pageMotion by settings.pageMotion.collectAsStateWithLifecycle()
     val opening by remember(container) { container.settings.text(SettingKey.Opening) }.collectAsStateWithLifecycle(null)
+    val browse by remember(
+        container,
+    ) { container.settings.text(SettingKey.BrowseLook) }.collectAsStateWithLifecycle(null)
     val stagger by settings.stagger.collectAsStateWithLifecycle()
     val language by settings.language.collectAsStateWithLifecycle()
     val webInApp by remember(container) {
@@ -174,6 +181,16 @@ fun LayoutRoute(onBack: () -> Unit, onOpenLibraryDisplay: () -> Unit, onOpenTabs
                         settings::onNavSwipe,
                         Res.string.settings_nav_swipe_hint,
                     )
+                }
+            }
+        }
+        // What Browse opens on.
+        SettingsSection(Res.string.browse_title) {
+            padded {
+                ChoiceSetting(Res.string.browse_look, BrowseLook.entries, BrowseLook.of(browse), {
+                    stringResource(it.label)
+                }, hint = Res.string.browse_look_hint) { look ->
+                    scope.launch { container.settings.setText(SettingKey.BrowseLook, look.key) }
                 }
             }
         }

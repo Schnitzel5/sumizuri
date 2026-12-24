@@ -1,7 +1,6 @@
 package com.sumizuri.app.feature.browse.discover
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -12,18 +11,18 @@ import com.sumizuri.app.feature.browse.extensions.rememberFolderMover
 import com.sumizuri.app.feature.browse.manage.SourceCalls
 import com.sumizuri.app.feature.browse.manage.SourceCare
 import com.sumizuri.app.feature.browse.repo.RemoveSourceDialog
-import com.sumizuri.app.navigation.AppLinks
 import com.sumizuri.app.source.model.SourceEntry
 import com.sumizuri.app.source.repo.InstalledSource
 
 @Composable
-fun DiscoverRoute(
+internal fun DiscoverRoute(
     onOpenSource: (InstalledSource) -> Unit,
     onOpenEntry: (InstalledSource, SourceEntry) -> Unit,
     onSearch: (Kind?) -> Unit,
     onManage: () -> Unit,
     onEditSource: (InstalledSource) -> Unit,
     onOpenSaved: (Long) -> Unit,
+    onShowSources: () -> Unit,
 ) {
     val container = LocalAppContainer.current
     val viewModel = viewModel {
@@ -42,10 +41,9 @@ fun DiscoverRoute(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val removing by care.removing.collectAsStateWithLifecycle()
     val moveToFolder = rememberFolderMover(container.session)
-    // A link that asks to add a repo opens the repos page, which takes the link from there.
-    val linkedRepo by AppLinks.addRepo.collectAsStateWithLifecycle()
-    LaunchedEffect(linkedRepo) { if (linkedRepo != null) onManage() }
-    val calls = remember(viewModel, care, onOpenSource, onOpenEntry, onSearch, onManage, onEditSource, onOpenSaved) {
+    val calls = remember(
+        viewModel, care, onOpenSource, onOpenEntry, onSearch, onManage, onEditSource, onOpenSaved, onShowSources,
+    ) {
         DiscoverCalls(
             viewModel::onKind,
             viewModel::onSource,
@@ -69,6 +67,7 @@ fun DiscoverRoute(
             ),
             viewModel::onHide,
             viewModel::onShowHidden,
+            onShowSources,
         )
     }
     DiscoverScreen(state, calls)

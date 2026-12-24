@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Edit
@@ -60,6 +61,7 @@ import com.sumizuri.app.shared.resources.browse_edit_copy
 import com.sumizuri.app.shared.resources.browse_edit_done
 import com.sumizuri.app.shared.resources.browse_edit_reset
 import com.sumizuri.app.shared.resources.browse_edit_share
+import com.sumizuri.app.shared.resources.browse_look_to_sources
 import com.sumizuri.app.shared.resources.browse_manage
 import com.sumizuri.app.shared.resources.browse_refresh
 import com.sumizuri.app.shared.resources.browse_title
@@ -103,6 +105,8 @@ internal class DiscoverCalls(
     // Hides one suggestion, and shows every hidden one again.
     val onHide: (Pick) -> Unit = {},
     val onShowHidden: () -> Unit = {},
+    // Turns Browse into the list of the sources.
+    val onShowSources: () -> Unit = {},
 )
 
 // What changes the parts of the page.
@@ -336,6 +340,14 @@ private fun EditMenu(state: DiscoverState, page: DiscoverCalls, onShare: () -> U
     Box {
         IconButton({ open = true }) { Icon(Icons.Outlined.MoreVert, stringResource(Res.string.more)) }
         AppMenu(open, { open = false }) {
+            AppMenuItem(
+                text = { Text(stringResource(Res.string.browse_look_to_sources)) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Outlined.ViewList, null) },
+                onClick = {
+                    open = false
+                    page.onShowSources()
+                },
+            )
             AppMenuItem(
                 text = { Text(stringResource(Res.string.browse_edit_share)) },
                 leadingIcon = { Icon(Icons.Outlined.Share, null) },

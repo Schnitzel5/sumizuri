@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.DensitySmall
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.DownloadDone
 import androidx.compose.material.icons.outlined.DynamicFeed
+import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.FastForward
 import androidx.compose.material.icons.outlined.FiberNew
 import androidx.compose.material.icons.outlined.FilterAlt
@@ -60,6 +61,7 @@ import androidx.compose.material.icons.outlined.ViewModule
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.sumizuri.app.shared.resources.Res
+import com.sumizuri.app.shared.resources.browse_look
 import com.sumizuri.app.shared.resources.chapter_filter_bookmarked
 import com.sumizuri.app.shared.resources.chapter_filter_downloaded
 import com.sumizuri.app.shared.resources.chapter_filter_unread
@@ -140,6 +142,8 @@ fun settingIconOf(title: StringResource): ImageVector? = rowSettingIconOf(title)
     Res.string.settings_nav_labels -> Icons.Outlined.TextFields
 
     Res.string.settings_nav_swipe -> Icons.Outlined.Swipe
+
+    Res.string.browse_look -> Icons.Outlined.Explore
 
     Res.string.settings_reopen_place -> Icons.Outlined.History
 
