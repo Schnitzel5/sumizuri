@@ -17,11 +17,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.sumizuri.app.ui.kit.glass.GlassInk
+import com.sumizuri.app.ui.kit.glass.GlassSource
+import com.sumizuri.app.ui.kit.glass.LocalWindowGlass
+import com.sumizuri.app.ui.kit.glass.glass
+import com.sumizuri.app.ui.kit.glass.glassBehind
+import com.sumizuri.app.ui.kit.glass.panelSolid
 
 // The corners of a dialog, round like the docks and panels of the reader.
 val DialogShape = RoundedCornerShape(28.dp)
@@ -29,6 +36,28 @@ val DialogShape = RoundedCornerShape(28.dp)
 // The least and most width of a dialog, so it is never a thin strip nor stretched across a wide window.
 private val LeastWidth = 300.dp
 private val MostWidth = 560.dp
+
+// The body of a dialog or of a sheet in the middle of the window: solid with a thin edge, or glass over the window behind it. The menus in it lie over it and not over that window, so they are solid.
+@Composable
+internal fun PanelSurface(behind: GlassSource?, modifier: Modifier, content: @Composable () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val glass = if (behind == null) {
+        Modifier
+    } else {
+        Modifier.glass(behind, DialogShape, colors.surfaceContainerHigh, panelSolid(), grows = true)
+    }
+    Surface(
+        modifier.then(glass),
+        shape = DialogShape,
+        color = if (behind == null) colors.surfaceContainerHigh else Color.Transparent,
+        contentColor = colors.onSurface,
+        border = if (behind == null) BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)) else null,
+    ) {
+        CompositionLocalProvider(LocalWindowGlass provides null) {
+            if (behind == null) content() else GlassInk(content)
+        }
+    }
+}
 
 // Every dialog of the app in the way of the panels of the reader: a rounded panel with a thin edge, the title on top, what it says or asks under it, and its buttons at the end of the bottom row. It takes the same parts in the same order as the dialog of Material, so a dialog moves to it by its name alone. The shape the caller gives is not used, so every dialog has the same corners.
 @Composable
@@ -44,6 +73,7 @@ fun AppDialog(
     properties: DialogProperties = DialogProperties(),
 ) {
     val colors = MaterialTheme.colorScheme
+    val behind = glassBehind()
     Dialog(
         onDismissRequest,
         DialogProperties(
@@ -52,12 +82,7 @@ fun AppDialog(
             usePlatformDefaultWidth = false,
         ),
     ) {
-        Surface(
-            Modifier.padding(24.dp).widthIn(min = LeastWidth, max = MostWidth).then(modifier),
-            shape = DialogShape,
-            color = colors.surfaceContainerHigh,
-            border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-        ) {
+        PanelSurface(behind, Modifier.padding(24.dp).widthIn(min = LeastWidth, max = MostWidth).then(modifier)) {
             Column(Modifier.padding(top = 20.dp, bottom = 16.dp)) {
                 if (title != null || icon != null) {
                     Row(

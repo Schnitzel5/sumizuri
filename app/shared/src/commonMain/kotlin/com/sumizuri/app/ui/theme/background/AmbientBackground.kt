@@ -22,6 +22,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.sumizuri.app.data.text.nowMillis
+import com.sumizuri.app.ui.kit.glass.LocalGlassLook
 import com.sumizuri.app.ui.theme.LocalReduceMotion
 import com.sumizuri.app.ui.theme.LocalThemeSpec
 import com.sumizuri.app.ui.theme.spec.BackgroundPalette
@@ -97,12 +98,20 @@ fun Modifier.ambientBackground(slot: BackdropSlot? = null, onPage: Boolean = fal
         val covers = rememberBackdropCovers(look.count.coerceIn(6, 30))
         return background(page).drawBehind { drawCovers(clock.value, look, covers, strength) }.graphicsLayer()
     }
+    // With glass on, soft patches of the accents lie under it, so the glass has some color to let through.
+    val glass = LocalGlassLook.current
+    val under = if (glass.on && glass.glow > 0f) {
+        Modifier.glowBackground(page, remember(scheme, dark) { glowColors(scheme, dark) }, glass.glow)
+    } else {
+        Modifier.background(page)
+    }
     // The painter keeps what it made between frames, so it lives as long as the page.
     val painter = remember { BackdropPainter() }
     // What lies on the background is a layer of its own, so a step of the background draws only itself and not the page over it.
-    return background(
-        page,
-    ).drawBehind { with(painter) { draw(clock.value, look, colors, strength, dark) } }.graphicsLayer()
+    return then(under)
+        .drawBehind {
+            with(painter) { draw(clock.value, look, colors, strength, dark) }
+        }.graphicsLayer()
 }
 
 // How strong a background is drawn, from the glow of the theme and whether the page is dark.

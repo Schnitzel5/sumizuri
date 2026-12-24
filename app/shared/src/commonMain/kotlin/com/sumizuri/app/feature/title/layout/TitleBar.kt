@@ -2,6 +2,7 @@ package com.sumizuri.app.feature.title.layout
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -38,6 +39,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
@@ -47,10 +49,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.back
+import com.sumizuri.app.ui.kit.glass.LocalGlass
+import com.sumizuri.app.ui.kit.glass.glass
+import com.sumizuri.app.ui.kit.glass.panelSolid
 import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.motion.motionMs
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
 
 // How long the name takes to come into the bar, and how far below it starts.
 private const val NameMs = 220
@@ -97,10 +102,18 @@ internal fun TitleBar(
         derivedStateOf { if (soft) 1f else ((1f - latest()) * ShadeSteps).roundToInt() / ShadeSteps.toFloat() }
     }
     val shade = IconButtonDefaults.iconButtonColors(containerColor = page.copy(alpha = 0.55f * step))
+    val glass = LocalGlass.current.takeUnless { soft }
+    Box(modifier.fillMaxWidth()) {
+    // A strip of glass comes in behind the buttons as the page scrolls.
+    if (glass != null) {
+        Box(
+            Modifier.matchParentSize().graphicsLayer { alpha = latest() }.glass(glass, RectangleShape, page, panelSolid(), edge = false),
+        )
+    }
     Row(
-        modifier
+        Modifier
             .fillMaxWidth()
-            .then(if (soft) Modifier else Modifier.drawBehind { drawRect(page.copy(alpha = latest())) })
+            .then(if (soft || glass != null) Modifier else Modifier.drawBehind { drawRect(page.copy(alpha = latest())) })
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
             .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -129,6 +142,7 @@ internal fun TitleBar(
             overflow = TextOverflow.Ellipsis,
         )
         actions(shade)
+    }
     }
 }
 

@@ -34,8 +34,11 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
@@ -43,9 +46,15 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.sumizuri.app.ui.kit.glass.GlassSource
+import com.sumizuri.app.ui.kit.glass.glass
+import com.sumizuri.app.ui.kit.glass.glassSource
+import com.sumizuri.app.ui.kit.glass.panelSolid
+import com.sumizuri.app.ui.kit.glass.rememberGlassSource
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 import com.sumizuri.app.ui.theme.LocalReduceMotion
@@ -115,6 +124,7 @@ fun HidingBarFrame(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val bar = remember { HidingBarState() }
+    val glass = rememberGlassSource()
     SideEffect { bar.hold = hold }
     Settle(bar)
     // Where the status bar of a phone can go away, the page reaches up under it and the bar takes its room, so the bars of the system slide off with the bar and the list runs to the top edge.
@@ -123,8 +133,9 @@ fun HidingBarFrame(
     if (room > 0.dp) FollowStatusBar(bar)
     CompositionLocalProvider(LocalHidingBar provides bar, LocalStatusBarTaken provides (room > 0.dp)) {
         Box(modifier.fillMaxSize().upBy(lift)) {
-            content()
-            BarFade(bar)
+            // The page is what the bar sees through when it is glass.
+            Box(Modifier.fillMaxSize().glassSource(glass), content = content)
+            BarFade(bar, glass)
             Box(
                 Modifier
                     .fillMaxWidth()
@@ -252,12 +263,31 @@ fun FollowHidingBar(list: ScrollableState) {
 
 // The soft fade of the page color behind the bar while the page is under it. It is measured wider than the page and laid past both its sides to the edges of the window, so it has no edges of its own, and it moves with the bar. A page in a column of its own fades only over that column, up to its edges.
 @Composable
-private fun BarFade(bar: HidingBarState) {
+private fun BarFade(bar: HidingBarState, glass: GlassSource?) {
     val page = MaterialTheme.colorScheme.background
     val bounds = LocalFadeBounds.current
     // Where the fade itself sits in the window, to reach the edges of its column from there.
     var left by remember { mutableFloatStateOf(0f) }
     var right by remember { mutableFloatStateOf(0f) }
+    val window = LocalWindowInfo.current.containerSize.width
+    val clear by remember(bar) { derivedStateOf { !bar.covering || bar.height == 0 || bar.hidden >= bar.height } }
+    // Glass that is as clear as the rest under the words of the bar, and fades out softly below it.
+    val body = if (glass == null || clear) {
+        Modifier
+    } else {
+        Modifier
+            .graphicsLayer {
+                compositingStrategy = CompositingStrategy.Offscreen
+                alpha = 1f - bar.hidden / bar.height
+            }.drawWithContent {
+                drawContent()
+                val line = bar.height / size.height
+                drawRect(
+                    Brush.verticalGradient(0f to Color.Black, line to Color.Black, 1f to Color.Transparent),
+                    blendMode = BlendMode.DstIn,
+                )
+            }.glass(glass, RectangleShape, page, panelSolid(), edge = false)
+    }
     Box(
         Modifier
             .onGloballyPositioned {
@@ -265,15 +295,25 @@ private fun BarFade(bar: HidingBarState) {
                 right = left + it.size.width
             }.layout { measurable, constraints ->
                 val side = FadeSide.roundToPx()
-                val before = if (bounds?.known == true) (left - bounds.left).roundToInt().coerceAtLeast(0) else side
-                val after = if (bounds?.known == true) (bounds.right - right).roundToInt().coerceAtLeast(0) else side
+                // Glass ends at the edges of the window, since blurring what lies past them is wasted work.
+                val before = when {
+                    bounds?.known == true -> (left - bounds.left).roundToInt().coerceAtLeast(0)
+                    glass != null -> left.roundToInt().coerceAtLeast(0)
+                    else -> side
+                }
+                val after = when {
+                    bounds?.known == true -> (bounds.right - right).roundToInt().coerceAtLeast(0)
+                    glass != null -> (window - right).roundToInt().coerceAtLeast(0)
+                    else -> side
+                }
                 val tall = bar.height + FadeReach.roundToPx()
                 val placeable = measurable.measure(
                     Constraints.fixed(constraints.maxWidth + before + after, tall.coerceAtLeast(0)),
                 )
                 layout(constraints.maxWidth, 0) { placeable.place(-before, -bar.hidden.roundToInt()) }
-            }.drawBehind {
-                if (!bar.covering || bar.height == 0) return@drawBehind
+            }.then(body)
+            .drawBehind {
+                if (glass != null || !bar.covering || bar.height == 0) return@drawBehind
                 val line = bar.height / size.height
                 val strength = 1f - bar.hidden / bar.height
                 // Nearly solid all the way down the bar, so no words of the page show through its own, then soft below it.

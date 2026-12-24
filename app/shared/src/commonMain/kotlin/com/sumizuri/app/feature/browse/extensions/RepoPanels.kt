@@ -47,6 +47,8 @@ import com.sumizuri.app.source.repo.InstalledSource
 import com.sumizuri.app.ui.kit.card.softPress
 import com.sumizuri.app.ui.kit.cover.SourceRing
 import com.sumizuri.app.ui.kit.cover.shownName
+import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.motion.entrance
 import org.jetbrains.compose.resources.stringResource
 
@@ -62,7 +64,8 @@ internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnSco
     Column(
         modifier
             .fillMaxWidth()
-            .background(scheme.surfaceContainerLow.copy(alpha = 0.55f), shape)
+            .background(scheme.surfaceContainerLow.copy(alpha = if (glassOn) 0.3f else 0.55f), shape)
+            .glassPane(shape)
             .border(1.dp, scheme.outlineVariant.copy(alpha = 0.25f), shape)
             .padding(start = 16.dp, end = 8.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),

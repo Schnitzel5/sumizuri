@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
@@ -38,6 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sumizuri.app.ui.kit.card.Hairline
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.kit.glass.GlassInk
+import com.sumizuri.app.ui.kit.glass.LocalWindowGlass
+import com.sumizuri.app.ui.kit.glass.glass
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.motionMs
 
@@ -50,17 +54,27 @@ fun AppMenu(
     offset: DpOffset = DpOffset(0.dp, 4.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val colors = MaterialTheme.colorScheme
+    val shape = MaterialTheme.shapes.large
+    // A menu opened in a window of its own, such as a dialog, does not lie over the window of the app.
+    val behind = LocalWindowGlass.current?.takeIf { open && it.window == LocalWindowInfo.current }
+    val body = if (behind ==
+        null
+    ) {
+        Modifier
+    } else {
+        Modifier.glass(behind, shape, colors.surfaceContainerHigh, grows = true)
+    }
     DropdownMenu(
         open,
         onDismiss,
-        modifier.widthIn(min = 220.dp).padding(horizontal = 6.dp),
+        body.then(modifier).widthIn(min = 220.dp).padding(horizontal = 6.dp),
         offset = offset,
-        shape = MaterialTheme.shapes.large,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = shape,
+        containerColor = if (behind == null) colors.surfaceContainerHigh else Color.Transparent,
         tonalElevation = 0.dp,
         shadowElevation = 10.dp,
-        content = content,
-    )
+    ) { if (behind == null) content() else GlassInk { content() } }
 }
 
 // One row of a menu: an icon, the words and an optional note at the end. A row that takes something away is in the error color, and a row that is on shows a check.

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.FiberNew
 import androidx.compose.material.icons.outlined.FilterAlt
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FormatListNumbered
+import androidx.compose.material.icons.outlined.Gradient
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.HorizontalSplit
 import androidx.compose.material.icons.outlined.HourglassEmpty
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.NoPhotography
 import androidx.compose.material.icons.outlined.NotStarted
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Opacity
 import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material.icons.outlined.Password
 import androidx.compose.material.icons.outlined.PauseCircle
@@ -94,6 +96,11 @@ import com.sumizuri.app.shared.resources.scroll_page
 import com.sumizuri.app.shared.resources.scroll_tap
 import com.sumizuri.app.shared.resources.secure_screen
 import com.sumizuri.app.shared.resources.settings_compact_lists
+import com.sumizuri.app.shared.resources.settings_glass
+import com.sumizuri.app.shared.resources.settings_glass_blur
+import com.sumizuri.app.shared.resources.settings_glass_glow
+import com.sumizuri.app.shared.resources.settings_glass_level
+import com.sumizuri.app.shared.resources.settings_glass_solid
 import com.sumizuri.app.shared.resources.settings_language
 import com.sumizuri.app.shared.resources.settings_mode
 import com.sumizuri.app.shared.resources.settings_nav_labels
@@ -150,6 +157,14 @@ fun settingIconOf(title: StringResource): ImageVector? = rowSettingIconOf(title)
     Res.string.settings_mode -> Icons.Outlined.Contrast
 
     Res.string.settings_oled -> Icons.Outlined.DarkMode
+
+    Res.string.settings_glass, Res.string.settings_glass_blur -> Icons.Outlined.BlurOn
+
+    Res.string.settings_glass_level -> Icons.Outlined.Layers
+
+    Res.string.settings_glass_solid -> Icons.Outlined.Opacity
+
+    Res.string.settings_glass_glow -> Icons.Outlined.Gradient
 
     Res.string.settings_oled_glow -> Icons.Outlined.BlurOn
 

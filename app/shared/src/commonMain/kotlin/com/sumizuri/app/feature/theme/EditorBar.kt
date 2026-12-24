@@ -19,7 +19,6 @@ import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -40,17 +39,13 @@ import com.sumizuri.app.shared.resources.editor_save
 import com.sumizuri.app.shared.resources.editor_saves_copy
 import com.sumizuri.app.shared.resources.editor_undo
 import com.sumizuri.app.ui.kit.art.InkButton
+import com.sumizuri.app.ui.kit.glass.FloatSurface
 import org.jetbrains.compose.resources.stringResource
 
 // The bar over the editor, in the colors of the app and not of the theme being made. A tap on the name opens the tab where it is changed, and a built in theme says Save keeps a copy.
 @Composable
 internal fun EditorBar(state: ThemeEditorState, desktop: Boolean?, onClose: () -> Unit, onSave: () -> Unit) {
-    Surface(
-        Modifier.fillMaxWidth().padding(8.dp),
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shadowElevation = 4.dp,
-    ) {
+    FloatSurface(MaterialTheme.shapes.large, Modifier.fillMaxWidth().padding(8.dp), shadow = 4.dp) {
         Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClose) { Icon(Icons.Outlined.Close, stringResource(Res.string.editor_close)) }
             Column(Modifier.weight(1f).clickable { state.open(EditorSection.Basics) }) {

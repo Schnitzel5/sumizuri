@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -41,7 +40,7 @@ internal fun SideNavRail(
     val fill = softFill(strong = true)
     val ring = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
     val current = remember { FocusRequester() }
-    Surface(Modifier.fillMaxHeight().width(RailWidth).sideEdge(), color = Color.Transparent) {
+    Surface(Modifier.sideBody(RailWidth), color = Color.Transparent) {
         Column(
             Modifier
                 .fillMaxHeight()

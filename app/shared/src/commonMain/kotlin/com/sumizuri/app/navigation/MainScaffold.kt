@@ -1,6 +1,7 @@
 package com.sumizuri.app.navigation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -18,21 +19,32 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.sumizuri.app.ui.kit.page.keptNavigationBars
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import com.sumizuri.app.navigation.bar.BottomNavBar
 import com.sumizuri.app.navigation.bar.IslandMetrics
 import com.sumizuri.app.navigation.bar.IslandNavBar
 import com.sumizuri.app.navigation.bar.NavAvatar
 import com.sumizuri.app.navigation.bar.NavLabels
 import com.sumizuri.app.navigation.bar.NavStyle
+import com.sumizuri.app.ui.kit.glass.GlassSource
+import com.sumizuri.app.ui.kit.glass.LocalGlass
+import com.sumizuri.app.ui.kit.glass.glassSource
+import com.sumizuri.app.ui.kit.glass.glassUnder
+import com.sumizuri.app.ui.kit.glass.rememberGlassSource
 import com.sumizuri.app.ui.kit.page.LocalBottomClearance
 import com.sumizuri.app.ui.kit.page.LocalHideBottomBar
+import com.sumizuri.app.ui.kit.page.keptNavigationBars
 import com.sumizuri.app.ui.motion.Rise
+import com.sumizuri.app.ui.theme.background.LocalBackdropSlot
+import com.sumizuri.app.ui.theme.background.ambientBackground
 
 // The frame of the tabs: the bar the person chose, placed where its style puts it, around the page of the open tab. A floating bar lies over the page, which leaves room for it at its bottom through LocalBottomClearance.
 @Composable
@@ -53,6 +65,7 @@ fun MainScaffold(
     // A page can ask for the bar at the bottom to step aside while it shows a bar of its own there.
     var hidden by remember { mutableStateOf(false) }
     val hide: (Boolean) -> Unit = remember { { hidden = it } }
+    val glass = rememberGlassSource()
     CompositionLocalProvider(LocalHideBottomBar provides hide) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             // Adaptive keeps the tabs in a bar along the bottom of a phone, which never lies over the page, and in a rail down the side of a wide window. The floating bar is there for whoever picks it.
@@ -63,23 +76,41 @@ fun MainScaffold(
             when (shown) {
                 NavStyle.Island -> {
                     val bottom = keptNavigationBars().asPaddingValues().calculateBottomPadding()
-                    Box(Modifier.fillMaxSize()) {
-                        CompositionLocalProvider(LocalBottomClearance provides if (hidden) bottom else bottom + IslandMetrics.Reach) {
-                            Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).then(page)) { content() }
-                        }
-                        Rise(rose && !hidden, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom + IslandMetrics.Margin)) { IslandNavBar(tabs, selected, labels, avatar, badges, onSelect) }
+                    BarOver(glass, if (hidden) bottom else bottom + IslandMetrics.Reach, page, content) {
+                        Rise(
+                            rose && !hidden,
+                            Modifier.align(Alignment.BottomCenter).padding(
+                                bottom =
+                                bottom + IslandMetrics.Margin,
+                            ),
+                        ) { IslandNavBar(tabs, selected, labels, avatar, badges, onSelect) }
                     }
                 }
 
-                NavStyle.Bar, NavStyle.Auto -> Column(Modifier.fillMaxSize()) {
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                            .then(page),
-                    ) { content() }
-                    Rise(!hidden) { BottomNavBar(tabs, selected, labels, avatar, badges, onSelect) }
+                // A bar of glass lies over the page, so there is something to see through it.
+                NavStyle.Bar, NavStyle.Auto -> if (glass != null) {
+                    val bottom = keptNavigationBars().asPaddingValues().calculateBottomPadding()
+                    var tall by remember { mutableIntStateOf(0) }
+                    val room = with(LocalDensity.current) { tall.toDp() }
+                    BarOver(glass, if (hidden) bottom else maxOf(room, bottom), page, content) {
+                        Rise(!hidden, Modifier.align(Alignment.BottomCenter)) {
+                            Box(
+                                Modifier.onSizeChanged { tall = it.height },
+                            ) { BottomNavBar(tabs, selected, labels, avatar, badges, onSelect) }
+                        }
+                    }
+                } else {
+                    Column(Modifier.fillMaxSize()) {
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .windowInsetsPadding(
+                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                                ).then(page),
+                        ) { content() }
+                        Rise(!hidden) { BottomNavBar(tabs, selected, labels, avatar, badges, onSelect) }
+                    }
                 }
 
                 // The tabs down the side are drawn over everything by SideNav, so the page only keeps clear of them.
@@ -88,14 +119,46 @@ fun MainScaffold(
                     Modifier
                         .fillMaxSize()
                         .padding(start = LocalSideNavWidth.current)
-                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End))
-                        .windowInsetsPadding(WindowInsets.ime.only(WindowInsetsSides.Bottom)),
+                        .windowInsetsPadding(
+                            WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End),
+                        ).windowInsetsPadding(WindowInsets.ime.only(WindowInsetsSides.Bottom)),
                 ) {
-                    val bottom = keptNavigationBars().exclude(WindowInsets.ime).asPaddingValues().calculateBottomPadding()
+                    val bottom = keptNavigationBars()
+                        .exclude(
+                            WindowInsets.ime,
+                        ).asPaddingValues()
+                        .calculateBottomPadding()
                     CompositionLocalProvider(LocalBottomClearance provides bottom) { content() }
                 }
             }
         }
+    }
+}
+
+// The page with a bar laid over its foot, and the room of the bar told to the page. What glass sees through is the page with its own background, which moves in step with the one behind the tabs.
+@Composable
+private fun BarOver(
+    glass: GlassSource?,
+    clearance: Dp,
+    page: Modifier,
+    content: @Composable () -> Unit,
+    bar: @Composable BoxScope.() -> Unit,
+) {
+    val insets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+    Box(Modifier.fillMaxSize()) {
+        if (glass != null) {
+            Box(Modifier.matchParentSize().glassUnder(glass).ambientBackground(LocalBackdropSlot.current))
+        }
+        CompositionLocalProvider(LocalBottomClearance provides clearance) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .glassSource(glass)
+                    .windowInsetsPadding(insets)
+                    .then(page),
+            ) { content() }
+        }
+        CompositionLocalProvider(LocalGlass provides glass) { bar() }
     }
 }
 

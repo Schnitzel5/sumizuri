@@ -14,6 +14,8 @@ import androidx.compose.ui.unit.dp
 import com.sumizuri.app.navigation.LocalSideNavWidth
 import com.sumizuri.app.ui.kit.cover.LocalCoverPalette
 import com.sumizuri.app.ui.kit.cover.rememberCoverPalette
+import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.kit.glass.onGlass
 import com.sumizuri.app.ui.theme.background.HideBackdropBehind
 import com.sumizuri.app.ui.theme.background.ambientBackground
 import com.sumizuri.app.ui.theme.spec.BackgroundPalette
@@ -59,7 +61,11 @@ fun CoverTheme(coverUrl: String?, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalThemeSpec provides pageSpec, LocalCoverPalette provides palette) {
         // The page fades into the colors of its cover as one picture, so it is not built again for every step.
         ThemeFade(scheme, scheme, spread = false) { shown ->
-            MaterialTheme(colorScheme = shown, shapes = MaterialTheme.shapes, typography = MaterialTheme.typography) {
+            MaterialTheme(
+                colorScheme = if (glassOn) shown.onGlass() else shown,
+                shapes = MaterialTheme.shapes,
+                typography = MaterialTheme.typography,
+            ) {
                 Surface(
                     Modifier.fillMaxSize().then(
                         if (ownBackground) Modifier.ambientBackground(onPage = true) else Modifier,

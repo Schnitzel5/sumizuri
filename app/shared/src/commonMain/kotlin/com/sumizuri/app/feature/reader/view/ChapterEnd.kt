@@ -34,6 +34,8 @@ import com.sumizuri.app.shared.resources.reader_caught_up
 import com.sumizuri.app.shared.resources.reader_end_of
 import com.sumizuri.app.shared.resources.reader_next
 import com.sumizuri.app.shared.resources.reader_previous
+import com.sumizuri.app.ui.kit.glass.controlShade
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.kit.page.PageGutter
 import com.sumizuri.app.ui.text.numberedUnit
 import org.jetbrains.compose.resources.pluralStringResource
@@ -100,11 +102,12 @@ fun ChapterEnd(
 // The card that opens the next chapter: a small word that it is next, its name, and a warning when chapters are missing before it.
 @Composable
 internal fun NextCard(next: Chapter?, nextId: Long, missing: Int, kind: Kind, onOpenChapter: (Long) -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
     Surface(
         { onOpenChapter(nextId) },
-        Modifier.widthIn(max = EndWidth).fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        Modifier.widthIn(max = EndWidth).fillMaxWidth().glassPane(shape),
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = controlShade(1f)),
     ) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {

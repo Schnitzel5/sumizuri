@@ -38,6 +38,7 @@ import com.sumizuri.app.navigation.LocalTabShown
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.clear
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.kit.glass.glassPane
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
@@ -101,7 +102,7 @@ fun AppSearchBar(
     }
     Column(modifier.fillMaxWidth().onFocusChanged { inside = it.hasFocus }) {
         Surface(
-            Modifier.fillMaxWidth().height(44.dp),
+            Modifier.fillMaxWidth().height(44.dp).glassPane(MaterialTheme.shapes.small),
             shape = MaterialTheme.shapes.small,
             color = softFill(lit = focused),
         ) {

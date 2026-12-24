@@ -12,11 +12,11 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -69,6 +69,10 @@ import com.sumizuri.app.ui.kit.card.SoftGap
 import com.sumizuri.app.ui.kit.cover.CoverPick
 import com.sumizuri.app.ui.kit.cover.LocalCoverFlight
 import com.sumizuri.app.ui.kit.dialog.ConfirmDialog
+import com.sumizuri.app.ui.kit.glass.LocalGlass
+import com.sumizuri.app.ui.kit.glass.NoticeHost
+import com.sumizuri.app.ui.kit.glass.glassSource
+import com.sumizuri.app.ui.kit.glass.rememberGlassSource
 import com.sumizuri.app.ui.kit.image.PreloadCovers
 import com.sumizuri.app.ui.kit.input.SearchFocus
 import com.sumizuri.app.ui.kit.page.HidingBarFrame
@@ -215,8 +219,10 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
             ) {
                 PreloadCovers(gridState, state.titles)
                 val rows = !prefs.style.isGrid
+                // The covers are what the bar of actions sees through when it is glass.
+                val glass = rememberGlassSource()
                 PageGrid(
-                    Modifier.fillMaxSize(),
+                    Modifier.fillMaxSize().glassSource(glass),
                     maxCell = if (rows) RowWidth else prefs.cellWidth.dp,
                     state = gridState,
                     gap = if (rows) RowGap else prefs.gridGap.dp,
@@ -310,7 +316,7 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
                     // Room under the last row for the bar of actions.
                     if (state.selecting) fullSpan { Spacer(Modifier.height(200.dp)) }
                 }
-                SnackbarHost(
+                NoticeHost(
                     snackbar,
                     Modifier.align(Alignment.BottomCenter).padding(bottom = LocalBottomClearance.current),
                 )
@@ -319,7 +325,9 @@ internal fun LibraryScreen(state: LibraryState, calls: LibraryCalls) {
                     state.selecting,
                     Modifier.align(Alignment.BottomCenter).windowInsetsPadding(keptNavigationBars()),
                 ) {
-                    LibraryPickBottom(state.selected.size, state.titles.size, favorite, pick)
+                    CompositionLocalProvider(LocalGlass provides glass) {
+                        LibraryPickBottom(state.selected.size, state.titles.size, favorite, pick)
+                    }
                 }
                 // A cover dragged from the grid floats under the pointer over the shelves it can go on.
                 CoverDragLayer(drag, state.categories.filter { it.id >= 0 }, Modifier.fillMaxSize())

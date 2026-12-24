@@ -16,11 +16,14 @@ import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.kit.glass.glassLight
+import com.sumizuri.app.ui.kit.glass.glassOn
 
 // The keyboard of a secret field that names no other: one for a password, with no guesses that would learn what is typed.
 private val SecretKeys = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false)
@@ -139,9 +142,10 @@ private object NoDefault : KeyboardActionScope {
 // The colors of the field: a wash of the accent with no line, lighter while typed in, and a red line when it is wrong.
 @Composable
 private fun fieldColors(): TextFieldColors {
-    val rest = softFill()
+    val light = if (glassOn) glassLight().let { it.copy(alpha = it.alpha * 0.6f) } else Color.Transparent
+    val rest = light.compositeOver(softFill())
     return TextFieldDefaults.colors(
-        focusedContainerColor = softFill(lit = true),
+        focusedContainerColor = light.compositeOver(softFill(lit = true)),
         unfocusedContainerColor = rest,
         disabledContainerColor = rest.copy(alpha = rest.alpha / 2),
         errorContainerColor = rest,

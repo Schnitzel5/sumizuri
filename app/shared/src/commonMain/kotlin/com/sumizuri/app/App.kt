@@ -1,5 +1,8 @@
 package com.sumizuri.app
 
+import com.sumizuri.app.ui.kit.glass.rememberGlassSource
+import com.sumizuri.app.ui.kit.glass.glassSource
+import com.sumizuri.app.ui.kit.glass.LocalGlass
 import com.sumizuri.app.core.quietly
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.layout.onSizeChanged
@@ -127,6 +130,7 @@ import com.sumizuri.app.ui.security.closed
 import com.sumizuri.app.ui.theme.LocalCompactLists
 import com.sumizuri.app.ui.theme.LocalReduceMotion
 import com.sumizuri.app.ui.theme.SumizuriTheme
+import com.sumizuri.app.ui.kit.glass.GlassWindow
 import com.sumizuri.app.ui.theme.background.BackdropSlot
 import com.sumizuri.app.ui.theme.background.LocalBackdropCovers
 import com.sumizuri.app.ui.theme.background.LocalBackdropSlot
@@ -323,7 +327,7 @@ private fun AppContent(container: AppContainer, windowBar: (@Composable () -> Un
                     // Set while the first steps cover the whole window, so the app under them is not drawn.
                     val onboardingCovers = remember { mutableStateOf(false) }
                     CompositionLocalProvider(LocalBackdropSlot provides rootSlot) {
-                    Box(Modifier.fillMaxSize()) {
+                    GlassWindow {
                     Column(Modifier.fillMaxSize().ambientBackground(rootSlot).reportActivity().closesKeyboard().appShortcuts { shortcut -> locked != false || onShortcut(shortcut) }) {
                         windowBar?.let { bar -> Box(Modifier.onSizeChanged { opening.barHeight = it.height }) { bar() } }
                         if (locked == false) {
@@ -333,7 +337,8 @@ private fun AppContent(container: AppContainer, windowBar: (@Composable () -> Un
                                     BoxWithConstraints(Modifier.fillMaxSize().keyboardOverOnTv()) {
                                         val shownNav = shownNavStyle(navStyle, maxWidth)
                                         // The tabs are the page under the first one, so they give way to it and come back in the same motion.
-                                        CompositionLocalProvider(LocalSideNavWidth provides sideNavWidth(shownNav)) { Box(Modifier.fillMaxSize().drawWithContent { if (!onboardingCovers.value) drawContent() }) {
+                                        val behind = rememberGlassSource()
+                                        CompositionLocalProvider(LocalSideNavWidth provides sideNavWidth(shownNav)) { Box(Modifier.fillMaxSize().glassSource(behind).drawWithContent { if (!onboardingCovers.value) drawContent() }) {
                                             PageStack(place, navigation, backState, pageBack) {
                                                 MainScaffold(tabs, navStyle, navLabels, navSwipe, place.tab, navAvatar, badges, onSelect = onSelectTab) {
                                                     // The next tab moves in from the side it sits on, quicker than a page, in the style the person chose, and each tab is kept once made.
@@ -348,19 +353,17 @@ private fun AppContent(container: AppContainer, windowBar: (@Composable () -> Un
                                             SideNav(shownNav, place.top?.fullWindow != true, tabs, place.tab, navLabels, navAvatar, badges, onSelectTab)
                                         }
                                         CoverFlightLayer(flight)
-                                        // An offer to go on with a title that was read further on another device.
-                                        val handoff by remember(container) { container.librarySync.handoff }.collectAsStateWithLifecycle()
-                                        HandoffNotice(
-                                            handoff,
-                                            onContinue = { id ->
+                                        CompositionLocalProvider(LocalGlass provides behind) {
+                                            val atTop = Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).padding(12.dp)
+                                            // An offer to go on with a title that was read further on another device, which is glass over the pages like the notice under it.
+                                            val handoff by remember(container) { container.librarySync.handoff }.collectAsStateWithLifecycle()
+                                            HandoffNotice(handoff, { id ->
                                                 container.librarySync.handoff.value = null
                                                 scope.launch { navigation.push(continueChapterOf(container.library, id)?.let { Page.Reader(it) } ?: Page.Saved(id)) }
-                                            },
-                                            onDismiss = { container.librarySync.handoff.value = null },
-                                            Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).padding(12.dp),
-                                        )
-                                        // A new version of the app at the top for five seconds, and the notes of this one once after an update.
-                                        AppUpdateNotices({ navigation.push(Page.SettingsPage(SettingsTarget.AppUpdate)) }, Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).padding(12.dp))
+                                            }, { container.librarySync.handoff.value = null }, atTop)
+                                            // A new version of the app at the top for five seconds, and the notes of this one once after an update.
+                                            AppUpdateNotices({ navigation.push(Page.SettingsPage(SettingsTarget.AppUpdate)) }, atTop)
+                                        }
                                         // The first steps after installing, over everything until they are gone through or skipped, then fading away to the library.
                                         androidx.compose.animation.AnimatedVisibility(onboardingDone == false, enter = fadeIn(tween(300)), exit = fadeOut(tween(450)) + scaleOut(tween(450), targetScale = 1.03f)) {
                                             CoverWhileShown(onboardingCovers)

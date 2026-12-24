@@ -35,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.ui.kit.card.softFill
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.kit.menu.AppMenu
 import com.sumizuri.app.ui.kit.menu.AppMenuItem
 import com.sumizuri.app.ui.motion.AppMotion
@@ -90,6 +91,7 @@ fun SelectButton(text: String, open: Boolean, modifier: Modifier = Modifier, onC
             .heightIn(min = 38.dp)
             .clip(CircleShape)
             .background(fill)
+            .glassPane(CircleShape)
             .border(1.dp, edge, CircleShape)
             .clickable(press, ripple(), role = Role.DropdownList, onClick = onClick)
             .padding(start = 16.dp, end = 10.dp),

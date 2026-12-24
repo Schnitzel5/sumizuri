@@ -23,6 +23,14 @@ object SettingKey {
     const val WebInApp = "web.inApp"
     const val Oled = "app.oled"
     const val OledGlow = "app.oledGlow"
+
+    // Whether the app is drawn as glass, how far it blurs, and how solid it is as a percent.
+    const val Glass = "app.glass"
+    const val GlassBlur = "app.glassBlur"
+    const val GlassSolid = "app.glassSolid"
+
+    // How strong the colors behind the glass are, as a percent.
+    const val GlassGlow = "app.glassGlow"
     const val NavStyle = "layout.navStyle"
     const val NavLabels = "layout.navLabels"
     const val NavSwipe = "layout.navSwipe"

@@ -25,6 +25,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.sumizuri.app.ui.kit.art.InkCircularProgressIndicator
+import com.sumizuri.app.ui.kit.glass.controlShade
+import com.sumizuri.app.ui.kit.glass.glassOn
+import com.sumizuri.app.ui.kit.glass.glassPane
 import com.sumizuri.app.ui.kit.page.LocalHidingBar
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -80,6 +83,7 @@ fun PullRefresh(
                     box,
                     pulled.value,
                     Modifier.align(Alignment.TopCenter).graphicsLayer { translationY = bar?.shown ?: 0f },
+                    containerColor = PullToRefreshDefaults.indicatorContainerColor.copy(alpha = controlShade(1f)),
                 )
             },
             content = content,
@@ -97,13 +101,15 @@ fun PullRefresh(
         CompositionLocalProvider(LocalDragPull provides listener) { content() }
         if (showing) {
             Surface(
-                Modifier.align(Alignment.TopCenter).graphicsLayer {
-                    translationY =
-                        (bar?.shown ?: 0f) + (if (pulled.value) reach else pull.value) * 0.5f
-                },
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .graphicsLayer {
+                        translationY =
+                            (bar?.shown ?: 0f) + (if (pulled.value) reach else pull.value) * 0.5f
+                    }.glassPane(MaterialTheme.shapes.extraLarge),
                 shape = MaterialTheme.shapes.extraLarge,
-                color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                shadowElevation = 4.dp,
+                color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = controlShade(1f)),
+                shadowElevation = if (glassOn) 0.dp else 4.dp,
             ) {
                 Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
                     if (pulled.value) {
