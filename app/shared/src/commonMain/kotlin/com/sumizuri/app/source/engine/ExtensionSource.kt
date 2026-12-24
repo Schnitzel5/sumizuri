@@ -305,7 +305,9 @@ class ExtensionSource internal constructor(
                     val (next, results) = result.value
                     cursorLock.withLock {
                         val cursor = cursors.getOrPut(key) { Cursor() }
-                        if (truthy(next)) cursor.pages[page + 1] = next!! else cursor.end = page
+                        if (truthy(next)) cursor.pages[page + 1] = next!!
+                        // A list that ended once may go on when it is asked again, such as after an answer that came back empty.
+                        cursor.end = if (truthy(next)) null else page
                     }
                     SourceResult.Ok(results)
                 }

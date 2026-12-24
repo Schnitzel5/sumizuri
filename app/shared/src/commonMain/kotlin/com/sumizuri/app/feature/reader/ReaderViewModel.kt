@@ -126,7 +126,7 @@ class ReaderViewModel(
     fun onBookmark() {
         val now = mutableState.value
         val marked = now.chapters.firstOrNull { it.id == now.chapterId }?.bookmarked ?: return
-        viewModelScope.launch { library.setBookmarked(now.chapterId, !marked) }
+        viewModelScope.launch { library.marks.setBookmarked(now.chapterId, !marked) }
     }
 
     // Makes the picture of a page the cover of the title.

@@ -105,7 +105,7 @@ class NewsReceiver : BroadcastReceiver() {
                 val library = AndroidApp
                     .profiles()
                     .container.value.library
-                library.setReadMany(titleId, library.chapterIds(titleId), true)
+                library.marks.setReadMany(titleId, library.chapterIds(titleId), true)
                 NotificationManagerCompat.from(context).cancel(noticeIdOf(titleId))
                 AndroidApp.libraryChanged()
                 AppLog.info("updates", "the new chapters of a title were marked read from its notice")
