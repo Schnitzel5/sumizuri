@@ -37,7 +37,6 @@ import com.sumizuri.app.shared.resources.words_line
 import com.sumizuri.app.shared.resources.words_places
 import com.sumizuri.app.shared.resources.words_save
 import com.sumizuri.app.shared.resources.words_save_next
-import com.sumizuri.app.shared.resources.words_waiting_note
 import com.sumizuri.app.ui.kit.art.InkButton
 import com.sumizuri.app.ui.kit.art.InkOutlinedButton
 import com.sumizuri.app.ui.kit.art.InkTextButton
@@ -147,7 +146,6 @@ private fun Notes(line: TranslateLine) {
     if (line.clash) {
         line.now?.let { NoteText(stringResource(Res.string.words_clash_note, it.texts.joinToString(" / "))) }
     }
-    line.waiting?.let { NoteText(stringResource(Res.string.words_waiting_note, it.texts.joinToString(" / "))) }
 }
 
 // A field for one form of the line, with the values that are not in it yet as chips that add them.

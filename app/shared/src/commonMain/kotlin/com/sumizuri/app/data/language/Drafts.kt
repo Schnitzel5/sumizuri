@@ -1,7 +1,5 @@
 package com.sumizuri.app.data.language
 
-import com.sumizuri.app.data.json.int
-import com.sumizuri.app.data.json.long
 import com.sumizuri.app.data.json.text
 import com.sumizuri.app.data.json.textOrNull
 import kotlinx.coroutines.Dispatchers
@@ -24,11 +22,8 @@ data class DraftLine(val phrase: Phrase, val from: String, val before: Phrase?) 
 // What an update does with a line of the person that somebody else changed as well.
 enum class ClashChoice { Ask, KeepMine, UseNew }
 
-// The lines a person sent and where they wait to be looked at.
-data class SentLines(val number: Int, val url: String, val at: Long, val lines: Int)
-
 // The lines a person translated into a language that are not part of it yet.
-data class Draft(val code: String, val name: String, val words: Map<String, DraftLine>, val sent: SentLines? = null)
+data class Draft(val code: String, val name: String, val words: Map<String, DraftLine>)
 
 // Keeps the lines of the person in a file for each language, so nothing is lost when the app closes.
 object Drafts {
@@ -54,7 +49,7 @@ object Drafts {
         val next = change(before)
         // Lines that did not change may still clash now, after an update of the language.
         if (next == before && clashesOf(next) == (Languages.book.value.clashes[code] ?: 0)) return@withLock before
-        val empty = next.words.isEmpty() && next.sent == null
+        val empty = next.words.isEmpty()
         if (empty) {
             withContext(Dispatchers.Default) {
                 runCatching { Languages.draftFolder()?.let { files.delete(it / "$code.json", mustExist = false) } }
@@ -97,7 +92,7 @@ object Drafts {
                 ClashChoice.KeepMine -> left.mapValues { (key, line) -> line.copy(before = file.words[key]) }
                 ClashChoice.UseNew -> left.filterNot { (key, line) -> line.clashesWith(file.words[key]) }
             }
-            draft.copy(words = next, sent = draft.sent.takeIf { next.isNotEmpty() })
+            draft.copy(words = next)
         }
     }
 
@@ -108,11 +103,8 @@ object Drafts {
             val phrase = phraseOf(line["text"]) ?: return@mapNotNull null
             key to DraftLine(phrase, line.text("from"), phraseOf(line["before"]))
         }
-        val sent = (whole["sent"] as? JsonObject)?.let { sent ->
-            SentLines(sent.int("number") ?: 0, sent.text("url"), sent.long("at") ?: 0, sent.int("lines") ?: 0)
-        }
         val code = whole.text("language")
-        return Draft(code, whole.textOrNull("name") ?: code, lines.toMap(), sent)
+        return Draft(code, whole.textOrNull("name") ?: code, lines.toMap())
     }
 
     private fun format(draft: Draft): String = LanguageJson.encodeToString(
@@ -132,31 +124,20 @@ object Drafts {
                     },
                 ),
             )
-            draft.sent?.let { sent ->
-                put(
-                    "sent",
-                    buildJsonObject {
-                        put("number", sent.number)
-                        put("url", sent.url)
-                        put("at", sent.at)
-                        put("lines", sent.lines)
-                    },
-                )
-            }
         },
     )
 }
 
-// The lines of a person as a file in the shape the translations have, to hand over without the service.
-fun languageFileText(draft: Draft): String = LanguageJson.encodeToString(
-    JsonObject.serializer(),
-    buildJsonObject {
+// The lines of a person as a file in the shape the translations have, to hand over.
+fun languageFileText(draft: Draft, pretty: Boolean = true): String {
+    val whole = buildJsonObject {
         put("language", draft.code)
         put("name", draft.name)
         put("words", JsonObject(draft.words.toSortedPairs { phraseJson(it.phrase) }))
         put("from", JsonObject(draft.words.toSortedPairs { JsonPrimitive(it.from) }))
-    },
-)
+    }
+    return if (pretty) LanguageJson.encodeToString(JsonObject.serializer(), whole) else whole.toString()
+}
 
 private fun <T> Map<String, DraftLine>.toSortedPairs(value: (DraftLine) -> T): Map<String, T> =
     keys.sorted().associateWith { value(getValue(it)) }

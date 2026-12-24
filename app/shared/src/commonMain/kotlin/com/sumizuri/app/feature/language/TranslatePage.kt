@@ -42,7 +42,6 @@ import com.sumizuri.app.shared.resources.words_getting
 import com.sumizuri.app.shared.resources.words_into
 import com.sumizuri.app.shared.resources.words_mark_changed
 import com.sumizuri.app.shared.resources.words_mark_mine
-import com.sumizuri.app.shared.resources.words_mark_waiting
 import com.sumizuri.app.shared.resources.words_not_yet
 import com.sumizuri.app.shared.resources.words_nothing
 import com.sumizuri.app.shared.resources.words_offline
@@ -169,7 +168,7 @@ fun TranslateRoute(onBack: () -> Unit) {
         )
     }
     if (sending) {
-        SendSheet(state, book.by, model::send) {
+        SendSheet(state, model::send) {
             sending = false
             model.closeSend()
         }
@@ -304,7 +303,6 @@ private fun LineCard(line: TranslateLine, onOpen: () -> Unit) {
     val mark = when {
         line.own != null -> Res.string.words_mark_mine
         line.outdated -> Res.string.words_mark_changed
-        line.waiting != null -> Res.string.words_mark_waiting
         else -> null
     }
     Column(

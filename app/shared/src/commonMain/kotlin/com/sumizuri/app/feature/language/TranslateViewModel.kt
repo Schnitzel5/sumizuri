@@ -2,20 +2,18 @@ package com.sumizuri.app.feature.language
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sumizuri.app.core.log.AppLog
 import com.sumizuri.app.data.language.BuiltInWords
 import com.sumizuri.app.data.language.Draft
 import com.sumizuri.app.data.language.DraftLine
 import com.sumizuri.app.data.language.Drafts
+import com.sumizuri.app.data.language.HandIn
 import com.sumizuri.app.data.language.KnownLanguages
 import com.sumizuri.app.data.language.Languages
 import com.sumizuri.app.data.language.Phrase
-import com.sumizuri.app.data.language.SendRefused
 import com.sumizuri.app.data.language.TranslationSite
 import com.sumizuri.app.data.language.fingerprint
 import com.sumizuri.app.data.settings.SettingKey
 import com.sumizuri.app.data.settings.SettingsRepository
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,13 +25,12 @@ import kotlinx.coroutines.withContext
 // The name of the app stays the same in every language.
 internal val KeptLines = setOf("app_name")
 
-// One line on the page of the translator: the English, what the language has for it now, the words of the person, and the words of somebody else that wait for review.
+// One line on the page of the translator: the English, what the language has for it now, the words of the person.
 class TranslateLine(
     val key: String,
     val english: Phrase,
     val now: Phrase?,
     val own: DraftLine?,
-    val waiting: Phrase?,
     // The English changed after the line was translated.
     val outdated: Boolean,
 ) {
@@ -54,15 +51,14 @@ sealed interface SendState {
     data object Idle : SendState
     data object Busy : SendState
 
-    // The lines were sent, but for those somebody else changed since, which the person has to look at first.
-    data class Sent(val held: Int = 0) : SendState
+    // The page of GitHub to open, and how many lines were kept back because somebody else changed them too.
+    data class Ready(val handIn: HandIn, val held: Int) : SendState
 
     // Every line is one somebody else changed since.
     data class Held(val count: Int) : SendState
 
     // The newest words could not be fetched first.
     data object Stale : SendState
-    data class Failed(val reason: String?, val tooMany: Boolean) : SendState
 }
 
 data class TranslateState(
@@ -75,6 +71,12 @@ data class TranslateState(
     // The lines of the person that were just given up for newer ones, to bring them back.
     val replaced: Map<String, DraftLine> = emptyMap(),
 ) {
+    // The lines that can go out, without those the person has to decide on first.
+    val ready: Draft?
+        get() {
+            val held = lines.filter { it.clash }.map { it.key }.toSet()
+            return draft?.let { it.copy(words = it.words - held) }?.takeIf { it.words.isNotEmpty() }
+        }
     val clashes: Int get() = lines.count { it.clash }
     val own: Int get() = draft?.words?.size ?: 0
 }
@@ -82,7 +84,6 @@ data class TranslateState(
 class TranslateViewModel(start: String, private val settings: SettingsRepository) : ViewModel() {
     private val mutable = MutableStateFlow(TranslateState())
     val state: StateFlow<TranslateState> = mutable
-    private var waiting: Map<String, Phrase> = emptyMap()
     private var opening: Job? = null
 
     init {
@@ -94,7 +95,6 @@ class TranslateViewModel(start: String, private val settings: SettingsRepository
     // Opens a language: first what is on this device, then again with the newest words, so nobody translates what is done already.
     fun open(code: String) {
         opening?.cancel()
-        waiting = emptyMap()
         val book = Languages.book.value
         val name = book.offer(code)?.name ?: book.extra[code] ?: KnownLanguages[code] ?: code
         mutable.value = TranslateState(code, name)
@@ -113,16 +113,6 @@ class TranslateViewModel(start: String, private val settings: SettingsRepository
         val code = mutable.value.code
         mutable.update { it.copy(freshness = Freshness.Getting) }
         val fresh = Languages.look() && (!Languages.book.value.hasNewer(code) || Languages.fetch(code))
-        if (fresh) {
-            // Without the lines that wait the page still works, it only can not say who was first.
-            try {
-                waiting = TranslationSite.waiting(code)
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                AppLog.warn("languages", "the waiting lines could not be read, ${error.message}")
-            }
-        }
         show()
         mutable.update { it.copy(freshness = if (fresh) Freshness.Fresh else Freshness.Offline) }
         return fresh
@@ -142,7 +132,6 @@ class TranslateViewModel(start: String, private val settings: SettingsRepository
                     phrase,
                     now[key],
                     draft?.words?.get(key),
-                    waiting[key]?.takeIf { it != draft?.words?.get(key)?.phrase },
                     outdated = from != null && key in now && from != fingerprint(phrase),
                 )
             }
@@ -207,38 +196,26 @@ class TranslateViewModel(start: String, private val settings: SettingsRepository
 
     fun closeSend() = mutable.update { it.copy(send = SendState.Idle) }
 
-    // Sends the lines, but only on top of the newest words of the language.
-    fun send(by: String, note: String) {
+    // Gets the lines ready to hand in, but only on top of the newest words of the language.
+    fun send() {
         if (mutable.value.send == SendState.Busy) return
         mutable.update { it.copy(send = SendState.Busy) }
         viewModelScope.launch {
             opening?.join()
-            val result = if (refresh()) sendNow(by, note) else SendState.Stale
-            mutable.update { it.copy(send = result) }
-        }
-    }
+            val fresh = refresh()
+            mutable.update { state ->
+                val ready = state.ready
+                state.copy(
+                    send = when {
+                        !fresh -> SendState.Stale
 
-    private suspend fun sendNow(by: String, note: String): SendState {
-        // The newest words may hold every line already, and then there is nothing left to send.
-        val draft = mutable.value.draft?.takeIf { it.words.isNotEmpty() } ?: return SendState.Sent()
-        // Lines somebody else changed since are kept back, so nobody writes over the work of another without seeing it.
-        val held = mutable.value.lines
-            .filter { it.clash }
-            .map { it.key }
-            .toSet()
-        val ready = draft.copy(words = draft.words - held)
-        if (ready.words.isEmpty()) return SendState.Held(held.size)
-        return try {
-            val sent = TranslationSite.send(ready, Languages.sender(by), by, note)
-            show(Drafts.edit(draft.code, draft.name) { it.copy(sent = sent) })
-            SendState.Sent(held.size)
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (refused: SendRefused) {
-            SendState.Failed(refused.reason, refused.tooMany)
-        } catch (error: Exception) {
-            AppLog.warn("languages", "the lines could not be sent, ${error.message}")
-            SendState.Failed(null, tooMany = false)
+                        ready != null -> SendState.Ready(TranslationSite.handInAddress(ready), state.clashes)
+
+                        // The newest words may hold every line already, and then there is nothing left to send.
+                        else -> if (state.clashes > 0) SendState.Held(state.clashes) else SendState.Idle
+                    },
+                )
+            }
         }
     }
 }

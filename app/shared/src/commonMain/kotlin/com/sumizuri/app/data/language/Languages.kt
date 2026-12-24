@@ -8,7 +8,6 @@ import com.sumizuri.app.ui.language.TranslatedLanguages
 import com.sumizuri.app.ui.language.WordLayer
 import com.sumizuri.app.ui.language.Words
 import com.sumizuri.app.ui.language.applyAppLanguage
-import dev.whyoleg.cryptography.random.CryptographyRandom
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -70,9 +69,6 @@ data class LanguageBook(
     // How many of those lines somebody else changed as well, by language, and what an update does with them.
     val clashes: Map<String, Int> = emptyMap(),
     val onClash: ClashChoice = ClashChoice.Ask,
-    // A made up name of this device for the translation service, so sending again changes the same lines, and the name the person signs with.
-    val sender: String = "",
-    val by: String = "",
 ) {
     fun savedIn(code: String): SavedLanguage? = saved.firstOrNull { it.code == code }
 
@@ -226,17 +222,6 @@ object Languages {
     suspend fun setTryOut(on: Boolean) {
         change { it.copy(tryOut = on) }
         reload()
-    }
-
-    // The name of this device for the service, made the first time lines are sent.
-    suspend fun sender(by: String): String {
-        change {
-            it.copy(
-                sender = it.sender.ifEmpty { CryptographyRandom.nextBytes(16).toHexString() },
-                by = by.trim(),
-            )
-        }
-        return mutable.value.sender
     }
 
     // Reads the list of the languages again. False when it could not be reached.
