@@ -36,6 +36,10 @@ data class KeyBinds(
 
     fun without(place: KeyPlace, chord: KeyChord): KeyBinds = set(place, of(place).filter { it.chord != chord })
 
+    // The bindings with the usual ones that a version before this one left out.
+    fun completed(): KeyBinds =
+        copy(reader = reader.plusFree(ReaderExtras), everywhere = everywhere.plusFree(EverywhereExtras))
+
     fun reset(place: KeyPlace): KeyBinds = set(place, Defaults.of(place))
 
     private fun set(place: KeyPlace, list: List<KeyBind>): KeyBinds = when (place) {
@@ -49,8 +53,8 @@ data class KeyBinds(
 
         // The bindings the keys of the reader and the shortcuts of the app made before there were bindings, so nothing the person set is lost.
         fun from(reader: ReaderControls, app: AppGestures): KeyBinds = KeyBinds(
-            reader = single(reader.keys) { readerId(it) },
-            everywhere = single(app.shortcuts) { appId(it) },
+            reader = single(reader.keys) { readerId(it) }.plusFree(ReaderExtras),
+            everywhere = single(app.shortcuts) { appId(it) }.plusFree(EverywhereExtras),
         )
     }
 }
@@ -67,11 +71,20 @@ private fun <T> single(keys: Map<T, List<KeyChord>>, id: (T) -> String): List<Ke
 
 private fun read(chord: KeyChord, action: ReaderAction) = KeyBind(chord, listOf(KeyStep(readerId(action))))
 
-private val ReaderDefaults = single(ReaderControls.DefaultKeys) { readerId(it) } +
+// The usual bindings that came with the bindings themselves, so the keys of the reader and the shortcuts of the app from before do not hold them.
+private val ReaderExtras =
     listOf(read(KeyChord("Home"), ReaderAction.FirstPage), read(KeyChord("End"), ReaderAction.LastPage))
 
-private val EverywhereDefaults = single(AppGestures.DefaultShortcuts) { appId(it) } +
-    KeyBind(KeyChord("F11"), listOf(KeyStep(appId(AppShortcut.Fullscreen))))
+private val EverywhereExtras = listOf(KeyBind(KeyChord("F11"), listOf(KeyStep(appId(AppShortcut.Fullscreen)))))
+
+private val ReaderDefaults = single(ReaderControls.DefaultKeys) { readerId(it) } + ReaderExtras
+
+private val EverywhereDefaults = single(AppGestures.DefaultShortcuts) { appId(it) } + EverywhereExtras
+
+// The bindings with those added whose key does nothing yet and whose action has no key yet.
+private fun List<KeyBind>.plusFree(extras: List<KeyBind>): List<KeyBind> = this + extras.filter { extra ->
+    none { it.chord == extra.chord || it.steps == extra.steps }
+}
 
 private fun play(chord: KeyChord, action: PlayerAction, value: Float? = null) =
     KeyBind(chord, listOf(KeyStep(playerId(action), value)))
