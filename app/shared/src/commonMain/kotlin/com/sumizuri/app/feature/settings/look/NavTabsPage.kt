@@ -2,12 +2,14 @@ package com.sumizuri.app.feature.settings.look
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -58,13 +60,13 @@ import com.sumizuri.app.shared.resources.nav_tabs_split_hint
 import com.sumizuri.app.shared.resources.nav_tabs_start
 import com.sumizuri.app.shared.resources.nav_tabs_subtitle
 import com.sumizuri.app.shared.resources.nav_tabs_title
-import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.scroll.DragReorderColumn
 import com.sumizuri.app.ui.kit.setting.ChoiceSetting
 import com.sumizuri.app.ui.kit.setting.SettingRow
 import com.sumizuri.app.ui.kit.setting.SettingsHeading
 import com.sumizuri.app.ui.kit.setting.SettingsSection
 import com.sumizuri.app.ui.kit.setting.SwitchSetting
+import com.sumizuri.app.ui.kit.setting.settingPlate
 import com.sumizuri.app.ui.kit.text.NoteText
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -108,10 +110,17 @@ internal fun NavTabsRoute(onBack: () -> Unit) {
                     change(tabs.withSplit(it))
                 }, Res.string.nav_tabs_split_hint)
             }
+            padded {
+                ChoiceSetting(Res.string.nav_tabs_start, inBar, home, {
+                    tabs.names[it] ?: stringResource(it.label)
+                }) { change(tabs.copy(start = it)) }
+            }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             SettingsHeading(stringResource(Res.string.nav_tabs_in_bar))
-            NoteText(stringResource(Res.string.nav_tabs_bar_hint))
+            Box(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 4.dp)) {
+                NoteText(stringResource(Res.string.nav_tabs_bar_hint))
+            }
             DragReorderColumn(
                 inBar,
                 { it },
@@ -160,13 +169,6 @@ internal fun NavTabsRoute(onBack: () -> Unit) {
                         onClick = if (isFolded) null else add,
                     )
                 }
-            }
-        }
-        SettingsSection(null as String?) {
-            padded {
-                ChoiceSetting(Res.string.nav_tabs_start, inBar, home, {
-                    tabs.names[it] ?: stringResource(it.label)
-                }) { change(tabs.copy(start = it)) }
             }
         }
     }
@@ -236,9 +238,17 @@ private fun BarCard(
     onRemove: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    AppCard(modifier.fillMaxWidth().shadow(if (lifted) 6.dp else 0.dp, MaterialTheme.shapes.medium), onClick = onEdit) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .shadow(
+                if (lifted) 6.dp else 0.dp,
+                MaterialTheme.shapes.medium,
+            ).settingPlate()
+            .clickable(onClick = onEdit),
+    ) {
         Row(
-            Modifier.padding(start = 12.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
+            Modifier.heightIn(min = 64.dp).padding(start = 14.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {

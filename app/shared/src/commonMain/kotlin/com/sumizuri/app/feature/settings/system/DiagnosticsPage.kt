@@ -87,7 +87,7 @@ fun DiagnosticsRoute(onBack: () -> Unit, onOpenLogs: () -> Unit) {
                     onClick = onOpenLogs,
                 )
             }
-            row {
+            padded {
                 SwitchSetting(
                     stringResource(Res.string.diagnostics_safe_next),
                     checked = askSafe,

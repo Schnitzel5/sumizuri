@@ -116,15 +116,16 @@ private fun PlaceSection(kind: PlaceKind, setting: PlaceSetting, move: PlaceMove
     val places = rememberDevicePlaces(kind)
     val canChange = canChangePlace(kind) && (changer.canPick || places.isNotEmpty())
     val room = facts?.free?.let { stringResource(Res.string.storage_free, byteSizeText(it)) }
-    SettingsSection(placeTitle(kind)) {
+    SettingsSection {
         row {
             val name = namedPlace(kind, setting.now, places)
             // The path of a drive is worth a look, and the one inside a phone is not.
             val line = listOfNotNull(
-                facts?.path.takeIf { setting.now != null && name != null },
+                name,
+                facts?.path.takeIf { setting.now != null || name == null },
                 room,
             ).joinToString("\n")
-            PathRow(facts?.path.orEmpty(), placeIcon(kind), line, name)
+            PathRow(facts?.path.orEmpty(), placeIcon(kind), line, stringResource(placeTitle(kind)))
         }
         if (facts?.there == false) padded { NoteText(stringResource(placeMissing(kind)), error = true) }
         val shared = facts?.there != false && setting.now?.let(::isSharedPlace) == true

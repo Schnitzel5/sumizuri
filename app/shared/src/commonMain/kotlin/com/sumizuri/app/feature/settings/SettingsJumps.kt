@@ -77,7 +77,7 @@ internal fun JumpPills(names: List<String>, jumps: PageJumps) {
             names.lastOrNull { name -> (jumps.top(name) ?: Int.MAX_VALUE) <= now } ?: names.firstOrNull()
         }
     }
-    ChipRow(Modifier.padding(horizontal = PageGutter).padding(bottom = 8.dp)) {
+    ChipRow(Modifier.padding(horizontal = PageGutter).padding(top = 6.dp, bottom = 8.dp)) {
         for (name in names) {
             SoftChip(name == shown, {
                 // Going down hides the bar, so the part goes to the very top, and going up brings the bar back over its room.

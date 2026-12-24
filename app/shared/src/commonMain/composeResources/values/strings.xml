@@ -208,7 +208,7 @@
     <string name="reader_zoom_center">Center</string>
     <string name="reader_zoom_right">Right</string>
     <string name="reader_crop_borders">Crop borders</string>
-    <string name="reader_crop_borders_hint">Cuts the blank white or black margins off pages that are turned one at a time. Pages in a long scroll are left alone.</string>
+    <string name="reader_crop_borders_hint">Cuts blank margins off pages turned one at a time.</string>
     <string name="reader_grayscale">Gray pictures</string>
     <string name="reader_invert_colors">Invert colors</string>
     <string name="reader_open_browser">Open in browser</string>
@@ -346,7 +346,7 @@
     <string name="rescue_normal_start">Start normally</string>
     <string name="safe_running">Safe mode, until the next start</string>
     <string name="diagnostics_safe_next">Safe mode on next start</string>
-    <string name="diagnostics_safe_next_hint">The next start opens safe mode, where you can copy your library and start without what the app does on its own as it opens.</string>
+    <string name="diagnostics_safe_next_hint">Starts with only the basics, so you can still copy your library.</string>
     <string name="diagnostics_crash_test">Test safe mode</string>
     <string name="diagnostics_crash_test_hint">Closes the app now and on its next 3 starts, so the start after them opens safe mode. Only in builds for testing.</string>
 
@@ -620,7 +620,7 @@
     <string name="long_tap_menu_hint">Hold a finger on a page to save its image or copy its address.</string>
     <string name="volume_keys_title">Volume keys</string>
     <string name="volume_keys">Turn pages with the volume keys</string>
-    <string name="volume_keys_hint">Volume down goes forward and volume up goes back while the reader is open. The phone volume does not change.</string>
+    <string name="volume_keys_hint">Down goes forward and up goes back while the reader is open.</string>
     <string name="volume_keys_invert">Turn the keys around</string>
     <string name="volume_keys_invert_hint">Volume up goes forward and volume down goes back.</string>
     <string name="scroll_steps_title">Scrolling</string>
@@ -634,7 +634,7 @@
     <string name="tap_bands_side">Side bands</string>
     <string name="tap_bands_top">Top and bottom bands</string>
     <string name="tap_zones_enabled">Tap zones</string>
-    <string name="tap_zones_enabled_hint">Turn pages by tapping the screen. Off keeps your layout and makes any tap show or hide the controls.</string>
+    <string name="tap_zones_enabled_hint">Turn pages by tapping. Off, any tap shows or hides the controls.</string>
     <string name="gesture_swipe_right">Swipe right</string>
     <string name="gesture_swipe_left">Swipe left</string>
     <string name="gesture_long_press">Long press</string>
@@ -895,7 +895,7 @@
     <string name="browse_share_repos">Share my repos</string>
     <string name="backup_section">Restore</string>
     <string name="backup_restore_title">Restore a backup</string>
-    <string name="backup_restore_hint">Load the library, shelves, chapters and reading progress from a backup file. Titles whose source isn't installed can be migrated afterwards.</string>
+    <string name="backup_restore_hint">Load a backup file. Titles without a source can be migrated after.</string>
     <string name="backup_problem_not_backup">This is not a backup file the app can read.</string>
     <string name="backup_problem_version">This backup was made by a newer version of the app.</string>
     <string name="backup_problem_password">The password is wrong, or the file is damaged.</string>
@@ -937,7 +937,7 @@
     <string name="backup_done_matched">Linked %1$d titles to their source.</string>
     <string name="backup_create_section">Create</string>
     <string name="backup_create_title">Create a backup</string>
-    <string name="backup_create_hint">Save your library, shelves and reading progress to a file, to keep it safe or move it to another device.</string>
+    <string name="backup_create_hint">Save your library, shelves and reading progress to a file.</string>
     <string name="backup_auto_section">Automatic backups</string>
     <string name="backup_auto_hint">The app backs up your library by itself into a folder beside it, and keeps the newest ones.</string>
     <string name="backup_auto_every">Back up</string>
@@ -1112,7 +1112,7 @@
     <string name="chapter_list_grid">Grid layout</string>
     <string name="chapter_list_grid_hint">Show chapters as a grid instead of a list.</string>
     <string name="chapter_list_pictures">Pages in the grid</string>
-    <string name="chapter_list_pictures_hint">Each cell shows a page from inside its chapter, skipping the first two and the last. The pages are fetched as the cells come into view.</string>
+    <string name="chapter_list_pictures_hint">Each cell shows a page from inside its chapter.</string>
     <string name="chapter_list_duplicates">Hide duplicate chapters</string>
     <string name="chapter_list_duplicates_hint">Show a chapter once when a source lists it twice.</string>
     <string name="settings_missing_sources">Missing sources</string>
@@ -1293,7 +1293,7 @@
     <string name="editor_progress_floating">Float above the edge</string>
     <string name="editor_switch_icons">Check mark in switches</string>
     <string name="settings_glass">Glass</string>
-    <string name="settings_glass_hint">Draws the whole app like frosted glass: bars, menus, sheets, cards and reader controls. Can use a little more battery.</string>
+    <string name="settings_glass_hint">Bars, menus and cards look like frosted glass. Can use a little more battery.</string>
     <string name="settings_glass_plain">Needs Android 12L or newer.</string>
     <string name="settings_glass_level">Level</string>
     <string name="settings_glass_light">Light</string>
@@ -1389,11 +1389,11 @@
     <string name="storage_image_disk_limit">Disk cache limit</string>
     <string name="storage_image_memory_limit">Memory cache limit</string>
     <string name="storage_keep_covers">Library pictures offline</string>
-    <string name="storage_keep_covers_hint">Keeps the covers of your library on the device, and the cast, season and episode pictures of titles you opened. They show without a connection and stay when the image cache is emptied. Covers you have not seen yet are fetched on Wi-Fi.</string>
+    <string name="storage_keep_covers_hint">Library covers show without a connection. Missing ones load on Wi-Fi.</string>
     <string name="storage_anilist_season_covers">Season posters</string>
-    <string name="storage_anilist_season_covers_hint">Video seasons show their poster from AniList, or from TVmaze for shows AniList does not have, such as live action. Only the names of the show and its seasons are sent. Posters of titles in your library are kept on the device.</string>
+    <string name="storage_anilist_season_covers_hint">Season posters from AniList or TVmaze. Only the names of shows are sent.</string>
     <string name="storage_episode_pictures">Episode pictures</string>
-    <string name="storage_episode_pictures_hint">Video episodes show a picture from AniList, or from TVmaze, when one is found. Only the names of the show and its seasons are sent.</string>
+    <string name="storage_episode_pictures_hint">Episode pictures from AniList or TVmaze. Only the names of shows are sent.</string>
     <string name="storage_page_memory_limit">Memory limit</string>
     <string name="storage_page_keep">Keep pages for</string>
     <string name="storage_books_kept">Fetched books kept</string>
@@ -1444,7 +1444,7 @@
     <string name="place_manga">Local manga files</string>
     <string name="place_novels">Local novel files</string>
     <string name="place_library">Whole library</string>
-    <string name="place_library_hint">The database, profiles, settings and everything else the app keeps in its own folder. It moves the next time the app starts.</string>
+    <string name="place_library_hint">The database, profiles and settings. It moves at the next start.</string>
     <string name="place_other">Other files</string>
     <string name="place_change">Change</string>
     <string name="place_looking">Looking…</string>
@@ -1576,7 +1576,7 @@
     <string name="shortcut_help_title">Keyboard shortcuts</string>
     <string name="shortcut_unbound">Not set</string>
     <string name="settings_oled">Pure black (OLED)</string>
-    <string name="settings_oled_hint">Dark mode uses true black for the page, so OLED screens turn those pixels off. Cards stay a very dark gray.</string>
+    <string name="settings_oled_hint">True black pages, which save power on OLED screens.</string>
     <string name="settings_oled_glow">Keep background effects</string>
     <string name="settings_oled_glow_hint">Keeps the glow, grain and patterns of the theme on black. Off saves battery.</string>
     <string name="shelves_edit">Edit shelf</string>
@@ -1657,7 +1657,7 @@
     <string name="mig_group_searching">Searching</string>
     <string name="mig_group_chapters">Chapters</string>
     <string name="mig_rule_read_chapters">Compare chapter lists</string>
-    <string name="mig_rule_read_chapters_hint">Loads the chapter lists of the closest results to tell apart titles with the same name. Much slower: one extra request per result. When off, matching uses the title and author, and chapters load from the new source when you open the title.</string>
+    <string name="mig_rule_read_chapters_hint">Tells apart titles with the same name. Much slower, with one more request per result.</string>
     <string name="mig_group_pace">Pace</string>
     <string name="mig_group_moving">Migration</string>
     <string name="mig_rule_strictness">Title match strictness</string>
@@ -1678,7 +1678,7 @@
     <string name="mig_rule_auto_accept_hint">When off, every match goes to review.</string>
     <string name="mig_rule_looks_at">Results to compare per title</string>
     <string name="mig_rule_shorter">Try a shorter title</string>
-    <string name="mig_rule_shorter_hint">If the full title finds nothing, search the part before a colon or dash, then the first few words.</string>
+    <string name="mig_rule_shorter_hint">If the full title finds nothing, search with a part of it.</string>
     <string name="mig_rule_try_address">Try the current link first</string>
     <string name="mig_rule_try_address_hint">On a source for the same site, try the title's current link before searching.</string>
     <string name="mig_rule_compare_all">Compare every source</string>
@@ -1757,7 +1757,7 @@
     <string name="mig_progress_steps">%1$d of %2$d done</string>
     <string name="pick_migrate">Migrate</string>
     <string name="missing_detect">Find and link</string>
-    <string name="missing_detect_hint">Looks for the same source among your installed ones and in your repositories, then checks that each title really matches. A source is installed only when a title is found on it. Read marks, shelves and bookmarks are kept. To use a different source, migrate them.</string>
+    <string name="missing_detect_hint">Looks for the same source here and in your repositories, and checks each title. Read marks, shelves and bookmarks are kept.</string>
     <plurals name="missing_summary_title">
         <item quantity="one">%1$d title needs a source</item>
         <item quantity="other">%1$d titles need a source</item>
@@ -1839,9 +1839,9 @@
     <string name="player_set_hide">Hide controls after</string>
     <string name="player_hide_never">Never</string>
     <string name="player_set_swipe">Swipe gestures</string>
-    <string name="player_set_swipe_hint">Drag sideways to seek, drag on the right to change volume, hold to speed up. Off leaves taps only.</string>
+    <string name="player_set_swipe_hint">Drag to seek or change the volume, hold to speed up.</string>
     <string name="player_set_show_log">Show video log</string>
-    <string name="player_set_show_log_hint">A small strip at the top of the video that shows what the player is doing, with a copy button. Useful for finding out why something won't play.</string>
+    <string name="player_set_show_log_hint">Shows what the player is doing, to find out why a video won't play.</string>
     <string name="player_set_sub_size">Subtitle size</string>
     <string name="player_size_small">Small</string>
     <string name="player_size_medium">Medium</string>
@@ -1888,7 +1888,7 @@
     <string name="player_set_language">Subtitle language</string>
     <string name="player_set_language_none">None</string>
     <string name="perf_overlay">Performance overlay</string>
-    <string name="perf_overlay_hint">Shows frame rate, memory and CPU use in a box over the window. Drag it anywhere, and tap it to collapse it to just the frame rate. The app keeps redrawing while it's on, so leave it off normally.</string>
+    <string name="perf_overlay_hint">Frame rate, memory and CPU in a box you can drag. Leave it off normally.</string>
     <string name="perf_overlay_level">Detail</string>
     <string name="perf_level_basic">Basic</string>
     <string name="perf_level_advanced">Advanced (database and running tasks)</string>
@@ -1920,7 +1920,7 @@
     <string name="web_stop">Stop loading</string>
     <string name="web_open_outside">Open in browser</string>
     <string name="web_in_app">Open sites inside the app</string>
-    <string name="web_in_app_hint">Sites open in an in-app browser that shares logins with your sources. Turn off to use your default browser.</string>
+    <string name="web_in_app_hint">They share logins with your sources. Off, your own browser opens.</string>
     <string name="ext_edit_new_row">Create a source</string>
     <string name="ext_edit_new_row_hint">Start from a template that reads a server of your own</string>
     <string name="ext_edit_new_title">New source</string>
@@ -2004,7 +2004,7 @@
     <string name="chapter_sort_source">Source order</string>
     <string name="chapter_sort_number">Chapter number</string>
     <string name="chapter_sort_date">Upload date</string>
-    <string name="chapter_sort_hint">Source order follows the site, so it stays right when a site numbers its chapters in two ways, like Chapter 216 next to Chapter 130 S2.</string>
+    <string name="chapter_sort_hint">Source order follows the site, even when it numbers chapters in two ways.</string>
     <string name="comments_title">Comments</string>
     <string name="comments_chapter_title">Chapter comments</string>
     <string name="comments_empty">No comments yet.</string>
@@ -2032,7 +2032,7 @@
     <string name="download_title">Downloads</string>
     <string name="download_settings_hint">Chapters saved to read offline, and the queue</string>
     <string name="download_place">Where downloads are kept</string>
-    <string name="download_place_phone">Inside the app, separately for each profile. They don't show in Files or Photos, and other apps can't open them. Uninstalling the app deletes them.</string>
+    <string name="download_place_phone">Inside the app, separately for each profile. Hidden from Files and Photos, and deleted along with the app.</string>
     <string name="download_place_computer">In the app's folder on this computer, separately for each profile. Anyone who uses your computer account can open that folder.</string>
     <string name="download_chapter">Download chapter</string>
     <string name="download_cancel">Cancel download</string>
@@ -2201,7 +2201,7 @@
     <string name="experimental_show_hint">Adds a page to the settings with features still being tried out.</string>
     <string name="experimental_pages">Translate manga pages</string>
     <string name="experimental_pages_hint">Adds the translate button to chapters with pictures. The new words are drawn over the page.</string>
-    <string name="experimental_pages_note">The speech bubbles are found and read on this device, and only their words go to Google Translate. Sounds drawn into the art stay as they are. It reads Japanese, Korean, Chinese, Russian, Vietnamese and most languages in Latin letters, such as English, Spanish and French. A page takes a few seconds, and more on a slow phone.</string>
+    <string name="experimental_pages_note">Bubbles are read on this device, and only their words go to Google Translate. It reads Japanese, Korean, Chinese, Russian, Vietnamese and most languages in Latin letters. A page takes a few seconds, and more on a slow phone.</string>
     <string name="experimental_models">Reading models</string>
     <string name="experimental_models_missing">Needed before it works. A download of %1$d MB.</string>
     <string name="experimental_models_fetching">%1$d of %2$d MB</string>
@@ -2423,7 +2423,7 @@
     <string name="lock_pin_erase">Erase the last digit</string>
     <string name="profile_pin">Profile PIN</string>
     <string name="profile_pin_set_hint">Ask for a PIN before this profile opens</string>
-    <string name="profile_pin_covers">The PIN keeps other people who use this app out of this profile. Widgets then show nothing, and notifications leave out titles. It doesn't encrypt anything: someone with access to this device's files, a backup or your sync account can still get to the library, and any profile can delete this one. Files you add yourself under Local files show in every profile.</string>
+    <string name="profile_pin_covers">Keeps others who use this app out of this profile, and hides its titles in widgets and notifications. It doesn't encrypt anything: your files, backups and sync account still open the library, any profile can delete this one, and Local files show in every profile.</string>
     <string name="profile_pin_now_hint">Asks for the profile's PIN again</string>
     <string name="profile_pin_remove">Remove PIN</string>
     <string name="profile_pin_current">Current PIN</string>
@@ -2448,8 +2448,8 @@
     <string name="hide_age_rated">Hide 18+ titles</string>
     <string name="player_landscape_hold">Keep the screen sideways</string>
     <string name="player_landscape_free">Let the screen turn</string>
-    <string name="hide_age_rated_hint">Titles for adults are left out of the library, Browse, and the lists and searches of sources. A title counts by what its source says or by its genres. Shelves marked 18+ hide with their titles.</string>
-    <string name="search_history_hint">Recent searches show under the search field while it is empty. They stay on this device, and none are kept while reading incognito.</string>
+    <string name="hide_age_rated_hint">Leaves them out of the library, Browse and searches, by source or genre. Shelves marked 18+ hide too.</string>
+    <string name="search_history_hint">Shown under an empty search field. Kept on this device only, and never while incognito.</string>
     <string name="search_history_clear">Clear</string>
     <string name="incognito_mode_hint">Reading isn't saved to progress or history</string>
     <string name="update_skip_unread">Skip titles you're behind on</string>
@@ -2458,7 +2458,7 @@
     <string name="updates_upcoming_hint">The day each title is expected to get a new chapter, guessed from how often it came out before. A title that is already late is shown as today.</string>
     <string name="updates_upcoming_empty">Nothing to guess from yet. A title needs chapters from at least three different days, and one that has been quiet for six months is left out.</string>
     <string name="update_smart">Smart update</string>
-    <string name="update_smart_hint">Skips titles whose next chapter is not due yet, judging by how often their past chapters came out. Titles with too few dated chapters are always checked, and a title with nothing new for six months is checked once a week. Checking chosen titles by hand ignores this.</string>
+    <string name="update_smart_hint">Skips titles whose next chapter is not due yet, going by when past ones came out.</string>
     <string name="reading_group_chapters">Next and previous chapter</string>
     <string name="reader_skip_read">Skip read chapters</string>
     <string name="reader_skip_read_hint">Going to the next or previous chapter passes over the ones already read</string>
@@ -2518,7 +2518,7 @@
     <string name="appupdate_prerelease">Include test versions</string>
     <string name="appupdate_prerelease_hint">Versions like 1.2.0-beta. They may have bugs.</string>
     <string name="appupdate_source">Update source</string>
-    <string name="appupdate_source_hint">A GitHub or GitLab repo, like owner/repo or the full address. Leave it empty to use the one built in.</string>
+    <string name="appupdate_source_hint">Like owner/repo or a full address. Empty uses the one built in.</string>
     <string name="appupdate_source_built_in">%1$s (built in)</string>
     <string name="appupdate_source_none">Not set</string>
     <string name="appupdate_source_invalid">This is not a GitHub or GitLab repo address.</string>
@@ -2688,7 +2688,7 @@
     <string name="settings_reopen_place">Reopen where I left off</string>
     <string name="settings_reopen_place_hint">Opens on the page you were on last time, not on the library</string>
     <string name="settings_title_split">Cover beside the title page</string>
-    <string name="settings_title_split_hint">On a wide window, the cover stands at full height on the left and the rest scrolls beside it. Off, the cover is a banner across the top.</string>
+    <string name="settings_title_split_hint">On a wide window the cover stands on the left. Off, it is a banner on top.</string>
     <string name="settings_title_beside">Phone title page</string>
     <string name="settings_title_beside_hint">How the top of a title page looks on a phone.</string>
     <string name="settings_title_beside_full">Cover fills the top</string>
@@ -3019,7 +3019,7 @@
     <string name="tracker_rule_status_follows">Status follows reading</string>
     <string name="tracker_rule_status_follows_hint">Starting a title marks it as reading, and reaching the last chapter marks it completed.</string>
     <string name="tracker_rule_reread">Mark rereads</string>
-    <string name="tracker_rule_reread_hint">Reading a completed title again marks it as rereading, and progress starts over from what you read.</string>
+    <string name="tracker_rule_reread_hint">Reading a completed title again starts its progress over.</string>
     <string name="tracker_rules_adding">Adding titles</string>
     <string name="tracker_rules_removing">Removing</string>
     <string name="tracker_rule_on_link">Linking a title already on your list</string>
@@ -3264,7 +3264,7 @@
     <string name="sync_what_sources">Sources</string>
     <string name="sync_what_sources_hint">Installed sources, repos and their settings</string>
     <string name="sync_what_settings">Reading settings</string>
-    <string name="sync_what_settings_hint">How you read and watch, and which titles the update check skips. The look, layout, theme, downloads and screen settings stay on each device.</string>
+    <string name="sync_what_settings_hint">How you read and watch, and what the update check skips. The look and screen settings stay on each device.</string>
     <string name="sync_every">Sync</string>
     <string name="sync_every_manual">Only when I ask</string>
     <string name="sync_every_minutes">Every %1$d minutes</string>
@@ -3552,9 +3552,9 @@
     <string name="reader_tab_look">Look</string>
     <string name="reader_tab_controls">Controls</string>
     <string name="reader_zoom_steps">Move across a zoomed page</string>
-    <string name="reader_zoom_steps_hint">While zoomed in, a tap goes to the next part of the page and turns it at the end. Off, a tap turns the page right away.</string>
+    <string name="reader_zoom_steps_hint">While zoomed in, a tap moves across the page before it turns.</string>
     <string name="reader_panel_zoom">Panel by panel</string>
-    <string name="reader_panel_zoom_hint">In the paged modes with the page fitted to the screen, each turn zooms to the next panel, and the page turns after the last one. Pages read before it was turned on show whole.</string>
+    <string name="reader_panel_zoom_hint">Each turn zooms to the next panel. For paged modes fitted to the screen.</string>
     <string name="player_set_ambient">Ambient light</string>
     <string name="player_set_ambient_hint">The bars around a video glow softly in the colors of its picture.</string>
     <string name="player_mini_short">Mini</string>
@@ -3760,7 +3760,7 @@
     <string name="browse_mix">Sources mixed in All</string>
     <string name="browse_mix_hint">The lists of All mix this many of your sources. Pinned sources go first, then the ones you use most.</string>
     <string name="browse_look">Browse style</string>
-    <string name="browse_look_hint">Discovery shows popular and new titles from your sources. The source list shows the sources, and you open one to look through it.</string>
+    <string name="browse_look_hint">Discovery shows popular and new titles. The source list shows your sources.</string>
     <string name="browse_look_discovery">Discovery</string>
     <string name="browse_look_sources">Source list</string>
     <string name="browse_look_to_sources">Show as a source list</string>

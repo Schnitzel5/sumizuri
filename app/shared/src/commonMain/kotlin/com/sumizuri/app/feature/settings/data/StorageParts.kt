@@ -48,13 +48,13 @@ import com.sumizuri.app.shared.resources.storage_megabytes
 import com.sumizuri.app.shared.resources.storage_open_folder
 import com.sumizuri.app.shared.resources.storage_used
 import com.sumizuri.app.ui.kit.canOpenFolder
-import com.sumizuri.app.ui.kit.card.AppCard
 import com.sumizuri.app.ui.kit.card.softFill
 import com.sumizuri.app.ui.kit.image.PageImages
 import com.sumizuri.app.ui.kit.input.rememberCopyText
 import com.sumizuri.app.ui.kit.openFolder
 import com.sumizuri.app.ui.kit.setting.SettingIcon
 import com.sumizuri.app.ui.kit.setting.SettingRow
+import com.sumizuri.app.ui.kit.setting.settingPlate
 import com.sumizuri.app.ui.motion.AppMotion
 import com.sumizuri.app.ui.motion.entrance
 import com.sumizuri.app.ui.motion.motionMs
@@ -75,7 +75,7 @@ internal fun UsageCard(parts: List<UsePart>, free: Long?) {
     val grow = remember { Animatable(0f) }
     val growMs = motionMs(AppMotion.Page * 2)
     LaunchedEffect(Unit) { grow.animateTo(1f, tween(growMs, easing = AppMotion.Entrance)) }
-    AppCard(Modifier.entrance()) {
+    Box(Modifier.entrance().fillMaxWidth().settingPlate()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
