@@ -1,6 +1,8 @@
 package com.sumizuri.app.data.account
 
 import androidx.room3.withWriteTransaction
+import com.sumizuri.app.core.log.AppLog
+import com.sumizuri.app.data.backup.BackupExtras
 import com.sumizuri.app.data.backup.BackupRestorer
 import com.sumizuri.app.data.backup.ImportedBackup
 import com.sumizuri.app.data.backup.ImportedChapter
@@ -16,6 +18,8 @@ import com.sumizuri.app.data.text.nowMillis
 import com.sumizuri.app.data.tracker.LinkSync
 import com.sumizuri.app.data.tracker.linkOf
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.serialization.json.JsonObject
 
 // Writes what a merge settled into the library of this device: titles it does not have yet, whether each is in the library or a favorite, its shelves, and the marks on its chapters. Only what differs from this device is written, and the count of titles that changed comes back.
 class SyncApply(
@@ -138,6 +142,32 @@ class SyncApply(
         ) {
             chapters(id, want.chapters, have.chapters, title?.chapters.orEmpty().associateBy { it.url })
         }
+    }
+
+    // Puts in the source values this device lacks, and brings the repos of both sides together, so one removed on another device goes here too.
+    internal suspend fun applyExtras(saved: RowBase?, serverExtras: JsonObject?, from: ImportedBackup?): RepoMerge {
+        val local = db.repos().observeAll().first()
+        // A copy from the older way of syncing has its repos in the backup and not in a row.
+        val server = if (serverExtras !=
+            null
+        ) {
+            ServerRepos.of(serverExtras)
+        } else {
+            ServerRepos.of(from?.extras?.repos.orEmpty())
+        }
+        val merge = mergeRepos(local, server, saved?.agreedRepos(), nowMillis())
+        for (url in merge.remove) db.repos().delete(url)
+        if (merge.changesHere) {
+            AppLog.info(
+                "sync",
+                "${merge.add.size} repos added here and ${merge.remove.size} removed",
+            )
+        }
+        val values = from?.extras?.values.orEmpty()
+        if (merge.add.isNotEmpty() || values.isNotEmpty()) {
+            restorer.restoreExtras(BackupExtras(repos = merge.add, values = values), withSettings = false)
+        }
+        return merge
     }
 
     // The marks of the chapters that differ. A chapter this device has not listed yet is put in from what the server knows of it, marked as brought, so the source's own list takes its place later.

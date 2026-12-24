@@ -2,8 +2,6 @@ package com.sumizuri.app.data.account
 
 import com.sumizuri.app.core.log.AppLog
 import com.sumizuri.app.data.backup.AutoBackups
-import com.sumizuri.app.data.backup.BackupExtras
-import com.sumizuri.app.data.backup.BackupRestorer
 import com.sumizuri.app.data.backup.BackupWriter
 import com.sumizuri.app.data.backup.ImportedTitle
 import com.sumizuri.app.data.backup.readSumizuriBackup
@@ -35,6 +33,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.JsonObject
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import kotlin.time.Duration.Companion.milliseconds
@@ -55,7 +54,6 @@ private const val BusyAfterMs = 3_000L
 class LibrarySyncer(
     private val settings: SettingsRepository,
     private val writer: BackupWriter,
-    private val restorer: BackupRestorer,
     private val applier: SyncApply,
     private val databasePath: String,
     private val scope: CoroutineScope,
@@ -268,7 +266,8 @@ class LibrarySyncer(
             applier.adoptSeasonLinks()
             val localText = packLibrary(writer, withSources, withSettings)
             // Nothing came from the server and the library is as it was at the last sync, so reading it all to merge would change nothing.
-            if (pulled.rows.isEmpty() && saved?.print == printOf(localText)) {
+            val reposKnown = !withSources || saved?.repos != null
+            if (reposKnown && pulled.rows.isEmpty() && saved?.print == printOf(localText)) {
                 AppLog.info("sync", "nothing changed on either side")
                 return SyncRun.Done(nowMillis(), 0, sent = false, fetchedBytes = fetchedBytes)
             }
@@ -291,19 +290,19 @@ class LibrarySyncer(
             )
             for (title in here.titles) AppLog.debug("sync", "here: ${describe(title)}")
             val changed = applier.apply(merged, localState, insertFrom)
-            // Sources and repos this device lacks are added. The settings came with the merge.
-            if (withSources) {
-                insertFrom?.extras?.let {
-                    restorer.restoreExtras(BackupExtras(repos = it.repos, values = it.values), withSettings = false)
-                }
-            }
+            // The repos and source values follow the sources. The settings came with the merge.
+            val repos = if (withSources) applier.applyExtras(saved, serverExtras, insertFrom) else null
             // When the merge changed nothing here, the library is still as it was packed above.
-            val unchanged = changed == 0 && pulled.rows.isEmpty() && insertFrom?.extras == null
+            val unchanged =
+                changed == 0 && pulled.rows.isEmpty() && insertFrom?.extras == null && repos?.changesHere != true
             val afterText = if (unchanged) localText else packLibrary(writer, withSources, withSettings)
             val after = stateOf(readSumizuriBackup(afterText))
-            val send = SyncRowCodec.changed(after, rowsServer, parts, SyncRowCodec.entriesOf(afterText), serverExtras)
+            val entries = SyncRowCodec.entriesOf(afterText)
+            val send = SyncRowCodec.changed(after, rowsServer, parts, entries, serverExtras, repos?.server)
+            fun agreed(head: Long, extras: JsonObject?) =
+                RowBase(after.only(parts), head, extras, printOf(afterText), repos?.here)
             if (send.isEmpty()) {
-                writeRowBase(rowsPath, RowBase(after.only(parts), pulled.head, serverExtras, printOf(afterText)))
+                writeRowBase(rowsPath, agreed(pulled.head, serverExtras))
                 AppLog.info("sync", "nothing to send")
                 return SyncRun.Done(
                     nowMillis(),
@@ -322,11 +321,9 @@ class LibrarySyncer(
                 val (head, bytes) = exchange.push(send, pulled.head)
                 writeRowBase(
                     rowsPath,
-                    RowBase(
-                        after.only(parts),
+                    agreed(
                         head,
                         send.lastOrNull { it.kind == RowKind.Extras }?.extras ?: serverExtras,
-                        printOf(afterText),
                     ),
                 )
                 AppLog.info(

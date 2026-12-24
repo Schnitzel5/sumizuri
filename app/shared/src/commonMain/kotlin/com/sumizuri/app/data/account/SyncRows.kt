@@ -174,6 +174,7 @@ internal object SyncRowCodec {
         parts: SyncParts,
         entries: LocalEntries,
         serverExtras: JsonObject?,
+        repos: JsonArray?,
     ): List<RowBody> {
         val out = ArrayList<RowBody>()
         for (key in want.titles.keys + server.titles.keys) {
@@ -225,8 +226,9 @@ internal object SyncRowCodec {
                         RowBody(RowKind.Source, name = id, version = want.sources[id], entry = entries.sources[id])
                 }
             }
-            // The repos and source values are sent only when this device has one the server lacks, and then with all the server has, in a set order. A value both have is left as each device has it, as a restore never changes one, so two devices never send the same row back and forth.
-            val joined = joinExtras(serverExtras, entries.extras)
+            // The repos and source values are sent only when they differ from what the server has, in a set order. The repos come merged already. A source value is sent when the server lacks it, and one both have is left as each device has it, as a restore never changes one, so two devices never send the same row back and forth.
+            val values = joinExtras(serverExtras, JsonObject(entries.extras - "repos")) - "repos"
+            val joined = JsonObject(values + listOfNotNull(repos?.takeIf { it.isNotEmpty() }?.let { "repos" to it }))
             if (joined.isNotEmpty() && joined != serverExtras?.let { joinExtras(it, JsonObject(emptyMap())) }) {
                 out += RowBody(RowKind.Extras, extras = joined)
             }
