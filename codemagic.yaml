@@ -120,7 +120,7 @@ workflows:
         script: |
           set -eu
           mkdir -p "$HOME/.gradle"
-          printf 'app.version=%s\norg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx1g\n' "$RELEASE_VERSION" >> "$HOME/.gradle/gradle.properties"
+          printf 'app.version=%s\norg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx1g\nnative.fullSpeed=true\n' "$RELEASE_VERSION" >> "$HOME/.gradle/gradle.properties"
       - name: Build the Kotlin framework
         script: ./gradlew :app:shared:linkReleaseFrameworkIosArm64 --console=plain
       - name: Build the app
