@@ -13,6 +13,7 @@ import com.sumizuri.app.feature.browse.repo.RepoRoute
 import com.sumizuri.app.feature.browse.search.GlobalSearchRoute
 import com.sumizuri.app.feature.browse.source.SourceBrowseRoute
 import com.sumizuri.app.feature.comments.CommentsRoute
+import com.sumizuri.app.feature.greeting.YearRoute
 import com.sumizuri.app.feature.history.HistoryRoute
 import com.sumizuri.app.feature.library.display.LibraryDisplayRoute
 import com.sumizuri.app.feature.library.shelves.EditShelfRoute
@@ -68,6 +69,8 @@ fun PageHost(page: Page, navigation: NavigationViewModel) {
         is Page.Comments -> CommentsRoute(page.target, onBack = navigation::pop)
 
         is Page.BlockScript -> BlockScriptRoute(page.blockId, onBack = navigation::pop)
+
+        is Page.Year -> YearRoute(page.year, onBack = navigation::pop)
 
         Page.ProfileLayouts -> LayoutsRoute(onBack = navigation::pop)
 

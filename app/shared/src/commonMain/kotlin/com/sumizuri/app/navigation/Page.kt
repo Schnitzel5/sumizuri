@@ -81,6 +81,9 @@ sealed interface Page {
     // The layouts of the profile to start from, each shown with the person's own reading.
     data object ProfileLayouts : Page
 
+    // What was read in one year.
+    data class Year(val year: Int) : Page
+
     // The page where the blocks of the profile are put in order, sized, added and removed.
     data object ArrangeBlocks : Page
 
@@ -96,4 +99,5 @@ sealed interface Page {
 }
 
 // A page that draws to the edges of the screen, under the bars of the system, and keeps its own controls clear of them: the reader and the player fill the screen, and a title page has its cover behind the status bar. Every other page is kept clear of the bars as a whole.
-val Page.edgeToEdge: Boolean get() = this is Page.Reader || this is Page.Saved || this is Page.Preview
+val Page.edgeToEdge: Boolean get() = this is Page.Reader || this is Page.Saved || this is Page.Preview ||
+    this is Page.Year

@@ -69,8 +69,12 @@ internal class AgeGate(
     companion object {
         // Takes the library when the caller has read it already, so it is not read twice.
         suspend fun of(container: AppContainer, library: List<LibraryEntry>? = null): AgeGate {
-            val hideFrom = if (container.settings.number(SettingKey.HideFromAge, 0).first() > 0) 18 else 0
-            if (hideFrom == 0) return AgeGate(0, emptyMap(), emptySet(), emptyMap())
+            val hides = container.settings.number(SettingKey.HideFromAge, 0).first() > 0
+            return if (hides) adults(container, library) else AgeGate(0, emptyMap(), emptySet(), emptyMap())
+        }
+
+        // Tells which titles are for adults, whether or not the profile hides them.
+        suspend fun adults(container: AppContainer, library: List<LibraryEntry>? = null): AgeGate {
             val ages = container.sources.installed
                 .first()
                 .associate { it.id to it.youngestAge() }
@@ -79,7 +83,7 @@ internal class AgeGate(
                 .filter { it.adult }
                 .mapTo(HashSet()) { it.id }
             val shelves = (library ?: container.library.entries().first()).associate { it.title.id to it.categories }
-            return AgeGate(hideFrom, ages, adult, shelves)
+            return AgeGate(18, ages, adult, shelves)
         }
     }
 }

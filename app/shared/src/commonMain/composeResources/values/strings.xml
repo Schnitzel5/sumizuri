@@ -4279,4 +4279,54 @@
         <item quantity="one">%1$d line was left out, as it does not fit the app.</item>
         <item quantity="other">%1$d lines were left out, as they do not fit the app.</item>
     </plurals>
+    <string name="greetings_group">Special days</string>
+    <string name="greetings_title">Seasonal greetings</string>
+    <string name="greetings_hint">Snow at the end of December, fireworks at New Year, and your year in numbers from December 1 to January 5.</string>
+    <string name="greeting_notice_holidays">Happy holidays</string>
+    <string name="greeting_notice_new_year">Happy New Year</string>
+    <string name="greeting_notice">Turns off this season only. The switch for all of them is in Settings, Appearance.</string>
+    <plurals name="greeting_december_line">
+        <item quantity="one">You finished %1$d chapter or episode so far.</item>
+        <item quantity="other">You finished %1$d chapters and episodes so far.</item>
+    </plurals>
+    <plurals name="greeting_new_year_line">
+        <item quantity="one">Happy New Year! You finished %1$d chapter or episode.</item>
+        <item quantity="other">Happy New Year! You finished %1$d chapters and episodes.</item>
+    </plurals>
+    <string name="greeting_see_year">See your %1$d</string>
+    <string name="year_title">Your %1$d</string>
+    <plurals name="year_finished">
+        <item quantity="one">chapter or episode finished in %1$d</item>
+        <item quantity="other">chapters and episodes finished in %1$d</item>
+    </plurals>
+    <string name="year_story_year">Your year in ink</string>
+    <string name="year_story_drop">Every drop is a chapter or episode you finished</string>
+    <string name="year_story_drops">Every drop is a piece of what you finished</string>
+    <plurals name="year_story_days">
+        <item quantity="one">You came back on %1$d day</item>
+        <item quantity="other">You came back on %1$d days</item>
+    </plurals>
+    <string name="year_story_big_day">Your biggest day was %1$s, with %2$d finished</string>
+    <plurals name="year_story_streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+    <string name="year_story_from_to">%1$s to %2$s</string>
+    <plurals name="year_story_count">
+        <item quantity="one">%1$d finished</item>
+        <item quantity="other">%1$d finished</item>
+    </plurals>
+    <string name="year_story_morning">Early bird</string>
+    <string name="year_story_day">Daytime dreamer</string>
+    <string name="year_story_evening">Evening regular</string>
+    <string name="year_story_night">Night owl</string>
+    <string name="year_story_hour">Your busiest hour was %1$s</string>
+    <string name="year_story_place">Number %1$d</string>
+    <string name="year_story_next">Next step</string>
+    <string name="year_story_skip">Skip</string>
+    <string name="year_story_again">Play again</string>
+    <string name="year_hidden">Hidden</string>
+    <string name="year_hide_adult">Hide 18+ titles</string>
+    <string name="year_hide_adult_hint">Covers them with ink in the picture you share.</string>
+    <string name="year_busiest">Busiest month: %1$s</string>
 </resources>

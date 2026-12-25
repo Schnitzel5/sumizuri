@@ -4339,4 +4339,60 @@
         <item quantity="many">%1$d de líneas se omitieron porque no encajan con la app.</item>
         <item quantity="other">%1$d líneas se omitieron porque no encajan con la app.</item>
     </plurals>
+    <string name="greetings_group">Días especiales</string>
+    <string name="greetings_title">Saludos de temporada</string>
+    <string name="greetings_hint">Nieve a finales de diciembre, fuegos artificiales en Año Nuevo y tu año en números del 1 de diciembre al 5 de enero.</string>
+    <string name="greeting_notice_holidays">¡Felices fiestas!</string>
+    <string name="greeting_notice_new_year">¡Feliz Año Nuevo!</string>
+    <string name="greeting_notice">Se desactiva solo por esta temporada. El interruptor para todas está en Ajustes, Apariencia.</string>
+    <plurals name="greeting_december_line">
+        <item quantity="one">Terminaste %1$d capítulo o episodio hasta ahora.</item>
+        <item quantity="many">Terminaste %1$d capítulos y episodios hasta ahora.</item>
+        <item quantity="other">Terminaste %1$d capítulos y episodios hasta ahora.</item>
+    </plurals>
+    <plurals name="greeting_new_year_line">
+        <item quantity="one">¡Feliz Año Nuevo! Terminaste %1$d capítulo o episodio.</item>
+        <item quantity="many">¡Feliz Año Nuevo! Terminaste %1$d capítulos y episodios.</item>
+        <item quantity="other">¡Feliz Año Nuevo! Terminaste %1$d capítulos y episodios.</item>
+    </plurals>
+    <string name="greeting_see_year">Ver tu %1$d</string>
+    <string name="year_title">Tu %1$d</string>
+    <plurals name="year_finished">
+        <item quantity="one">capítulo o episodio terminado en %1$d</item>
+        <item quantity="many">capítulos y episodios terminados en %1$d</item>
+        <item quantity="other">capítulos y episodios terminados en %1$d</item>
+    </plurals>
+    <string name="year_story_year">Tu año en tinta</string>
+    <string name="year_story_drop">Cada gota es un capítulo o episodio que terminaste</string>
+    <string name="year_story_drops">Cada gota es una parte de lo que terminaste</string>
+    <plurals name="year_story_days">
+        <item quantity="one">Volviste %1$d día</item>
+        <item quantity="many">Volviste %1$d días</item>
+        <item quantity="other">Volviste %1$d días</item>
+    </plurals>
+    <string name="year_story_big_day">Tu mejor día fue el %1$s, con %2$d terminados</string>
+    <plurals name="year_story_streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="many">%1$d días seguidos</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+    <string name="year_story_from_to">%1$s a %2$s</string>
+    <plurals name="year_story_count">
+        <item quantity="one">%1$d terminado</item>
+        <item quantity="many">%1$d terminados</item>
+        <item quantity="other">%1$d terminados</item>
+    </plurals>
+    <string name="year_story_morning">Madrugas para leer</string>
+    <string name="year_story_day">Tus horas son las del día</string>
+    <string name="year_story_evening">Tus horas son las de la tarde</string>
+    <string name="year_story_night">Ave nocturna</string>
+    <string name="year_story_hour">Tu hora más activa fue a las %1$s</string>
+    <string name="year_story_place">Número %1$d</string>
+    <string name="year_story_next">Siguiente paso</string>
+    <string name="year_story_skip">Saltar</string>
+    <string name="year_story_again">Ver otra vez</string>
+    <string name="year_hidden">Oculto</string>
+    <string name="year_hide_adult">Ocultar títulos +18</string>
+    <string name="year_hide_adult_hint">Los cubre con tinta en la imagen que compartes.</string>
+    <string name="year_busiest">Mes más activo: %1$s</string>
 </resources>

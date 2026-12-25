@@ -190,6 +190,7 @@ import com.sumizuri.app.shared.resources.settings_network
 import com.sumizuri.app.shared.resources.settings_network_hint
 import com.sumizuri.app.shared.resources.settings_glass
 import com.sumizuri.app.shared.resources.settings_oled
+import com.sumizuri.app.shared.resources.greetings_title
 import com.sumizuri.app.shared.resources.settings_oled_glow
 import com.sumizuri.app.shared.resources.settings_player
 import com.sumizuri.app.shared.resources.settings_player_hint
@@ -274,7 +275,7 @@ internal fun settingsPages(now: SettingsNow, opens: SettingsOpens): List<Setting
     val controlsItems = ControlsPage.entries.flatMap { listOf(it.title, it.hint) } + Res.string.tap_zones_enabled
     return buildList {
         // Look: what the app looks like and how it is laid out, with what each is set to.
-        add(page(SettingsGroup.Look, Icons.Outlined.Palette, stringResource(Res.string.settings_appearance), "${now.themeName} · $theme", listOf(Res.string.settings_theme, Res.string.settings_mode, Res.string.settings_oled, Res.string.settings_oled_glow, Res.string.settings_glass, Res.string.theme_new, Res.string.theme_import), SettingsTarget.Appearance))
+        add(page(SettingsGroup.Look, Icons.Outlined.Palette, stringResource(Res.string.settings_appearance), "${now.themeName} · $theme", listOf(Res.string.settings_theme, Res.string.settings_mode, Res.string.settings_oled, Res.string.settings_oled_glow, Res.string.settings_glass, Res.string.greetings_title, Res.string.theme_new, Res.string.theme_import), SettingsTarget.Appearance))
         if (appIconsShown && AppIcons.supported) add(page(SettingsGroup.Look, Icons.Outlined.AppShortcut, stringResource(Res.string.app_icon), stringResource(Res.string.app_icon_hint_short), emptyList(), SettingsTarget.AppIcon))
         if (HomeWidgets.offered.isNotEmpty()) add(page(SettingsGroup.Look, Icons.Outlined.Widgets, stringResource(Res.string.home_widgets_title), stringResource(Res.string.home_widgets_hint), HomeWidgets.offered.map { it.title }, SettingsTarget.Widgets))
         add(page(SettingsGroup.Look, Icons.Outlined.Dashboard, stringResource(Res.string.settings_layout), "${now.language} · $navigation", listOf(Res.string.settings_language, Res.string.settings_title_names, Res.string.settings_anilist_names, Res.string.settings_compact_lists, Res.string.settings_reduce_motion, Res.string.page_motion, Res.string.page_stagger, Res.string.settings_nav_style, Res.string.settings_nav_labels, Res.string.nav_tabs_title, Res.string.settings_home_parts, Res.string.settings_nav_swipe, Res.string.browse_look, Res.string.settings_title_split, Res.string.settings_title_beside, Res.string.settings_reopen_place, Res.string.web_in_app, Res.string.opening_style), SettingsTarget.Layout))

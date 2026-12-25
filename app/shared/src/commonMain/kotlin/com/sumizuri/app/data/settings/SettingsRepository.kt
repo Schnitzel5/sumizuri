@@ -75,6 +75,7 @@ class SettingsRepository(private val db: AppDatabase, scope: CoroutineScope? = n
             SettingKey.GlassBlur,
             SettingKey.GlassSolid,
             SettingKey.GlassGlow,
+            SettingKey.Greetings,
         )
         reset("theme.", except = "theme.custom.")
     }
