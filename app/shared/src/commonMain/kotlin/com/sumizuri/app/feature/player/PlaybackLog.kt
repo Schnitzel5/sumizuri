@@ -1,7 +1,7 @@
 package com.sumizuri.app.feature.player
 
 import com.sumizuri.app.data.text.nowMillis
-import com.sumizuri.app.playback.hls.isHls
+import com.sumizuri.app.playback.hls.isStream
 import com.sumizuri.app.source.model.SourceVideo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -63,7 +63,7 @@ fun describeVideo(video: SourceVideo): String {
         }
     }
     val extras = buildList {
-        if (video.isHls) add("playlist")
+        if (video.isStream) add("playlist")
         if (video.subtitles.isNotEmpty()) add("${video.subtitles.size} subtitle(s)")
         if (video.audioTracks.isNotEmpty()) add("${video.audioTracks.size} audio track(s)")
     }

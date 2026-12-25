@@ -6,8 +6,8 @@ import com.sumizuri.app.data.text.nowMillis
 import com.sumizuri.app.playback.PlayerMedia
 import com.sumizuri.app.playback.PlayerProblem
 import com.sumizuri.app.playback.PlayerTrack
-import com.sumizuri.app.playback.hls.expandHlsMasters
-import com.sumizuri.app.playback.hls.isHls
+import com.sumizuri.app.playback.hls.expandStreams
+import com.sumizuri.app.playback.hls.isStream
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.player_failure_cut
 import com.sumizuri.app.shared.resources.player_failure_unreadable
@@ -51,9 +51,9 @@ internal fun failureOf(problem: PlayerProblem?, message: String?): PlayerFailure
 
 // The videos with each stream playlist opened up into its qualities, so the person can pick one.
 internal suspend fun withQualities(videos: List<SourceVideo>, log: PlaybackLog): List<SourceVideo> {
-    if (videos.none { it.isHls }) return videos
+    if (videos.none { it.isStream }) return videos
     val started = nowMillis()
-    val expanded = expandHlsMasters(videos)
+    val expanded = expandStreams(videos, toPlay = true)
     if (expanded.size != videos.size) {
         val qualities = expanded.joinToString(", ") { it.quality ?: "?" }
         log.add("Read the playlist in ${nowMillis() - started} ms: $qualities")

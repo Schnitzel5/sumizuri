@@ -146,7 +146,7 @@ class MpvEngine(style: SubtitleStyle = SubtitleStyle()) : PlayerEngine {
             val here = handle ?: return@launch
             mpv.useHeaders(here, media.headers)
             mpv.command(here, "change-list", "audio-files", "clr", "")
-            media.pairedAudio?.url?.let { mpv.command(here, "change-list", "audio-files", "append", it) }
+            media.pairedAudio?.url?.let { mpv.command(here, "change-list", "audio-files", "append", soundPath(it)) }
             mpv.mpv_set_property_string(here, "start", if (startMs > 0) seconds(startMs) else "none")
             mpv.mpv_set_property_string(here, "pause", if (play) "no" else "yes")
             val now = mutable.value

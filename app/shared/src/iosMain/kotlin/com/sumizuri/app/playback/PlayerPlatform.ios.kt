@@ -34,6 +34,8 @@ actual val touchPlayer: Boolean = true
 
 actual val keyedPlaylists: Boolean = false
 
+actual val dashInside: Boolean = false
+
 actual val landscapeLockable: Boolean = true
 
 // The name the player holds the screen under.

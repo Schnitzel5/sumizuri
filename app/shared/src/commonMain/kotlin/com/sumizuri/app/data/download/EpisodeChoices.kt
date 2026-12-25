@@ -7,7 +7,7 @@ import com.sumizuri.app.data.model.ChapterPlace
 import com.sumizuri.app.data.settings.PlayerPrefsRepository
 import com.sumizuri.app.data.sources.SourceRepository
 import com.sumizuri.app.feature.player.VideoChoice
-import com.sumizuri.app.playback.hls.expandHlsMasters
+import com.sumizuri.app.playback.hls.expandStreams
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.download_err_no_video
 import com.sumizuri.app.shared.resources.download_err_source
@@ -82,7 +82,7 @@ internal suspend fun SourceManager.opened(installed: InstalledSource): Source = 
 
 // The videos an episode can be saved in, with each stream opened up into its qualities.
 internal suspend fun videosOf(source: Source, place: ChapterPlace): List<SourceVideo> =
-    expandHlsMasters(source.videos(SourceChapter(url = place.url, title = "")).orProblem())
+    expandStreams(source.videos(SourceChapter(url = place.url, title = "")).orProblem(), toPlay = false)
 
 internal fun <T> SourceResult<T>.orProblem(): T = when (this) {
     is SourceResult.Err -> throw DownloadProblem(

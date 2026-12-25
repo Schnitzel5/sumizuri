@@ -144,6 +144,10 @@ internal fun MpvApi.useLavfOptions(here: Pointer, url: String) {
     )
 }
 
+// The address of a sound as mpv takes it. A sound on this computer is given by its path, since the parts of a playlist are not found from a file address on Windows, which left a saved episode silent.
+internal fun soundPath(url: String): String =
+    if (url.startsWith("file:///")) url.removePrefix("file://").replace(Regex("^/(?=[A-Za-z]:)"), "") else url
+
 // The headers the site of a video wants, and the router of the app. Those of the last video are taken back first, so a site never gets the headers of another.
 internal fun MpvApi.useHeaders(here: Pointer, headers: Map<String, String>) {
     command(here, "change-list", "http-header-fields", "clr", "")

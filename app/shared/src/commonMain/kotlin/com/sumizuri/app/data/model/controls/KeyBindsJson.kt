@@ -11,8 +11,12 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.floatOrNull
 import kotlinx.serialization.json.put
 
+private const val VersionField = "version"
+private const val BindsVersion = 2
+
 // The bindings as text, for the database. Reading is forgiving: a place that is missing keeps its usual bindings, and a step of an action this version does not know is left out, as is a binding with no steps left.
 fun KeyBinds.toJson(): String = buildJsonObject {
+    put(VersionField, BindsVersion)
     for (place in KeyPlace.entries) {
         put(
             place.name.lowercase(),
@@ -30,7 +34,9 @@ fun keyBindsOf(text: String): KeyBinds? {
         val seen = HashSet<Any>()
         return list.mapNotNull(::bindOf).filter { seen.add(it.chord) }
     }
-    return KeyBinds(place(KeyPlace.Reader), place(KeyPlace.Player), place(KeyPlace.Everywhere))
+    val binds = KeyBinds(place(KeyPlace.Reader), place(KeyPlace.Player), place(KeyPlace.Everywhere))
+    // Text without a version was made while a few usual keys, such as F11 for the full screen, were left out by mistake. From then on a key that is not there was taken away by the person.
+    return if (root[VersionField] == null) binds.completed() else binds
 }
 
 private fun bindToJson(bind: KeyBind): JsonObject = buildJsonObject {

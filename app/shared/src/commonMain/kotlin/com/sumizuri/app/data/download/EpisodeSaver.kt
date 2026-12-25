@@ -8,7 +8,7 @@ import com.sumizuri.app.data.net.hostOf
 import com.sumizuri.app.data.settings.PlayerPrefsRepository
 import com.sumizuri.app.data.text.nowMillis
 import com.sumizuri.app.feature.player.VideoChoice
-import com.sumizuri.app.playback.hls.isHls
+import com.sumizuri.app.playback.hls.isStream
 import com.sumizuri.app.shared.resources.Res
 import com.sumizuri.app.shared.resources.download_err_no_video
 import com.sumizuri.app.source.Source
@@ -41,7 +41,7 @@ internal class EpisodeSaver(
         // Read again here, as another one may have been picked while the episode came up in the queue.
         val wish = EpisodeWish.read(db.downloads().get(item.chapterId)?.wanted)
         // The pick of the player first, then the rest, with the HLS streams ahead: they come in small parts a few at once, while a plain file is often sent slowly or cut.
-        val tries = wish?.order(videos) ?: (listOf(first) + (videos - first)).sortedBy { !it.isHls }
+        val tries = wish?.order(videos) ?: (listOf(first) + (videos - first)).sortedBy { !it.isStream }
         // Two servers may hand out their videos from one host, so a server is told by both.
         val failedServers = mutableSetOf<Pair<String?, String>>()
         var last: Throwable? = null

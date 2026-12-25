@@ -2,6 +2,8 @@ package com.sumizuri.app.data.download
 
 import com.sumizuri.app.data.net.hostOf
 import com.sumizuri.app.data.storage.places.PlaceFiles
+import com.sumizuri.app.playback.dash.dashToSave
+import com.sumizuri.app.playback.dash.isDash
 import com.sumizuri.app.playback.hls.HlsPlaylist
 import com.sumizuri.app.playback.hls.hlsKeyBytes
 import com.sumizuri.app.playback.hls.isHls
@@ -135,9 +137,38 @@ private suspend fun saveWatched(
         val extension = extensionIn(track.url, "vtt")
         StreamPart(track.url, "sub$index.$extension") to SavedTrack("sub$index.$extension", track.label, track.language)
     }
+    val dash = if (video.isDash) {
+        dashToSave(video) ?: throw DownloadProblem(getString(Res.string.download_err_no_quality))
+    } else {
+        null
+    }
+    // A manifest may point at one whole file for the picture and one for the sound.
+    dash?.video?.file?.let { picture ->
+        val name = "video." + extensionIn(picture, "mp4")
+        val parts = if (dash.sound == null) 1 else 2
+        var before = 0L
+        stream(picture, headers, folder / name, meter) { bytes ->
+            before = bytes
+            progress(0, parts, bytes)
+        }
+        val sound = dash.sound?.file?.let { address ->
+            "audio." + extensionIn(address, "m4a").also { ending ->
+                stream(
+                    address,
+                    headers,
+                    folder / "audio.$ending",
+                    meter,
+                ) { bytes -> progress(1, parts, before + bytes) }
+            }
+        }
+        if (dash.sound != null && sound == null) throw DownloadProblem(getString(Res.string.download_err_no_quality))
+        fetchAll(subtitles.map { it.first }, headers, folder, atOnce, meter) { _, _ -> }
+        progress(parts, parts, meter.bytes)
+        return SavedVideo(name, subtitles.map { it.second }, audio = sound)
+    }
     // An address that does not end in .m3u8 may still give a playlist, which is then saved as HLS from what came.
     var given: String? = null
-    if (!video.isHls) {
+    if (dash == null && !video.isHls) {
         val name = "video." + extensionIn(video.url, if (video.type == "mkv") "mkv" else "mp4")
         var total = 0L
         stream(video.url, headers, folder / name, meter) { bytes ->
@@ -156,7 +187,7 @@ private suspend fun saveWatched(
     }
     var mediaUrl = video.url
     var soundUrl = video.pairedAudio?.url
-    var text = given ?: text(mediaUrl, headers)
+    var text = dash?.video?.playlist ?: given ?: text(mediaUrl, headers)
     if (HlsPlaylist.isMaster(text)) {
         // The quality was not picked from the master, so the one with the most bits is kept.
         val master = HlsPlaylist.parseMaster(text, mediaUrl)
@@ -168,7 +199,8 @@ private suspend fun saveWatched(
         text = text(mediaUrl, headers)
     }
     val (playlist, parts) = localPlaylist(text, mediaUrl, "v")
-    val sound = soundUrl?.let { url -> localPlaylist(text(url, headers), url, "a") }
+    val sound = dash?.sound?.playlist?.let { localPlaylist(it, video.url, "a") }
+        ?: soundUrl?.let { url -> localPlaylist(text(url, headers), url, "a") }
     val all = parts + sound?.second.orEmpty() + subtitles.map { it.first }
     var bytes = 0L
     fetchAll(all, headers, folder, atOnce, meter) { done, size ->

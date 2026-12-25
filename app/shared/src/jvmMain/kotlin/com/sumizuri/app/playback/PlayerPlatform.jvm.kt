@@ -25,6 +25,8 @@ actual val touchPlayer: Boolean = false
 
 actual val keyedPlaylists: Boolean = true
 
+actual val dashInside: Boolean = false
+
 actual val landscapeLockable: Boolean = false
 
 actual fun holdLandscape(on: Boolean) = Unit

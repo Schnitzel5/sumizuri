@@ -19,6 +19,9 @@ expect val touchPlayer: Boolean
 // True where the player takes a playlist kept on the device with its key written in. The player of the iPhone asks keys only of the site.
 expect val keyedPlaylists: Boolean
 
+// True where the player reads DASH streams by itself and can keep to one height of them. The player of a computer may be one of the system that was built without DASH.
+expect val dashInside: Boolean
+
 // True where the player offers a button that holds the screen on its side. Android turns the player sideways by itself and a computer has no sides, so only the iPhone has it.
 expect val landscapeLockable: Boolean
 

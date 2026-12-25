@@ -18,6 +18,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.source.MergingMediaSource
 import com.sumizuri.app.data.storage.places.pickedAddress
+import com.sumizuri.app.playback.dash.dashHeight
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -117,12 +118,23 @@ class ExoEngine(context: Context) : PlayerEngine {
                 .setId(track.id)
                 .build()
         }
+        val height = dashHeight(media.url)
         // A playlist at an address that does not end in m3u8 is not found out by the address, so the source's word is used.
         val item = MediaItem
             .Builder()
-            .setUri(media.url)
+            .setUri(media.url.substringBefore("#height="))
             .setSubtitleConfigurations(subtitles)
-            .apply { if (media.type == "hls") setMimeType(MimeTypes.APPLICATION_M3U8) }
+            .apply {
+                when (media.type) {
+                    "hls" -> setMimeType(MimeTypes.APPLICATION_M3U8)
+                    "dash" -> setMimeType(MimeTypes.APPLICATION_MPD)
+                }
+            }.build()
+        // A manifest holds every quality, so the player is kept to the height that was picked, or left to choose when none was.
+        exo.trackSelectionParameters = exo.trackSelectionParameters
+            .buildUpon()
+            .setMinVideoSize(0, height ?: 0)
+            .setMaxVideoSize(Int.MAX_VALUE, height ?: Int.MAX_VALUE)
             .build()
         mutable.update { PlayerState(speed = it.speed, volume = it.volume) }
         val sources = DefaultMediaSourceFactory(factory)
