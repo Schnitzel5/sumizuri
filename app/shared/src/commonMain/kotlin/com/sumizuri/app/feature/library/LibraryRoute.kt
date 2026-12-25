@@ -12,7 +12,7 @@ import com.sumizuri.app.data.model.library.LibrarySection
 import kotlinx.coroutines.launch
 
 @Composable
-fun LibraryRoute(kind: Kind?, onOpenTitle: (Long) -> Unit, onOpenChapter: (Long) -> Unit, onOpenShelves: () -> Unit, onMove: (Long) -> Unit, onMigrate: (List<Long>) -> Unit, onSeeAll: (LibrarySection) -> Unit, onOpenMissing: () -> Unit, onOpenDownloads: () -> Unit, onSearchSources: (String) -> Unit) {
+fun LibraryRoute(kind: Kind?, onOpenTitle: (Long) -> Unit, onOpenChapter: (Long) -> Unit, onOpenShelves: () -> Unit, onMove: (Long) -> Unit, onMigrate: (List<Long>) -> Unit, onSeeAll: (LibrarySection) -> Unit, onOpenMissing: () -> Unit, onOpenDownloads: () -> Unit, onSearchSources: (String) -> Unit, onOpenYear: (Int) -> Unit) {
     val container = LocalAppContainer.current
     // Each tab of a split library has a model of its own, so the kinds keep their own place.
     val viewModel = viewModel(key = "library-" + (kind?.name ?: "all")) {
@@ -20,7 +20,7 @@ fun LibraryRoute(kind: Kind?, onOpenTitle: (Long) -> Unit, onOpenChapter: (Long)
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val calls = remember(viewModel, onOpenTitle, onOpenChapter, onOpenShelves, onMove, onMigrate, onSeeAll, onOpenMissing, onOpenDownloads, onSearchSources) {
+    val calls = remember(viewModel, onOpenTitle, onOpenChapter, onOpenShelves, onMove, onMigrate, onSeeAll, onOpenMissing, onOpenDownloads, onSearchSources, onOpenYear) {
         LibraryCalls(
             onQuery = viewModel::onQuery,
             onKind = viewModel::onKind,
@@ -52,6 +52,7 @@ fun LibraryRoute(kind: Kind?, onOpenTitle: (Long) -> Unit, onOpenChapter: (Long)
             onRandom = { viewModel.randomTitle()?.let(onOpenTitle) },
             onOpenMissing = onOpenMissing,
             onOpenDownloads = onOpenDownloads,
+            onOpenYear = onOpenYear,
             onSearchEverywhere = viewModel::onSearchEverywhere,
             onSearchSources = onSearchSources,
             onContinue = { id -> scope.launch { continueChapterOf(container.library, id)?.let(onOpenChapter) ?: onOpenTitle(id) } },

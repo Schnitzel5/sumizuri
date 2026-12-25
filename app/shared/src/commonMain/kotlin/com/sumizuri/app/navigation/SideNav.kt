@@ -49,7 +49,7 @@ internal fun sideNavWidth(style: NavStyle): Dp = when (style) {
 
 // A page that takes the whole window, so the tabs at the side step away while it is open: the reader, the theme editor, a title, a site and the settings.
 val Page.fullWindow: Boolean get() = this is Page.Reader || this is Page.ThemeEditor || this is Page.Saved ||
-    this is Page.Preview || this is Page.Web || settingsPart
+    this is Page.Preview || this is Page.Web || this is Page.Year || settingsPart
 
 // The settings and the pages opened from them.
 private val Page.settingsPart: Boolean get() = this is Page.Settings || this is Page.SettingsPage ||

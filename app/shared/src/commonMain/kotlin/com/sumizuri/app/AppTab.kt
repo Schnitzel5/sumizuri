@@ -143,6 +143,7 @@ private fun LibraryTab(kind: Kind?, tabs: List<Destination>, navigation: Navigat
         },
         onOpenMissing = { navigation.push(Page.SettingsPage(SettingsTarget.MissingSources)) },
         onOpenDownloads = { navigation.push(Page.SettingsPage(SettingsTarget.Downloads)) },
+        onOpenYear = { navigation.push(Page.Year(it)) },
         onSearchSources = { navigation.push(Page.GlobalSearch(it)) },
     )
 }

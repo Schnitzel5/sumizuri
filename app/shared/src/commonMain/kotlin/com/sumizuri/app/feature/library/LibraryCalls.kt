@@ -44,6 +44,8 @@ internal class LibraryCalls(
     val onOpenMissing: () -> Unit,
     // Opens the page of the chapters saved to the device and on the way.
     val onOpenDownloads: () -> Unit,
+    // Opens the page of what was read in one year.
+    val onOpenYear: (Int) -> Unit,
     // Shows what the search finds in the whole library, and not only in the open shelf, kind and filters.
     val onSearchEverywhere: () -> Unit,
     // Opens the search of every source for the words typed in the search of the library.

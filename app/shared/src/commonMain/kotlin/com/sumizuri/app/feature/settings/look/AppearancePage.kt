@@ -7,16 +7,22 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sumizuri.app.data.LocalAppContainer
+import com.sumizuri.app.data.settings.SettingKey
 import com.sumizuri.app.feature.settings.SettingsPageFrame
 import com.sumizuri.app.feature.settings.SettingsViewModel
 import com.sumizuri.app.feature.theme.ThemeGallery
 import com.sumizuri.app.shared.resources.Res
+import com.sumizuri.app.shared.resources.greetings_group
+import com.sumizuri.app.shared.resources.greetings_hint
+import com.sumizuri.app.shared.resources.greetings_title
 import com.sumizuri.app.shared.resources.settings_appearance
 import com.sumizuri.app.shared.resources.settings_appearance_hint
 import com.sumizuri.app.shared.resources.settings_mode
@@ -31,6 +37,7 @@ import com.sumizuri.app.ui.kit.setting.SwitchSetting
 import com.sumizuri.app.ui.kit.setting.choiceTrack
 import com.sumizuri.app.ui.theme.ThemeMode
 import com.sumizuri.app.ui.language.stringResource
+import kotlinx.coroutines.launch
 
 // The page for the look of the app: light or dark, and under it the themes to choose from, with the ways to make one and to change one.
 @Composable
@@ -40,6 +47,10 @@ fun AppearanceRoute(onBack: () -> Unit, onEditTheme: (String) -> Unit) {
     val themeMode by settings.themeMode.collectAsStateWithLifecycle()
     val oled by settings.oled.collectAsStateWithLifecycle()
     val oledGlow by settings.oledGlow.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    val greetings by remember(container) {
+        container.settings.flag(SettingKey.Greetings, true)
+    }.collectAsStateWithLifecycle(true)
     SettingsPageFrame(Res.string.settings_appearance, onBack, subtitle = Res.string.settings_appearance_hint, onReset = { container.settings.resetLook() }) {
         SettingsSection(Res.string.settings_mode) {
             // Light, dark or as the system is, each with its own icon.
@@ -50,6 +61,17 @@ fun AppearanceRoute(onBack: () -> Unit, onEditTheme: (String) -> Unit) {
             if (oled) padded { SwitchSetting(Res.string.settings_oled_glow, oledGlow, settings::onOledGlow, Res.string.settings_oled_glow_hint) }
         }
         GlassSection(container.settings)
+        SettingsSection(Res.string.greetings_group) {
+            padded {
+                SwitchSetting(Res.string.greetings_title, greetings, { on ->
+                    scope.launch {
+                        container.settings.setFlag(SettingKey.Greetings, on)
+                        // Turning it on here also brings back a season that was turned off on its own.
+                        if (on) container.settings.setText(SettingKey.GreetingOff, "")
+                    }
+                }, Res.string.greetings_hint)
+            }
+        }
         ThemeGallery(onEditTheme)
     }
 }

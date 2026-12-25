@@ -5,6 +5,14 @@ object SettingKey {
     const val CompactLists = "layout.compactLists"
     const val ReduceMotion = "layout.reduceMotion"
 
+    // Whether the app greets on holidays and at New Year, and the year whose row in the library was closed last.
+    const val Greetings = "app.greetings"
+    const val GreetingClosed = "app.greetingClosed"
+
+    // The season whose snow or fireworks were turned off from their notice, and the one whose notice was seen.
+    const val GreetingOff = "app.greetingOff"
+    const val GreetingNoticed = "app.greetingNoticed"
+
     // Kept apart from the other groups, so resetting the look does not turn it off.
     const val PerfOverlay = "debug.perfOverlay"
     const val PerfOverlayLevel = "debug.perfOverlayLevel"

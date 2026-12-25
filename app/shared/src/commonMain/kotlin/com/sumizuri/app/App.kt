@@ -368,6 +368,7 @@ private fun AppContent(container: AppContainer, windowBar: (@Composable () -> Un
                                             CoverWhileShown(onboardingCovers)
                                             if (LocalTv.current) TvOnboardingScreen(onOpenSettings = { navigation.push(Page.SettingsPage(it)) }) else OnboardingScreen(onMigrate = { navigation.push(Page.Migration(it)) }, onOpenSettings = { navigation.push(Page.SettingsPage(it)) })
                                         }
+                                        CompositionLocalProvider(LocalGlass provides behind) { com.sumizuri.app.feature.greeting.SeasonParticles(onboardingDone == true && place.top !is Page.Reader && place.top !is Page.Year && !LocalTv.current, if (sideNavWidth(shownNav) > 0.dp || place.top != null) 0.dp else 80.dp) }
                                         // Prompts over everything, even the first steps: trackers of titles just removed, sending to a TV, and who is watching on a TV.
                                         AppPrompts(onOpenSettings = { navigation.push(Page.SettingsPage(it)) })
                                         if (perfOverlay) {

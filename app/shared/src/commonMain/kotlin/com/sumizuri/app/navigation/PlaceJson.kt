@@ -132,6 +132,11 @@ internal object PlaceJson {
 
                                 Page.ProfileLayouts -> put("type", "profile_layouts")
 
+                                is Page.Year -> {
+                                    put("type", "year")
+                                    put("year", page.year)
+                                }
+
                                 is Page.ExtensionEditor -> {
                                     put("type", "extension_editor")
                                     page.sourceId?.let { put("source", it) }
@@ -223,6 +228,8 @@ internal object PlaceJson {
                 "arrange_blocks" -> Page.ArrangeBlocks
 
                 "profile_layouts" -> Page.ProfileLayouts
+
+                "year" -> text("year")?.toIntOrNull()?.let { Page.Year(it) }
 
                 // The editor of a source that was removed is left out, rather than opened on a new one.
                 "extension_editor" -> {
