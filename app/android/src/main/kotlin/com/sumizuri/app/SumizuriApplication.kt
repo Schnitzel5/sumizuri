@@ -2,6 +2,7 @@ package com.sumizuri.app
 
 import android.app.Application
 import android.content.pm.ApplicationInfo
+import android.content.res.Configuration
 import com.sumizuri.app.core.AppBuild
 import com.sumizuri.app.core.log.AndroidLogSink
 import com.sumizuri.app.core.log.AppLog
@@ -10,15 +11,21 @@ import com.sumizuri.app.core.log.LogFile
 import com.sumizuri.app.data.AppContainer
 import com.sumizuri.app.data.db.databaseBuilder
 import com.sumizuri.app.data.db.legacyDatabaseFile
+import com.sumizuri.app.data.language.Languages
 import com.sumizuri.app.data.profile.ProfileHost
 import com.sumizuri.app.data.profile.ProfileRegistry
 import com.sumizuri.app.source.browser.page.AndroidRenderPageFactory
+import com.sumizuri.app.ui.language.keepAppLanguage
 import com.sumizuri.app.widget.WidgetPins
 import com.sumizuri.app.widget.Widgets
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
 import okio.Path.Companion.toPath
 
 // The database lives as long as the process, so a rotation does not open it a second time.
 class SumizuriApplication : Application() {
+    private val scope = MainScope()
+
     val profiles by lazy {
         val pages = AndroidRenderPageFactory(this)
         val solver = AndroidChallengeSolver(this)
@@ -42,5 +49,11 @@ class SumizuriApplication : Application() {
         // The TV app shares this code but has no widgets.
         if (!AndroidApp.tvApp) AndroidApp.widgets = WidgetPins(this)
         AppLog.info("app", "android start")
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // The words of a downloaded language are read again for the new one.
+        if (keepAppLanguage(newConfig)) scope.launch { Languages.refresh() }
     }
 }
