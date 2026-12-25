@@ -10,7 +10,6 @@ import android.util.Rational
 import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,7 +50,7 @@ class MainActivity : ComponentActivity() {
                 SystemClock.uptimeMillis() - opened < SplashMostMs
         }
         StartLook.load(this)
-        enableEdgeToEdge()
+        drawUnderBars()
         super.onCreate(savedInstanceState)
         // A link the app was first opened with is not opened again when the app comes back from the recent apps.
         val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
@@ -80,6 +79,7 @@ class MainActivity : ComponentActivity() {
         }
         requestMaxRefreshRate()
         lifecycleScope.launch { StartLook.keep(this@MainActivity) }
+        lifecycleScope.launch { keepBarsReadable() }
     }
 
     // While the app is on screen, an end that comes without leaving it is reported on the next start.
@@ -122,7 +122,7 @@ class MainActivity : ComponentActivity() {
     // The app follows a switch between light and dark by itself, so only the icons of the system bars have to be told.
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        enableEdgeToEdge()
+        drawUnderBars()
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
