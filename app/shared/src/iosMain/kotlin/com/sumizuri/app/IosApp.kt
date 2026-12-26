@@ -20,6 +20,7 @@ import com.sumizuri.app.data.profile.ProfileHost
 import com.sumizuri.app.data.profile.ProfileRegistry
 import com.sumizuri.app.data.share.Incoming
 import com.sumizuri.app.data.storage.bringIntoSight
+import com.sumizuri.app.data.translate.models.IosModelRunner
 import com.sumizuri.app.data.widget.WidgetWriter
 import com.sumizuri.app.feature.rescue.StartGate
 import com.sumizuri.app.navigation.AppLinks
@@ -97,6 +98,9 @@ object IosApp {
 
     // Set by the Swift side, which hides the bars of the iPhone or shows them again.
     var barsChanged: () -> Unit = {}
+
+    // Set by the Swift side, which links the ONNX Runtime library that runs page translation models.
+    var openModelRunner: () -> IosModelRunner = { error("The models do not run on this device") }
 
     private var fullPages = 0
 

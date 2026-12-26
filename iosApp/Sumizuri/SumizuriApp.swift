@@ -12,6 +12,7 @@ struct SumizuriApp: App {
         IosApp.shared.widgetsChanged = { WidgetCenter.shared.reloadAllTimelines() }
         IosApp.shared.turnScreen = { SumizuriApp.turnScreen() }
         IosApp.shared.barsChanged = { ScreenBars.shared.hidden = IosApp.shared.barsHidden }
+        IosApp.shared.openModelRunner = { OnnxModelRunner() }
     }
 
     // Asks iOS 16 and newer to turn the window to the sides the app keeps now. Swift checks the version here, so iOS 15 still opens the app.

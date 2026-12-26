@@ -19,3 +19,6 @@ expect val CanRunModels: Boolean
 
 // Runs the models saved in a folder. Each is loaded when it is first asked, which takes a moment, and stays in the memory until the runner is closed.
 expect fun openModelRunner(folder: Path): ModelRunner
+
+// Tells the system to leave the folder of downloaded models out of cloud backups where needed.
+expect fun markModelsFolder(folder: Path)

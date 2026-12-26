@@ -104,6 +104,7 @@ class ModelStore(val pack: ModelPack, val folder: Path, private val scope: Corou
     // Files that came whole in an earlier try are kept, so trying again only fetches the rest.
     private suspend fun fetchAll() {
         files.createDirectories(folder)
+        markModelsFolder(folder)
         HttpClient {
             install(HttpTimeout) {
                 connectTimeoutMillis = 20_000

@@ -2,9 +2,9 @@
 name: Sumizuri
 options:
   bundleIdPrefix: com.sumizuri
-  # The oldest iOS the app runs on, which is the oldest the Kotlin code is built for.
+  # The oldest iOS the app runs on, matched to the ONNX Runtime framework for page translation.
   deploymentTarget:
-    iOS: "15.0"
+    iOS: "15.1"
   createIntermediateGroups: true
 settings:
   base:
@@ -36,10 +36,15 @@ targets:
         ENABLE_PREVIEWS: NO
         # The simulator of an Intel Mac is not built, since the Kotlin framework is made for Apple silicon only.
         "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
-        # Where the Kotlin framework is put by the Gradle task below.
+        # Where the Kotlin framework and the fetched ONNX Runtime framework sit for device and simulator builds.
+        SWIFT_OBJC_BRIDGING_HEADER: Sumizuri/Sumizuri-Bridging-Header.h
         FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../app/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        "FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]": "$(inherited) $(SRCROOT)/../app/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME) $(SRCROOT)/../app/shared/build/onnxruntime-ios/onnxruntime.xcframework/ios-arm64"
+        "FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]": "$(inherited) $(SRCROOT)/../app/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME) $(SRCROOT)/../app/shared/build/onnxruntime-ios/onnxruntime.xcframework/ios-arm64_x86_64-simulator"
+        "HEADER_SEARCH_PATHS[sdk=iphoneos*]": "$(inherited) $(SRCROOT)/../app/shared/build/onnxruntime-ios/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers"
+        "HEADER_SEARCH_PATHS[sdk=iphonesimulator*]": "$(inherited) $(SRCROOT)/../app/shared/build/onnxruntime-ios/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers"
         # The frameworks of Apple the Kotlin code uses are linked weakly. Kotlin links each class it names as if every iOS had it, so one newer than the oldest iOS here would stop the app at launch on that iOS before any of its code runs, as on an iPhone 7. Weakly linked, the app opens and only the code that checks the version first uses it. scripts/check-repo.sh checks the list.
-        OTHER_LDFLAGS: "$(inherited) -framework Shared -weak_framework AVFAudio -weak_framework AVFoundation -weak_framework AVKit -weak_framework CoreFoundation -weak_framework CoreGraphics -weak_framework CoreMedia -weak_framework Foundation -weak_framework ImageIO -weak_framework LocalAuthentication -weak_framework Security -weak_framework UIKit -weak_framework UniformTypeIdentifiers -weak_framework UserNotifications -weak_framework WebKit"
+        OTHER_LDFLAGS: "$(inherited) -framework Shared -framework onnxruntime -lc++ -weak_framework AVFAudio -weak_framework AVFoundation -weak_framework AVKit -weak_framework CoreFoundation -weak_framework CoreGraphics -weak_framework CoreML -weak_framework CoreMedia -weak_framework Foundation -weak_framework ImageIO -weak_framework LocalAuthentication -weak_framework Security -weak_framework UIKit -weak_framework UniformTypeIdentifiers -weak_framework UserNotifications -weak_framework WebKit"
       configs:
         # A release build drops the names of its functions and the debug notes on the way, which only debugging needs and which were close to a third of the app. Xcode only does this when it installs a build, so it is asked to here too, and the names stay in the dSYM Xcode makes next to the app.
         Release:

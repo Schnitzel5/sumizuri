@@ -16,6 +16,8 @@ actual fun openModelRunner(folder: Path): ModelRunner {
     return OnnxModelRunner(folder)
 }
 
+actual fun markModelsFolder(folder: Path) = Unit
+
 // The library unpacks itself into a new temporary folder at every start, and Windows does not let it delete that copy on the way out. Copies in use cannot be deleted, and young ones may belong to an app that is just starting.
 private fun clearOldCopies() {
     if (!System.getProperty("os.name").orEmpty().startsWith("Windows")) return

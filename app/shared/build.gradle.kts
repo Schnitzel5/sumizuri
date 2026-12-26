@@ -252,3 +252,6 @@ compose.resources {
     packageOfResClass = "com.sumizuri.app.shared.resources"
     publicResClass = false
 }
+
+// Fetches the pinned ONNX Runtime static framework for iPhone and iPad builds.
+apply(from = "onnxruntime-ios.gradle.kts")
